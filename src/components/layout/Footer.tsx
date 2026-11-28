@@ -16,7 +16,7 @@ export function Footer() {
               Your trusted partner for automotive refinish systems, industrial coatings, high-grade abrasives, polishing products, and precision colour matching solutions.
             </p>
             <div className="pt-2">
-              <span className="text-xs uppercase tracking-wider text-[#C5A04A] font-semibold">
+              <span className="text-xs uppercase tracking-wider text-[#10B981] font-semibold">
                 Pimpri-Chinchwad, Pune, Maharashtra
               </span>
             </div>
@@ -29,25 +29,25 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 text-sm text-gray-400">
               <li>
-                <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
+                <Link href="/" className="hover:text-[#10B981] transition">Home</Link>
               </li>
               <li>
-                <Link href="/about-us" className="hover:text-[#C5A04A] transition">About Our Company</Link>
+                <Link href="/about-us" className="hover:text-[#10B981] transition">About Our Company</Link>
               </li>
               <li>
-                <Link href="/vision-mission" className="hover:text-[#C5A04A] transition">Vision & Mission</Link>
+                <Link href="/vision-mission" className="hover:text-[#10B981] transition">Vision & Mission</Link>
               </li>
               <li>
-                <Link href="/why-choose-us" className="hover:text-[#C5A04A] transition">Why Choose Us</Link>
+                <Link href="/why-choose-us" className="hover:text-[#10B981] transition">Why Choose Us</Link>
               </li>
               <li>
-                <Link href="/infrastructure" className="hover:text-[#C5A04A] transition">Our Infrastructure</Link>
+                <Link href="/infrastructure" className="hover:text-[#10B981] transition">Our Infrastructure</Link>
               </li>
               <li>
-                <Link href="/gallery" className="hover:text-[#C5A04A] transition">Projects & Gallery</Link>
+                <Link href="/gallery" className="hover:text-[#10B981] transition">Projects & Gallery</Link>
               </li>
               <li>
-                <Link href="/careers" className="hover:text-[#C5A04A] transition">Careers</Link>
+                <Link href="/careers" className="hover:text-[#10B981] transition">Careers</Link>
               </li>
             </ul>
           </div>
@@ -59,28 +59,28 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 text-sm text-gray-400">
               <li>
-                <Link href="/automotive-paints" className="hover:text-[#C5A04A] transition">Automotive Paints</Link>
+                <Link href="/automotive-paints" className="hover:text-[#10B981] transition">Automotive Paints</Link>
               </li>
               <li>
-                <Link href="/industrial-paints" className="hover:text-[#C5A04A] transition">Industrial Coatings</Link>
+                <Link href="/industrial-paints" className="hover:text-[#10B981] transition">Industrial Coatings</Link>
               </li>
               <li>
-                <Link href="/automotive-refinish" className="hover:text-[#C5A04A] transition">Automotive Refinish</Link>
+                <Link href="/automotive-refinish" className="hover:text-[#10B981] transition">Automotive Refinish</Link>
               </li>
               <li>
-                <Link href="/abrasives-sanding" className="hover:text-[#C5A04A] transition">Abrasives & Sanding</Link>
+                <Link href="/abrasives-sanding" className="hover:text-[#10B981] transition">Abrasives & Sanding</Link>
               </li>
               <li>
-                <Link href="/polishing-finishing" className="hover:text-[#C5A04A] transition">Polishing Solutions</Link>
+                <Link href="/polishing-finishing" className="hover:text-[#10B981] transition">Polishing Solutions</Link>
               </li>
               <li>
-                <Link href="/colour-matching-solutions" className="hover:text-[#C5A04A] transition">Colour Matching</Link>
+                <Link href="/colour-matching-solutions" className="hover:text-[#10B981] transition">Colour Matching</Link>
               </li>
               <li>
-                <Link href="/brands/3m" className="hover:text-[#C5A04A] transition">3M Products</Link>
+                <Link href="/brands/3m" className="hover:text-[#10B981] transition">3M Products</Link>
               </li>
               <li>
-                <Link href="/brands/norton" className="hover:text-[#C5A04A] transition">Norton Abrasives</Link>
+                <Link href="/brands/norton" className="hover:text-[#10B981] transition">Norton Abrasives</Link>
               </li>
             </ul>
           </div>
@@ -92,21 +92,21 @@ export function Footer() {
             </h4>
             <div className="space-y-2.5 text-sm text-gray-400">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#C5A04A] shrink-0 mt-1" />
+                <MapPin className="w-4 h-4 text-[#10B981] shrink-0 mt-1" />
                 <span>Pimpri-Chinchwad, Pune, Maharashtra 411019, India</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#C5A04A] shrink-0" />
+                <Phone className="w-4 h-4 text-[#10B981] shrink-0" />
                 <a href="tel:+919876543210" className="hover:text-white transition">+91 98765 43210</a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#C5A04A] shrink-0" />
+                <Mail className="w-4 h-4 text-[#10B981] shrink-0" />
                 <a href="mailto:info@thecolourgalaxy.com" className="hover:text-white transition">info@thecolourgalaxy.com</a>
               </div>
               <div className="pt-2">
                 <Link
                   href="/request-a-quote"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#C5A04A] hover:bg-[#A88432] text-black font-bold text-xs uppercase tracking-wide transition shadow"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#10B981] hover:bg-[#059669] text-black font-bold text-xs uppercase tracking-wide transition shadow"
                 >
                   Request a Quote <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -121,11 +121,11 @@ export function Footer() {
             &copy; {new Date().getFullYear()} The Colour Galaxy. All rights reserved.
           </div>
           <div className="flex flex-wrap gap-4 text-gray-400">
-            <Link href="/privacy-policy" className="hover:text-[#C5A04A] transition">Privacy Policy</Link>
-            <Link href="/terms-and-conditions" className="hover:text-[#C5A04A] transition">Terms & Conditions</Link>
-            <Link href="/disclaimer" className="hover:text-[#C5A04A] transition">Disclaimer</Link>
-            <Link href="/cookie-policy" className="hover:text-[#C5A04A] transition">Cookie Policy</Link>
-            <Link href="/contact-us" className="hover:text-[#C5A04A] transition">Data Protection</Link>
+            <Link href="/privacy-policy" className="hover:text-[#10B981] transition">Privacy Policy</Link>
+            <Link href="/terms-and-conditions" className="hover:text-[#10B981] transition">Terms & Conditions</Link>
+            <Link href="/disclaimer" className="hover:text-[#10B981] transition">Disclaimer</Link>
+            <Link href="/cookie-policy" className="hover:text-[#10B981] transition">Cookie Policy</Link>
+            <Link href="/contact-us" className="hover:text-[#10B981] transition">Data Protection</Link>
           </div>
         </div>
       </div>

@@ -6,13 +6,14 @@ import {
   ArrowRight, 
   ShieldCheck, 
   CheckCircle2, 
-  Layers,
-  FileCheck2
+  Layers, 
+  FileCheck2 
 } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
+import { InteractiveTiltCard } from "@/components/home/InteractiveTiltCard";
 
 export const metadata = {
   title: "Technical Resources & Catalogues | The Colour Galaxy | Pune",
@@ -77,14 +78,14 @@ export default function TechnicalResourcesPage() {
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#C5A04A]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#10B981]">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
+            <Link href="/" className="hover:text-[#10B981] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#C5A04A] font-semibold">Technical Resources</span>
+            <span className="text-[#10B981] font-semibold">Technical Resources</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#C5A04A]/20 border border-[#C5A04A] text-[#C5A04A] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#10B981]/20 border border-[#10B981] text-[#10B981] text-xs font-bold tracking-wider uppercase">
             Downloadable Catalogues
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -100,50 +101,50 @@ export default function TechnicalResourcesPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full space-y-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {catalogues.map((cat, idx) => (
-            <div
+            <Link
               key={idx}
-              className="rounded-2xl border border-[#E5E5E5] bg-white hover:border-[#C5A04A] hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+              href="/request-a-quote?resource=true"
+              className="block group"
             >
-              <div className="p-8 space-y-4">
-                <div className="flex justify-between items-center">
-                  <div className="w-12 h-12 rounded-xl bg-[#111111] text-[#C5A04A] flex items-center justify-center font-bold shadow-md group-hover:scale-105 transition-transform">
-                    <FileText className="w-6 h-6" />
+              <InteractiveTiltCard delayIndex={idx} className="h-full flex flex-col justify-between">
+                <div className="space-y-4">
+                  <div className="flex justify-between items-center">
+                    <div className="w-12 h-12 rounded-xl bg-slate-900 text-[#10B981] flex items-center justify-center font-bold shadow-md group-hover:scale-110 transition-transform">
+                      <FileText className="w-6 h-6" />
+                    </div>
+                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200">
+                      {cat.format} · {cat.size}
+                    </span>
                   </div>
-                  <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider bg-[#F3F3F3] px-2.5 py-1 rounded border border-gray-200">
-                    {cat.format} · {cat.size}
+
+                  <span className="text-xs font-bold text-[#10B981] uppercase tracking-wider block">
+                    {cat.category}
                   </span>
+
+                  <h2 className="text-lg font-extrabold text-[#111111] group-hover:text-[#059669] transition">
+                    {cat.title}
+                  </h2>
+
+                  <p className="text-xs text-gray-600 leading-relaxed font-normal">
+                    {cat.desc}
+                  </p>
                 </div>
 
-                <span className="text-xs font-bold text-[#C5A04A] uppercase tracking-wider block">
-                  {cat.category}
-                </span>
-
-                <h2 className="text-lg font-extrabold text-[#111111] group-hover:text-[#A88432] transition">
-                  {cat.title}
-                </h2>
-
-                <p className="text-xs text-gray-600 leading-relaxed">
-                  {cat.desc}
-                </p>
-              </div>
-
-              <div className="p-6 bg-[#F9F9F9] border-t border-gray-100">
-                <Link
-                  href="/request-a-quote?resource=true"
-                  className="w-full py-3 px-4 rounded-xl bg-[#111111] hover:bg-black text-[#C5A04A] font-bold text-xs uppercase tracking-wider text-center block transition shadow-sm group-hover:bg-[#C5A04A] group-hover:text-black flex items-center justify-center gap-2"
-                >
-                  <Download className="w-4 h-4" />
-                  {cat.actionLabel}
-                </Link>
-              </div>
-            </div>
+                <div className="mt-6 pt-4 border-t border-slate-100">
+                  <div className="w-full py-3 px-4 rounded-xl bg-slate-900 group-hover:bg-[#10B981] text-[#10B981] group-hover:text-black font-bold text-xs uppercase tracking-wider text-center transition shadow-sm flex items-center justify-center gap-2">
+                    <Download className="w-4 h-4" />
+                    {cat.actionLabel}
+                  </div>
+                </div>
+              </InteractiveTiltCard>
+            </Link>
           ))}
         </div>
 
         {/* Future Scope Notice (Document 03 & 04 Compliance) */}
         <div className="p-6 rounded-xl bg-[#F9F9F9] border border-[#E5E5E5] text-xs text-gray-600 space-y-2">
           <div className="flex items-center gap-2 font-semibold text-gray-800">
-            <FileCheck2 className="w-4 h-4 text-[#C5A04A]" />
+            <FileCheck2 className="w-4 h-4 text-[#10B981]" />
             Technical Data Sheets (TDS) & Material Safety Data Sheets (MSDS)
           </div>
           <p>

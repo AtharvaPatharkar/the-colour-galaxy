@@ -82,14 +82,14 @@ export default function BlogPage() {
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#C5A04A]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#10B981]">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
+            <Link href="/" className="hover:text-[#10B981] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#C5A04A] font-semibold">Blog & Knowledge Centre</span>
+            <span className="text-[#10B981] font-semibold">Blog & Knowledge Centre</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#C5A04A]/20 border border-[#C5A04A] text-[#C5A04A] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#10B981]/20 border border-[#10B981] text-[#10B981] text-xs font-bold tracking-wider uppercase">
             Technical Knowledge
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -107,11 +107,11 @@ export default function BlogPage() {
           {BLOG_POSTS.map((post) => (
             <article
               key={post.slug}
-              className="rounded-2xl border border-[#E5E5E5] bg-white hover:border-[#C5A04A] hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+              className="rounded-2xl border border-[#E5E5E5] bg-white hover:border-[#10B981] hover:shadow-2xl hover:shadow-emerald-500/15 hover:-translate-y-2.5 transition-all duration-350 ease-out flex flex-col justify-between overflow-hidden group"
             >
               <div className="p-8 space-y-4">
                 <div className="flex justify-between items-center text-[11px] text-gray-500">
-                  <span className="px-2.5 py-1 rounded bg-[#F3F3F3] font-bold uppercase tracking-wider text-[#C5A04A]">
+                  <span className="px-2.5 py-1 rounded bg-[#F3F3F3] font-bold uppercase tracking-wider text-[#10B981]">
                     {post.category}
                   </span>
                   <span className="flex items-center gap-1">
@@ -119,7 +119,7 @@ export default function BlogPage() {
                   </span>
                 </div>
 
-                <h2 className="text-lg font-extrabold text-[#111111] group-hover:text-[#A88432] transition leading-snug">
+                <h2 className="text-lg font-extrabold text-[#111111] group-hover:text-[#059669] transition leading-snug">
                   {post.title}
                 </h2>
 
@@ -140,7 +140,7 @@ export default function BlogPage() {
               <div className="p-6 bg-[#F9F9F9] border-t border-gray-100">
                 <Link
                   href="/request-a-quote"
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#111111] hover:bg-black text-[#C5A04A] font-bold text-xs uppercase tracking-wider text-center block transition shadow-sm group-hover:bg-[#C5A04A] group-hover:text-black flex items-center justify-center gap-2"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#111111] hover:bg-black text-[#10B981] font-bold text-xs uppercase tracking-wider text-center block transition shadow-sm group-hover:bg-[#10B981] group-hover:text-black flex items-center justify-center gap-2"
                 >
                   Consult on this Subject <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -150,7 +150,7 @@ export default function BlogPage() {
         </div>
 
         {/* Newsletter / Enquiry Box */}
-        <div className="p-10 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#C5A04A] shadow-xl">
+        <div className="p-10 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#10B981] shadow-xl">
           <div>
             <h3 className="text-xl font-bold text-white">Have a Specific Technical Question?</h3>
             <p className="text-xs text-gray-300 mt-1 max-w-xl">
@@ -159,7 +159,7 @@ export default function BlogPage() {
           </div>
           <Link
             href="/contact-us"
-            className="px-6 py-3.5 rounded bg-[#C5A04A] hover:bg-[#A88432] text-black font-extrabold text-xs uppercase tracking-wider transition shadow-md shrink-0"
+            className="px-6 py-3.5 rounded bg-[#10B981] hover:bg-[#059669] text-black font-extrabold text-xs uppercase tracking-wider transition shadow-md shrink-0"
           >
             Ask a Specialist
           </Link>

@@ -1,20 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  /* Brand Colours from Document 05 Design System */
-  --color-primary-black: #111111;
-  --color-deep-black: #080808;
-  --color-primary-gold: #C5A04A;
-  --color-dark-gold: #A88432;
+  /* Eco-Tech Brand Palette (Inspired by Greenovoc) */
+  --color-primary-black: #0F172A;
+  --color-deep-black: #020617;
+  --color-primary-emerald: #10B981;
+  --color-dark-emerald: #059669;
+  --color-vibrant-mint: #34D399;
+  --color-primary-gold: #10B981; /* alias for legacy references */
+  --color-dark-gold: #059669;   /* alias for legacy references */
   --color-white: #FFFFFF;
-  --color-light-grey: #F3F3F3;
-  --color-medium-grey: #777777;
-  --color-dark-grey: #333333;
-  --color-border: #E5E5E5;
+  --color-light-grey: #F8FAFC;
+  --color-medium-grey: #64748B;
+  --color-dark-grey: #334155;
+  --color-border: #E2E8F0;
 
   /* Theme mappings */
   --background: #FFFFFF;
-  --foreground: #111111;
+  --foreground: #0F172A;
 }
 
 body {
@@ -44,7 +47,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 80% 20%, rgba(197, 160, 74, 0.20) 0%, transparent 50%);
+  background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129,  0.20) 0%, transparent 50%);
   pointer-events: none;
 }
 
@@ -64,7 +67,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 75% 25%, rgba(197, 160, 74, 0.15) 0%, transparent 45%);
+  background: radial-gradient(circle at 75% 25%, rgba(16, 185, 129,  0.15) 0%, transparent 45%);
   pointer-events: none;
 }
 
@@ -79,12 +82,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c5a04a;
+  background: #10B981;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a88432;
+  background: #059669;
 }
 
 /* WhatsApp Gentle Float & Ring Ripple Animations */
@@ -203,4 +206,108 @@ body {
 .delay-300 {
   animation-delay: 300ms;
 }
+
+/* ==========================================================================
+   Interactive Card Moving & Elevation Animations (Inspired by Greenovoc)
+   ========================================================================== */
+
+/* Card Smooth Lift & Kinetic Motion */
+.card-hover-lift {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow;
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 30px -10px rgba(16, 185, 129, 0.12),
+              0 10px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+/* Floating subtle continuous levitation */
+@keyframes subtle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-card-float {
+  animation: subtle-float 4.5s ease-in-out infinite;
+}
+
+/* Card shimmer overlay effect */
+.card-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0.3) 60%,
+    rgba(255, 255, 255, 0)
+  );
+  transition: transform 0.75s ease-out;
+  pointer-events: none;
+}
+
+/* Subtle text gradient shimmer animation */
+@keyframes text-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-text-shimmer {
+  background-size: 200% auto;
+  animation: text-shimmer 6s ease-in-out infinite;
+}
+
+/* Interactive list row sweep */
+.row-sweep-hover {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.row-sweep-hover::before {
+  content: "";
+  position: absolute;
+  left: -1rem;
+  right: -1rem;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.05) 0%, rgba(248, 250, 252, 0) 100%);
+  border-radius: 0.75rem;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all 0.3s ease-out;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.row-sweep-hover:hover::before {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+
 

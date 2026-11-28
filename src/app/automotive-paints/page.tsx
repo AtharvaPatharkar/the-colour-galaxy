@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ChevronRight, ArrowRight, Layers, ShieldCheck, CheckCircle2, Download } from "lucide-react";
+import { ChevronRight, ArrowRight, Layers, ShieldCheck, CheckCircle2, Download, Sparkles, Car, Zap } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { ProductCard } from "@/components/catalogue/ProductCard";
+import { InteractiveTiltCard } from "@/components/home/InteractiveTiltCard";
 import { INITIAL_PRODUCTS } from "@/data/catalogue";
 
 export const metadata = {
@@ -15,84 +16,104 @@ export const metadata = {
 export default function AutomotivePaintsPage() {
   const products = INITIAL_PRODUCTS.filter((p) => p.category === "Automotive Paints" || p.category === "Automotive Refinish");
 
+  const pillars = [
+    {
+      title: "High Solids 2K Clearcoats",
+      badge: "DOI > 95%",
+      description: "Exceptional Distinction of Image, UV weathering resistance, and mirror-finish scratch resistance for luxury automotive refinishing.",
+      link: "/products?category=Automotive+Paints"
+    },
+    {
+      title: "OEM Computerized Basecoats",
+      badge: "COLOR FIDELITY",
+      description: "Solid, metallic, and pearl formulations accurately calibrated for Maruti, Hyundai, Tata, Mahindra, and European imported vehicles.",
+      link: "/colour-matching-solutions"
+    },
+    {
+      title: "High-Build Primer Surfacers",
+      badge: "ZERO SHRINKAGE",
+      description: "Fast-drying 4:1 acrylic urethane primers providing silky dry-sanding featheredges and zero pinhole shrinkage.",
+      link: "/request-a-quote?category=primers"
+    }
+  ];
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#111111]">
       <TopContactBar />
       <Header />
 
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#C5A04A]">
-        <div className="max-w-7xl mx-auto space-y-4">
-          <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <Link href="/products" className="hover:text-[#C5A04A] transition">Products</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#C5A04A] font-semibold">Automotive Paints</span>
+      {/* Hero Banner with Kinetic Text Animations */}
+      <section className="bg-fluid-banner text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-2 border-[#10B981] relative overflow-hidden">
+        <div className="absolute top-1/2 right-12 -translate-y-1/2 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto space-y-4 relative z-10 animate-fade-in-up">
+          <div className="flex items-center gap-2 text-xs text-gray-300">
+            <Link href="/" className="hover:text-[#10B981] transition">Home</Link>
+            <ChevronRight className="w-3.5 h-3.5 text-gray-500" />
+            <Link href="/products" className="hover:text-[#10B981] transition">Products</Link>
+            <ChevronRight className="w-3.5 h-3.5 text-gray-500" />
+            <span className="text-[#10B981] font-semibold">Automotive Paints</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#C5A04A]/20 border border-[#C5A04A] text-[#C5A04A] text-xs font-bold tracking-wider uppercase">
-            Refinish Systems
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            Automotive Paints & 2K Clearcoats
+
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/60 text-[#10B981] text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
+            <Car className="w-3.5 h-3.5 text-[#10B981] animate-pulse" />
+            Refinish Systems · Basecoats · 2K Clears
+          </div>
+
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+            Automotive Paints &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 animate-text-shimmer">2K Clearcoats</span>
           </h1>
-          <p className="text-base sm:text-lg text-gray-300 max-w-3xl font-light leading-relaxed">
+
+          <p className="text-base sm:text-lg text-gray-200 max-w-3xl font-light leading-relaxed">
             Professional 2-component polyurethane topcoats, high-build primer surfacers, metallic basecoats, and OEM refinishing solutions.
           </p>
         </div>
       </section>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 flex-1 w-full space-y-16">
-        {/* Architectural Technical Spec Matrix (No cards, no borders, no bullet lists) */}
-        <section className="relative">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-200">
-            {/* Feature 01 */}
-            <div className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C5A04A]">
-                01 · Clearcoat
-              </span>
-              <h3 className="text-xl font-extrabold text-[#111111] tracking-tight">
-                High Solids Clearcoats
-              </h3>
-              <p className="text-sm text-gray-600 leading-relaxed font-light">
-                Exceptional DOI (Distinction of Image), UV protection, and mirror finish scratch resistance.
-              </p>
-            </div>
-
-            {/* Feature 02 */}
-            <div className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C5A04A]">
-                02 · Formulation
-              </span>
-              <h3 className="text-xl font-extrabold text-[#111111] tracking-tight">
-                OEM Basecoats
-              </h3>
-              <p className="text-sm text-gray-600 leading-relaxed font-light">
-                Metallic, pearl, and solid formulations matching Maruti, Hyundai, Tata, Mahindra, and luxury imports.
-              </p>
-            </div>
-
-            {/* Feature 03 */}
-            <div className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C5A04A]">
-                03 · Undercoat
-              </span>
-              <h3 className="text-xl font-extrabold text-[#111111] tracking-tight">
-                High-Build Surfacers
-              </h3>
-              <p className="text-sm text-gray-600 leading-relaxed font-light">
-                Quick-drying 4:1 acrylic primers with smooth sandability and zero pinhole shrinkage.
-              </p>
-            </div>
-          </div>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full space-y-16">
+        {/* Interactive 3D Architecture Spec Cards (Fully Clickable) */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {pillars.map((item, idx) => (
+            <Link key={idx} href={item.link} className="block h-full cursor-pointer focus:outline-none">
+              <InteractiveTiltCard delayIndex={idx} className="h-full">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="font-mono text-xs font-bold text-[#10B981] bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                      0{idx + 1} · SPEC
+                    </span>
+                    <span className="text-[10px] font-mono font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+                      {item.badge}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-bold text-[#111111] mb-2 group-hover:text-[#10B981] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-gray-600 leading-relaxed font-normal">
+                    {item.description}
+                  </p>
+                </div>
+                <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-[#059669] font-semibold">
+                  <span>Explore {item.title}</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
+                </div>
+              </InteractiveTiltCard>
+            </Link>
+          ))}
         </section>
 
-        <div>
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-xl font-extrabold text-[#111111]">Available Products in this Category</h2>
-            <Link href="/products" className="text-xs font-bold text-[#C5A04A] hover:underline flex items-center gap-1">
-              View All Catalogue <ArrowRight className="w-3.5 h-3.5" />
+        {/* Product Grid Area */}
+        <div className="space-y-6">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-slate-200">
+            <div>
+              <span className="text-xs font-bold text-[#10B981] tracking-widest uppercase block">Ready Inventory</span>
+              <h2 className="text-2xl font-extrabold text-[#111111]">Available Refinish Formulations</h2>
+            </div>
+            <Link href="/products" className="text-xs font-bold text-[#0F172A] hover:text-[#10B981] flex items-center gap-1.5 transition group">
+              <span>View Full Catalogue</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {products.map((p) => (
               <ProductCard key={p.id} product={p} />
@@ -100,13 +121,19 @@ export default function AutomotivePaintsPage() {
           </div>
         </div>
 
-        <div className="p-8 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#C5A04A]">
-          <div>
-            <h3 className="text-lg font-bold">Need Bulk Automotive Paint Supply?</h3>
-            <p className="text-xs text-gray-300 mt-1">Get custom trade rates and delivery schedules for your body shop.</p>
+        {/* Dynamic CTA Banner */}
+        <div className="p-8 sm:p-10 rounded-2xl bg-[#0F172A] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#10B981] shadow-2xl relative overflow-hidden group">
+          <div className="space-y-2 text-center sm:text-left relative z-10">
+            <h3 className="text-xl font-bold text-white tracking-tight">Need Custom OEM Car Shade Formulation?</h3>
+            <p className="text-xs sm:text-sm text-gray-300 max-w-xl">
+              Bring your vehicle shade code or sample fuel lid to our computerized lab for exact computerized dispensation.
+            </p>
           </div>
-          <Link href="/request-a-quote?category=Automotive+Paints" className="px-6 py-3 rounded bg-[#C5A04A] hover:bg-[#A88432] text-black font-extrabold text-xs uppercase tracking-wider transition shrink-0">
-            Request Quotation
+          <Link
+            href="/colour-matching-solutions"
+            className="px-6 py-3.5 rounded-xl bg-[#10B981] hover:bg-[#059669] active:scale-95 text-black font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shrink-0 relative z-10"
+          >
+            Match My Shade
           </Link>
         </div>
       </main>

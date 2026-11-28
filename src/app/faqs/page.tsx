@@ -65,14 +65,14 @@ export default function FAQsPage() {
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#C5A04A]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#10B981]">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
+            <Link href="/" className="hover:text-[#10B981] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#C5A04A] font-semibold">FAQs</span>
+            <span className="text-[#10B981] font-semibold">FAQs</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#C5A04A]/20 border border-[#C5A04A] text-[#C5A04A] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#10B981]/20 border border-[#10B981] text-[#10B981] text-xs font-bold tracking-wider uppercase">
             Frequently Asked Questions
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -93,7 +93,7 @@ export default function FAQsPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search questions (e.g. colour matching, quotation, bulk)..."
-            className="w-full pl-11 pr-4 py-3.5 text-xs sm:text-sm rounded-xl border border-[#D1D5DB] focus:outline-none focus:border-[#C5A04A] shadow-sm bg-white"
+            className="w-full pl-11 pr-4 py-3.5 text-xs sm:text-sm rounded-xl border border-[#D1D5DB] focus:outline-none focus:border-[#10B981] shadow-sm bg-white hover:-translate-y-2 hover:shadow-2xl hover:shadow-emerald-500/10 hover:border-[#10B981] transition-all duration-350 ease-out"
           />
           <Search className="w-5 h-5 text-gray-400 absolute left-3.5 top-3.5" />
         </div>
@@ -114,7 +114,7 @@ export default function FAQsPage() {
                   <span className="font-bold text-sm sm:text-base text-[#111111]">
                     {faq.question}
                   </span>
-                  <ChevronDown className={`w-4 h-4 text-[#C5A04A] shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                  <ChevronDown className={`w-4 h-4 text-[#10B981] shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} />
                 </button>
                 {isOpen && (
                   <div className="p-5 pt-0 text-xs sm:text-sm text-gray-600 leading-relaxed border-t border-gray-100 bg-[#FAFAFA]">
@@ -127,7 +127,7 @@ export default function FAQsPage() {
         </div>
 
         {/* Still Have Questions Box */}
-        <div className="p-8 sm:p-10 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#C5A04A]">
+        <div className="p-8 sm:p-10 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#10B981]">
           <div>
             <h3 className="text-xl font-bold text-white">Still have questions?</h3>
             <p className="text-xs text-gray-300 mt-1">
@@ -137,7 +137,7 @@ export default function FAQsPage() {
           <div className="flex gap-3 shrink-0">
             <Link
               href="/contact-us"
-              className="px-5 py-2.5 rounded bg-[#C5A04A] hover:bg-[#A88432] text-black font-extrabold text-xs uppercase tracking-wider transition shadow-md"
+              className="px-5 py-2.5 rounded bg-[#10B981] hover:bg-[#059669] text-black font-extrabold text-xs uppercase tracking-wider transition shadow-md"
             >
               Contact Us
             </Link>

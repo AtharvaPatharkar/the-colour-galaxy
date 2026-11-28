@@ -4,6 +4,7 @@ import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
+import { InteractiveTiltCard } from "@/components/home/InteractiveTiltCard";
 
 export const metadata = {
   title: "Paint Accessories & Allied Consumables | The Colour Galaxy | Pune",
@@ -25,16 +26,16 @@ export default function PaintAccessoriesPage() {
       <TopContactBar />
       <Header />
 
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#C5A04A]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#10B981]">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
+            <Link href="/" className="hover:text-[#10B981] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <Link href="/products" className="hover:text-[#C5A04A] transition">Products</Link>
+            <Link href="/products" className="hover:text-[#10B981] transition">Products</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#C5A04A] font-semibold">Paint Accessories</span>
+            <span className="text-[#10B981] font-semibold">Paint Accessories</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#C5A04A]/20 border border-[#C5A04A] text-[#C5A04A] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#10B981]/20 border border-[#10B981] text-[#10B981] text-xs font-bold tracking-wider uppercase">
             Essential Consumables
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -47,47 +48,46 @@ export default function PaintAccessoriesPage() {
       </section>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 flex-1 w-full space-y-16">
-        {/* Architectural Technical Spec Matrix (No cards, no borders, no bullet lists) */}
-        <section className="relative">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-200">
-            {accessories.slice(0, 3).map((item, idx) => (
-              <div key={idx} className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C5A04A]">
-                  {`0${idx + 1} · Consumable`}
-                </span>
-                <h3 className="text-xl font-extrabold text-[#111111] tracking-tight">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-gray-600 leading-relaxed font-light">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-200 pt-10 border-t border-gray-200 mt-10">
-            {accessories.slice(3, 6).map((item, idx) => (
-              <div key={idx} className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C5A04A]">
-                  {`0${idx + 4} · Consumable`}
-                </span>
-                <h3 className="text-xl font-extrabold text-[#111111] tracking-tight">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-gray-600 leading-relaxed font-light">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
+        {/* Interactive 3D Architecture Consumable Cards */}
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {accessories.map((item, idx) => (
+            <Link
+              key={idx}
+              href={`/products?category=${encodeURIComponent("Paint Accessories")}`}
+              className="block group"
+            >
+              <InteractiveTiltCard delayIndex={idx} className="h-full flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="font-mono text-xs font-bold text-[#10B981] bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                      0{idx + 1} · CONSUMABLE
+                    </span>
+                    <span className="text-[10px] font-mono font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+                      OEM Grade
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-bold text-[#111111] mb-2 group-hover:text-[#10B981] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-gray-600 leading-relaxed font-normal">
+                    {item.desc}
+                  </p>
+                </div>
+                <div className="mt-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-[#059669] font-semibold">
+                  <span>View Stock &amp; Packaging</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </InteractiveTiltCard>
+            </Link>
+          ))}
         </section>
 
-        <div className="p-8 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#C5A04A]">
+        <div className="p-8 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#10B981]">
           <div>
             <h3 className="text-lg font-bold">Bundle Accessories with Your Paint Order</h3>
             <p className="text-xs text-gray-300 mt-1">Combine masking tapes, cups, and strainers with your bulk paint shipment.</p>
           </div>
-          <Link href="/request-a-quote?category=Paint+Accessories" className="px-6 py-3 rounded bg-[#C5A04A] hover:bg-[#A88432] text-black font-extrabold text-xs uppercase tracking-wider transition shrink-0">
+          <Link href="/request-a-quote?category=Paint+Accessories" className="px-6 py-3 rounded bg-[#10B981] hover:bg-[#059669] text-black font-extrabold text-xs uppercase tracking-wider transition shrink-0">
             Request Consumables Quote
           </Link>
         </div>

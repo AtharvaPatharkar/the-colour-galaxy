@@ -9,12 +9,27 @@ export const metadata: Metadata = {
     "The Colour Galaxy",
     "Automotive Paints Pune",
     "Pimpri-Chinchwad Paint Solutions",
-    "3M Products",
-    "Norton Abrasives",
+    "3M Products Pune",
+    "Norton Abrasives Pune",
     "Automotive Refinishing",
     "Industrial Paints",
     "Colour Matching Solutions",
   ],
+  openGraph: {
+    title: "The Colour Galaxy | Automotive & Industrial Paint Solutions | Pune",
+    description:
+      "Premier stockist of automotive refinish systems, 3M, Norton abrasives, and computerized shade matching in Pimpri-Chinchwad, Pune.",
+    url: "https://thecolourgalaxy.com",
+    siteName: "The Colour Galaxy",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Colour Galaxy | Automotive & Industrial Paint Solutions | Pune",
+    description:
+      "Premier stockist of automotive refinish systems, 3M, Norton abrasives, and computerized shade matching in Pimpri-Chinchwad, Pune.",
+  },
 };
 
 export default function RootLayout({

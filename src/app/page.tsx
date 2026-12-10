@@ -32,6 +32,7 @@ import GlareHover from "@/components/reactbits/GlareHover";
 import TiltedCard from "@/components/reactbits/TiltedCard";
 import FlexCarousel, { FlexCarouselItem } from "@/components/reactbits/FlexCarousel";
 import Iridescence from "@/components/reactbits/Iridescence";
+import Threads from "@/components/reactbits/Threads";
 import SpecularButton from "@/components/reactbits/SpecularButton";
 
 import {
@@ -505,18 +506,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. FINAL CTA WITH DOTTED CANVAS & PEARLESCENT IRIDESCENCE */}
+      {/* 7. FINAL CTA WITH DOTTED CANVAS & THREADS */}
       <section className="relative bg-tcg-dotted text-[#0D0E14] py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="absolute inset-0 z-0 opacity-45">
-          <Iridescence
-            color={[0.95, 0.91, 0.99]}
-            mouseReact
-            clickSwirl
-            amplitude={0.1}
-            speed={0.5}
-            saturation={0.7}
-            brightness={1.06}
-            sheen={0.4}
+        <div className="absolute inset-0 z-0 opacity-50">
+          <Threads
+            color="#532C8C"
+            accentColor="#F36F21"
+            amplitude={1.05}
+            distance={0.24}
+            enableMouseInteraction
           />
         </div>
 

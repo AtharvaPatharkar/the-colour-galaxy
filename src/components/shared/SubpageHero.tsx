@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import Iridescence from "@/components/reactbits/Iridescence";
+import DotGrid from "@/components/reactbits/DotGrid";
 import BlurText from "@/components/reactbits/BlurText";
 
 export interface SubpageHeroProps {
@@ -25,27 +25,28 @@ export function SubpageHero({
 }: SubpageHeroProps) {
   return (
     <section className="relative bg-[#FAF9F7] text-[#0D0E14] overflow-hidden py-12 sm:py-16 lg:py-20 border-b border-[#E6E4DF]">
-      {/* React Bits Iridescence Pearlescent Background */}
-      <div className="absolute inset-0 z-0 opacity-55">
-        <Iridescence
-          color={[0.95, 0.91, 0.99]}
-          mouseReact
-          clickSwirl
-          amplitude={0.1}
-          speed={0.55}
-          saturation={0.72}
-          brightness={1.06}
-          sheen={0.45}
+      {/* React Bits DotGrid Background — Interactive & Edge-to-Edge */}
+      <div className="absolute inset-0 z-0">
+        <DotGrid
+          dotSize={5}
+          gap={22}
+          baseColor="#D6D2C9"
+          activeColor="#F36F21"
+          proximity={140}
+          shockRadius={220}
+          shockStrength={4}
+          resistance={750}
+          returnDuration={1.4}
         />
       </div>
 
-      {/* Subtle Dotted Overlay & Soft Alabaster Mist */}
+      {/* Subtle Dotted Overlay */}
       <div
         className="absolute inset-0 z-[1] pointer-events-none"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(83, 44, 140, 0.12) 1px, transparent 1px), radial-gradient(circle at 20% 50%, rgba(250,249,247,0.82) 0%, rgba(250,249,247,0.28) 55%, transparent 85%)",
-          backgroundSize: "22px 22px, 100% 100%",
+            "radial-gradient(rgba(83, 44, 140, 0.1) 1px, transparent 1px)",
+          backgroundSize: "22px 22px",
         }}
       />
 

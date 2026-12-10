@@ -249,13 +249,13 @@ export default function HomePage() {
         />
       </section>
 
-      {/* 3. PRODUCT CATEGORIES â€” REACT BITS FLOWING MENU */}
+      {/* 3. EXPLORE OUR SOLUTIONS — FULL-WIDTH LEFT-TO-RIGHT SLIDER & FLIP DESCRIPTION */}
       <section className="py-20 sm:py-24 bg-[#0D0E14] text-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div>
               <span className="font-mono text-[11px] font-bold text-[#F7941D] tracking-[0.18em] uppercase block mb-2">
-                01 â€” Complete Systems
+                01 &mdash; Complete Systems
               </span>
               <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
                 Explore Our Solutions
@@ -271,23 +271,53 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="w-full flowing-glow-menu" style={{ height: "540px" }}>
-          <FlowingMenu
-            items={FLOWING_CATEGORIES}
-            speed={14}
-            textColor="#FFFFFF"
-            bgColor="#0D0E14"
-            marqueeBgColor="#F36F21"
-            marqueeTextColor="#FFFFFF"
-            borderColor="rgba(255,255,255,0.12)"
-            showIndex
-            showArrow
-            dimInactive
-            followCursor={0.5}
-            magnet={0.4}
-            align="left"
-            imageShape="pill"
-          />
+        <div className="w-full divide-y divide-white/10 border-y border-white/10">
+          {CATEGORIES_LIST.map((cat, idx) => {
+            const accents = ["#532C8C", "#0077C0", "#F36F21", "#E1251B", "#F7941D", "#1FA2E0"];
+            const accent = accents[idx % accents.length];
+
+            return (
+              <Link
+                key={cat.slug}
+                href={`/${cat.slug}`}
+                className="group relative block w-full py-7 sm:py-8 overflow-hidden"
+              >
+                {/* Left-to-Right White Slider Wipe */}
+                <div className="absolute inset-0 bg-white -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none" />
+
+                {/* Left Accent Bar */}
+                <span
+                  className="absolute left-0 top-0 bottom-0 w-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"
+                  style={{ backgroundColor: accent }}
+                />
+
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex items-center justify-between gap-6">
+                  <div className="flex items-center gap-6 flex-1 min-w-0">
+                    <span className="font-mono text-xs text-white/40 group-hover:text-[#0D0E14]/50 transition-colors shrink-0">
+                      0{idx + 1}
+                    </span>
+
+                    {/* Flip-Card Swap: Title vanishes, Description appears */}
+                    <div className="relative flex-1 min-h-[2.5rem] flex items-center overflow-hidden">
+                      <h3 className="font-display text-2xl sm:text-4xl font-bold text-white transition-all duration-400 ease-out group-hover:opacity-0 group-hover:-translate-y-4">
+                        {cat.name}
+                      </h3>
+                      <p className="absolute inset-y-0 left-0 flex items-center text-sm sm:text-lg font-medium text-[#0D0E14] opacity-0 translate-y-4 transition-all duration-400 ease-out group-hover:opacity-100 group-hover:translate-y-0 pr-4">
+                        {cat.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-4 shrink-0">
+                    <span className="font-mono text-xs text-white/55 group-hover:text-[#F36F21] font-semibold transition-colors">
+                      {cat.count}
+                    </span>
+                    <ArrowUpRight className="w-5 h-5 text-white/50 group-hover:text-[#0D0E14] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 

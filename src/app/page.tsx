@@ -123,26 +123,26 @@ export default function HomePage() {
         <div className="absolute inset-0 z-0">
           {!heroGpuFailed ? (
             <AeroShards
-              shardColor="#532C8C"
+              shardColor="#7846C4"
               accentColor="#F36F21"
               placement="full"
               material="glass"
               markers="plus"
               count={1300}
-              depthOfField={0.75}
-              vignette={0.3}
+              depthOfField={0.65}
+              vignette={0.15}
               mouseInteraction
               pulseOnClick
               holdToGather
               lightMode={false}
-              shardSize={1}
+              shardSize={1.25}
               spread={1}
               twist={1}
               billow={1}
               speed={1}
               scale={1}
-              glow={0.35}
-              grain={0.06}
+              glow={0.85}
+              grain={0.05}
               intro
               mouseStrength={0.6}
               parallax={0.5}
@@ -160,12 +160,12 @@ export default function HomePage() {
           )}
         </div>
 
-        {/* Contrast Scrim for Crisp Readability */}
+        {/* Light Contrast Scrim so AeroShards Shines Through */}
         <div
           className="absolute inset-0 z-[1] pointer-events-none"
           style={{
             background:
-              "radial-gradient(circle at 25% 50%, rgba(13,14,20,0.72) 0%, rgba(13,14,20,0.45) 55%, rgba(13,14,20,0.75) 100%)",
+              "radial-gradient(circle at 25% 50%, rgba(13,14,20,0.48) 0%, rgba(13,14,20,0.12) 55%, rgba(13,14,20,0.22) 100%)",
           }}
         />
 
@@ -300,7 +300,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="w-full" style={{ height: "540px" }}>
+        <div className="w-full flowing-glow-menu" style={{ height: "540px" }}>
           <FlowingMenu
             items={FLOWING_CATEGORIES}
             speed={14}
@@ -311,6 +311,9 @@ export default function HomePage() {
             borderColor="rgba(255,255,255,0.12)"
             showIndex
             showArrow
+            dimInactive
+            followCursor={0.5}
+            magnet={0.4}
             align="left"
             imageShape="pill"
           />

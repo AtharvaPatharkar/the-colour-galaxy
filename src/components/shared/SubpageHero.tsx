@@ -24,7 +24,7 @@ export function SubpageHero({
   children,
 }: SubpageHeroProps) {
   return (
-    <section className="relative bg-[#FAF9F7] text-[#0D0E14] overflow-hidden py-12 sm:py-16 lg:py-20 border-b border-[#E6E4DF]">
+    <section className="relative bg-[#FAF9F7] text-[#0D0E14] overflow-hidden py-8 sm:py-10 lg:py-12 border-b border-[#E6E4DF]">
       {/* React Bits DotGrid Background — Interactive & Edge-to-Edge */}
       <div className="absolute inset-0 z-0">
         <DotGrid
@@ -40,21 +40,20 @@ export function SubpageHero({
         />
       </div>
 
-      {/* Subtle Dotted Overlay */}
+      {/* Soft Alabaster Center Halo for Crisp Text Visibility */}
       <div
         className="absolute inset-0 z-[1] pointer-events-none"
         style={{
-          backgroundImage:
-            "radial-gradient(rgba(83, 44, 140, 0.1) 1px, transparent 1px)",
-          backgroundSize: "22px 22px",
+          background:
+            "radial-gradient(ellipse 65% 75% at 50% 50%, rgba(250,249,247,0.88) 0%, rgba(250,249,247,0.45) 60%, transparent 100%)",
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center">
         {breadcrumb && breadcrumb.length > 0 && (
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs font-mono text-[#525563] mb-4"
+            className="flex items-center justify-center gap-1.5 text-xs font-mono text-[#525563] mb-3"
           >
             <Link href="/" className="hover:text-[#F36F21] transition-colors">
               Home
@@ -74,20 +73,20 @@ export function SubpageHero({
           </nav>
         )}
 
-        <div className="max-w-3xl space-y-4">
-          <span className="font-mono text-[11px] font-bold text-[#532C8C] tracking-[0.18em] uppercase inline-flex items-center gap-2">
+        <div className="max-w-4xl mx-auto space-y-3 flex flex-col items-center">
+          <span className="font-mono text-xs font-bold text-[#532C8C] tracking-[0.2em] uppercase inline-flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#F36F21]" />
             {eyebrow}
           </span>
 
-          <div className="space-y-0.5">
+          <div className="space-y-0.5 flex flex-col items-center">
             <BlurText
               text={title}
               delay={60}
               animateBy="words"
               direction="bottom"
               effect="blur"
-              className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.025em] leading-[1.08] text-[#0D0E14]"
+              className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.025em] leading-[1.02] text-[#0D0E14] justify-center text-center"
             />
             {highlight && (
               <BlurText
@@ -96,13 +95,13 @@ export function SubpageHero({
                 animateBy="words"
                 direction="bottom"
                 effect="zoom"
-                className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.025em] leading-[1.08] text-[#F36F21]"
+                className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.025em] leading-[1.02] text-[#F36F21] justify-center text-center"
               />
             )}
           </div>
 
           {description && (
-            <p className="text-sm sm:text-base text-[#525563] max-w-2xl leading-relaxed font-medium">
+            <p className="text-sm sm:text-base text-[#272935] max-w-2xl mx-auto leading-snug font-medium">
               {description}
             </p>
           )}

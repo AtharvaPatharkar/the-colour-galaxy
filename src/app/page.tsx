@@ -28,6 +28,7 @@ import BlurText from "@/components/reactbits/BlurText";
 import LogoLoop, { LogoItem } from "@/components/reactbits/LogoLoop";
 import FlowingMenu, { FlowingMenuItem } from "@/components/reactbits/FlowingMenu";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
+import GlareHover from "@/components/reactbits/GlareHover";
 import TiltedCard from "@/components/reactbits/TiltedCard";
 import FlexCarousel, { FlexCarouselItem } from "@/components/reactbits/FlexCarousel";
 import Iridescence from "@/components/reactbits/Iridescence";
@@ -385,181 +386,121 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. INDUSTRIES WE SERVE — LIGHT THEME ASYMMETRIC BENTO GRID */}
-      <section className="py-14 sm:py-16 bg-[#FAF9F7] text-[#0D0E14] border-b border-[#E6E4DF]">
+      {/* 6. INDUSTRIES WE SERVE — COMPACT LIGHT GLARE BENTO STRIP */}
+      <section className="py-10 sm:py-12 bg-[#FAF9F7] text-[#0D0E14] border-b border-[#E6E4DF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <KineticReveal>
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 pb-6 border-b border-[#E6E4DF]">
-              <div>
-                <span className="font-mono text-[11px] font-bold text-[#532C8C] tracking-[0.18em] uppercase block mb-2">
-                  03 &mdash; Tailored Systems
-                </span>
-                <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0D0E14] tracking-tight">
-                  Industries &amp; Clients We Serve
-                </h2>
-              </div>
-              <p className="text-sm text-[#525563] max-w-md leading-relaxed">
-                Dedicated supply lines for automotive bodyshops, industrial fabricators, detailing studios, and trade dealers.
-              </p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#E6E4DF]">
+            <div>
+              <span className="font-mono text-[11px] font-bold text-[#532C8C] tracking-[0.18em] uppercase block mb-1">
+                03 &mdash; Tailored Systems
+              </span>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0D0E14] tracking-tight">
+                Industries &amp; Clients We Serve
+              </h2>
             </div>
-          </KineticReveal>
+            <Link
+              href="/industries-we-serve"
+              className="text-xs font-mono uppercase tracking-wider text-[#525563] hover:text-[#F36F21] inline-flex items-center gap-1.5 transition-colors shrink-0"
+            >
+              <span>All Industries</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Bento 1: Wide Featured (7 Cols) */}
-            <div className="lg:col-span-7">
-              <SpotlightCard
-                spotlightColor="rgba(243, 111, 33, 0.16)"
-                borderGlow={0.9}
-                theme="light"
-                className="h-full rounded-3xl p-6 bg-white border border-[#E6E4DF] flex flex-col justify-between min-h-[200px]"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="w-12 h-12 rounded-2xl bg-[#FFF6F0] border border-[#F36F21]/25 flex items-center justify-center text-[#F36F21]">
-                      <Car className="w-6 h-6" />
-                    </div>
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#F36F21] font-bold">
-                      01 &middot; Crash Repair &amp; OEM
-                    </span>
-                  </div>
-                  <h3 className="font-display font-extrabold text-2xl text-[#0D0E14]">
-                    Automotive Body Shops
-                  </h3>
-                  <p className="text-sm text-[#525563] leading-relaxed max-w-xl">
-                    Complete crash repair supplies: 2K putty, high-build surfacers, OEM basecoats, and scratch-resistant clears engineered for zero-variance panel blending.
-                  </p>
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {["2K Putty", "High-Build Surfacers", "OEM Basecoats", "HS Clearcoats"].map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-[#FAF9F7] border border-[#E6E4DF] text-[#272935]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <Link
-                  href="/industries-we-serve"
-                  className="mt-6 pt-4 border-t border-[#E6E4DF] flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#0D0E14] hover:text-[#F36F21] transition-colors"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                num: "01",
+                title: "Automotive Body Shops",
+                desc: "2K putty, high-build surfacers, OEM basecoats & scratch-resistant clears.",
+                href: "/industries-we-serve",
+                tag: "Bodyshop Systems",
+                color: "#F36F21",
+                bg: "bg-[#FFF6F0]",
+                border: "border-[#F36F21]/25",
+                Icon: Car,
+              },
+              {
+                num: "02",
+                title: "Industrial Manufacturing",
+                desc: "Structural epoxies, polyurethane finishes & anti-corrosive primers.",
+                href: "/industrial-paints",
+                tag: "Industrial Systems",
+                color: "#0077C0",
+                bg: "bg-[#EFF8FF]",
+                border: "border-[#0077C0]/25",
+                Icon: Factory,
+              },
+              {
+                num: "03",
+                title: "Detailing & Ceramic",
+                desc: "Rubbing compounds, polishing pads, microfibres & gloss sealants.",
+                href: "/polishing-finishing",
+                tag: "Detailing Solutions",
+                color: "#532C8C",
+                bg: "bg-[#F5F0FC]",
+                border: "border-[#532C8C]/25",
+                Icon: RotaryBufferIcon,
+              },
+              {
+                num: "04",
+                title: "Workshops & Dealers",
+                desc: "Bulk trade pricing, same-day Pune dispatch & spectro shade matching.",
+                href: "/request-a-quote",
+                tag: "Commercial Supply",
+                color: "#E1251B",
+                bg: "bg-[#FFF1F0]",
+                border: "border-[#E1251B]/25",
+                Icon: Wrench,
+              },
+            ].map((item) => {
+              const Icon = item.Icon;
+              return (
+                <GlareHover
+                  key={item.num}
+                  width="100%"
+                  height="auto"
+                  background="#FFFFFF"
+                  borderRadius="18px"
+                  borderColor="#E6E4DF"
+                  glareColor={item.color}
+                  glareOpacity={0.22}
+                  glareAngle={-35}
+                  glareSize={220}
+                  transitionDuration={650}
+                  className="shadow-[0_2px_12px_-6px_rgba(13,14,20,0.06)] hover:shadow-[0_16px_32px_-12px_rgba(13,14,20,0.12)] transition-shadow"
                 >
-                  <span>Explore Bodyshop Systems</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </SpotlightCard>
-            </div>
-
-            {/* Bento 2: 5 Cols */}
-            <div className="lg:col-span-5">
-              <SpotlightCard
-                spotlightColor="rgba(0, 119, 192, 0.16)"
-                borderGlow={0.9}
-                theme="light"
-                className="h-full rounded-3xl p-6 bg-white border border-[#E6E4DF] flex flex-col justify-between min-h-[200px]"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="w-12 h-12 rounded-2xl bg-[#EFF8FF] border border-[#0077C0]/25 flex items-center justify-center text-[#0077C0]">
-                      <Factory className="w-6 h-6" />
+                  <Link
+                    href={item.href}
+                    className="w-full p-5 flex flex-col justify-between gap-4 text-left group"
+                  >
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between">
+                        <div
+                          className={`w-9 h-9 rounded-xl ${item.bg} border ${item.border} flex items-center justify-center`}
+                          style={{ color: item.color }}
+                        >
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <span className="font-mono text-[11px] font-bold text-[#525563]/60">
+                          {item.num}
+                        </span>
+                      </div>
+                      <h3 className="font-display font-bold text-base text-[#0D0E14] leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-[#525563] leading-relaxed line-clamp-2">
+                        {item.desc}
+                      </p>
                     </div>
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#0077C0] font-bold">
-                      02 &middot; Heavy Duty
-                    </span>
-                  </div>
-                  <h3 className="font-display font-extrabold text-xl text-[#0D0E14]">
-                    Industrial Manufacturing
-                  </h3>
-                  <p className="text-sm text-[#525563] leading-relaxed">
-                    Heavy structural epoxies, polyurethane finishes, pipeline coatings, and anti-corrosive equipment primers.
-                  </p>
-                </div>
-                <Link
-                  href="/industrial-paints"
-                  className="mt-6 pt-4 border-t border-[#E6E4DF] flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#0D0E14] hover:text-[#0077C0] transition-colors"
-                >
-                  <span>Industrial Systems</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </SpotlightCard>
-            </div>
-
-            {/* Bento 3: 5 Cols */}
-            <div className="lg:col-span-5">
-              <SpotlightCard
-                spotlightColor="rgba(83, 44, 140, 0.16)"
-                borderGlow={0.9}
-                theme="light"
-                className="h-full rounded-3xl p-6 bg-white border border-[#E6E4DF] flex flex-col justify-between min-h-[195px]"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="w-12 h-12 rounded-2xl bg-[#F5F0FC] border border-[#532C8C]/25 flex items-center justify-center text-[#532C8C]">
-                      <RotaryBufferIcon className="w-6 h-6" />
+                    <div className="pt-3 border-t border-[#E6E4DF] flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[#525563] group-hover:text-[#0D0E14] transition-colors">
+                      <span>{item.tag}</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                     </div>
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#532C8C] font-bold">
-                      03 &middot; Mirror Gloss
-                    </span>
-                  </div>
-                  <h3 className="font-display font-extrabold text-xl text-[#0D0E14]">
-                    Detailing &amp; Ceramic Studios
-                  </h3>
-                  <p className="text-sm text-[#525563] leading-relaxed">
-                    High-tier rubbing compounds, rotary &amp; DA polishing pads, microfibres, and gloss-restoring sealants.
-                  </p>
-                </div>
-                <Link
-                  href="/polishing-finishing"
-                  className="mt-6 pt-4 border-t border-[#E6E4DF] flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#0D0E14] hover:text-[#532C8C] transition-colors"
-                >
-                  <span>Detailing Solutions</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </SpotlightCard>
-            </div>
-
-            {/* Bento 4: Wide 7 Cols */}
-            <div className="lg:col-span-7">
-              <SpotlightCard
-                spotlightColor="rgba(225, 37, 27, 0.15)"
-                borderGlow={0.9}
-                theme="light"
-                className="h-full rounded-3xl p-6 bg-white border border-[#E6E4DF] flex flex-col justify-between min-h-[195px]"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="w-12 h-12 rounded-2xl bg-[#FFF1F0] border border-[#E1251B]/25 flex items-center justify-center text-[#E1251B]">
-                      <Wrench className="w-6 h-6" />
-                    </div>
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#E1251B] font-bold">
-                      04 &middot; B2B Trade &amp; Fleet
-                    </span>
-                  </div>
-                  <h3 className="font-display font-extrabold text-2xl text-[#0D0E14]">
-                    Workshops &amp; Trade Dealers
-                  </h3>
-                  <p className="text-sm text-[#525563] leading-relaxed max-w-xl">
-                    Bulk trade discounts, fast local Pimpri-Chinchwad &amp; Pune deliveries, and consistent computerized shade matching for regular supply needs.
-                  </p>
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {["Bulk Trade Pricing", "Same-Day Pune Dispatch", "Spectro Shade Match"].map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-[#FAF9F7] border border-[#E6E4DF] text-[#272935]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <Link
-                  href="/request-a-quote"
-                  className="mt-6 pt-4 border-t border-[#E6E4DF] flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#0D0E14] hover:text-[#E1251B] transition-colors"
-                >
-                  <span>Request Commercial Supply</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </SpotlightCard>
-            </div>
+                  </Link>
+                </GlareHover>
+              );
+            })}
           </div>
         </div>
       </section>

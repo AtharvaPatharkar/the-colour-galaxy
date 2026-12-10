@@ -56,7 +56,7 @@ export default function HomePage() {
       <Header />
 
       {/* 1. TOP VIDEO HERO BANNER */}
-      <section className="relative text-white py-20 lg:py-28 px-4 sm:px-6 lg:px-8 border-b-4 border-[#10B981] overflow-hidden min-h-[550px] flex items-center">
+      <section className="relative text-white py-20 lg:py-28 px-4 sm:px-6 lg:px-8 border-b-4 border-[#17479E] overflow-hidden min-h-[550px] flex items-center">
         {/* Background Video */}
         <video
           autoPlay
@@ -74,9 +74,9 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto relative z-10 w-full">
           <div className="max-w-3xl space-y-6">
             {/* Badge with vibrant luminous border & gold/cyan hint */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/40 border border-[#6EE7B7]/70 shadow-[0_0_15px_rgba(16, 185, 129, 0.35)] backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/40 border border-[#6EE7B7]/70 shadow-[0_0_15px_rgba(23, 71, 158, 0.35)] backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-[#6EE7B7] animate-pulse" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A7F3D0] via-[#10B981] to-[#67E8F9] text-xs font-extrabold tracking-widest uppercase">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A7F3D0] via-[#17479E] to-[#67E8F9] text-xs font-extrabold tracking-widest uppercase">
                 Corporate Automotive & Industrial Paint Supplier · Pune
               </span>
             </div>
@@ -87,7 +87,7 @@ export default function HomePage() {
                 PRECISION IN EVERY DROP,
               </span>
               <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#34D399] via-[#FF8C69] via-50% via-[#67E8F9] to-[#38BDF8] filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] via-[#FF8C69] via-50% via-[#67E8F9] to-[#38BDF8] filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
                 PERFECTION ON EVERY SURFACE.
               </span>
             </h1>
@@ -101,7 +101,7 @@ export default function HomePage() {
             <div className="pt-2 flex flex-wrap gap-4 items-center">
               <Link
                 href="/products"
-                className="px-7 py-3.5 rounded-lg bg-gradient-to-r from-[#34D399] via-[#10B981] to-[#0D9488] hover:brightness-110 text-black font-extrabold text-sm uppercase tracking-wider shadow-[0_0_20px_rgba(52,211,153,0.4)] inline-flex items-center gap-2 transition-transform hover:scale-105 active:scale-95"
+                className="px-7 py-3.5 rounded-lg bg-gradient-to-r from-[#38BDF8] via-[#17479E] to-[#0D9488] hover:brightness-110 text-black font-extrabold text-sm uppercase tracking-wider shadow-[0_0_20px_rgba(56, 189, 248,0.4)] inline-flex items-center gap-2 transition-transform hover:scale-105 active:scale-95"
               >
                 <span>Explore Catalogue</span>
                 <ArrowRight className="w-4 h-4 stroke-[2.5]" />
@@ -125,17 +125,17 @@ export default function HomePage() {
 
             {/* Verified highlights bar with jewel badge accents */}
             <div className="pt-6 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-white/20 text-xs font-semibold">
-              <div className="flex items-center gap-2.5 bg-black/30 px-3 py-1.5 rounded-md border border-amber-400/30 backdrop-blur-sm">
-                <CheckCircle2 className="w-4 h-4 text-[#34D399] shrink-0" />
-                <span className="text-amber-100">Genuine Brand Supply</span>
+              <div className="flex items-center gap-2.5 bg-black/30 px-3 py-1.5 rounded-md border border-sky-400/30 backdrop-blur-sm">
+                <CheckCircle2 className="w-4 h-4 text-[#38BDF8] shrink-0" />
+                <span className="text-blue-100">Genuine Brand Supply</span>
               </div>
               <div className="flex items-center gap-2.5 bg-black/30 px-3 py-1.5 rounded-md border border-cyan-400/30 backdrop-blur-sm">
                 <CheckCircle2 className="w-4 h-4 text-[#67E8F9] shrink-0" />
                 <span className="text-cyan-100">B2B & Retail Direct Pricing</span>
               </div>
-              <div className="flex items-center gap-2.5 bg-black/30 px-3 py-1.5 rounded-md border border-emerald-400/30 backdrop-blur-sm col-span-2 sm:col-span-1">
+              <div className="flex items-center gap-2.5 bg-black/30 px-3 py-1.5 rounded-md border border-sky-400/30 backdrop-blur-sm col-span-2 sm:col-span-1">
                 <CheckCircle2 className="w-4 h-4 text-[#6EE7B7] shrink-0" />
-                <span className="text-emerald-100">Pune / Pimpri Fast Dispatch</span>
+                <span className="text-blue-100">Pune / Pimpri Fast Dispatch</span>
               </div>
             </div>
           </div>
@@ -144,13 +144,13 @@ export default function HomePage() {
 
       {/* 2. FEATURED BRANDS (Document 04, Page 01) */}
       <section className="py-14 bg-slate-50/80 border-b border-slate-200/90 relative overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-10">
             <div>
-              <span className="text-xs font-bold text-[#10B981] tracking-widest uppercase flex items-center gap-1.5 mb-1">
-                <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
+              <span className="text-xs font-bold text-[#17479E] tracking-widest uppercase flex items-center gap-1.5 mb-1">
+                <span className="w-2 h-2 rounded-full bg-[#17479E] animate-pulse" />
                 Reputed Portfolio &middot; Authorized Partners
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight">
@@ -159,7 +159,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/brands"
-              className="text-xs font-bold text-[#0F172A] hover:text-[#10B981] flex items-center gap-1.5 transition group"
+              className="text-xs font-bold text-[#01326F] hover:text-[#17479E] flex items-center gap-1.5 transition group"
             >
               <span>View All Brands Directory</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -171,10 +171,10 @@ export default function HomePage() {
               <Link
                 key={brand.slug}
                 href={`/brands/${brand.slug}`}
-                className="group relative p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-2xl hover:shadow-emerald-500/15 hover:-translate-y-2.5 hover:border-emerald-500/50 active:scale-95 transition-all duration-350 ease-out text-center flex flex-col justify-between items-center h-40 cursor-pointer overflow-hidden"
+                className="group relative p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-2xl hover:shadow-blue-600/15 hover:-translate-y-2.5 hover:border-blue-600/50 active:scale-95 transition-all duration-350 ease-out text-center flex flex-col justify-between items-center h-40 cursor-pointer overflow-hidden"
               >
                 {/* Top Subtle Emerald Glow Hover Line */}
-                <div className="absolute top-0 inset-x-6 h-0.5 bg-gradient-to-r from-emerald-500/0 via-emerald-500/50 to-teal-400/0 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute top-0 inset-x-6 h-0.5 bg-gradient-to-r from-blue-600/0 via-blue-600/50 to-sky-400/0 opacity-0 group-hover:opacity-100 transition-opacity" />
 
                 <div className="w-full h-20 relative flex items-center justify-center p-2 group-hover:scale-110 transition-transform duration-350 ease-out">
                   <Image
@@ -186,10 +186,10 @@ export default function HomePage() {
                   />
                 </div>
                 <div className="w-full pt-2.5 border-t border-slate-100 flex items-center justify-center gap-1.5">
-                  <h3 className="font-bold text-xs text-[#0F172A] group-hover:text-[#10B981] transition-colors truncate">
+                  <h3 className="font-bold text-xs text-[#01326F] group-hover:text-[#17479E] transition-colors truncate">
                     {brand.name}
                   </h3>
-                  <ArrowRight className="w-3 h-3 text-[#10B981] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                  <ArrowRight className="w-3 h-3 text-[#17479E] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
                 </div>
               </Link>
             ))}
@@ -202,7 +202,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14 pb-6 border-b border-[#E5E5E5]">
             <div>
-              <span className="text-xs font-bold text-[#10B981] tracking-widest uppercase">
+              <span className="text-xs font-bold text-[#17479E] tracking-widest uppercase">
                 Complete Solutions
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111111] mt-1">
@@ -214,7 +214,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/products"
-              className="text-xs font-bold text-[#111111] hover:text-[#10B981] flex items-center gap-1.5 transition shrink-0 uppercase tracking-wider"
+              className="text-xs font-bold text-[#111111] hover:text-[#17479E] flex items-center gap-1.5 transition shrink-0 uppercase tracking-wider"
             >
               <span>View All Products</span>
               <ArrowRight className="w-4 h-4" />
@@ -239,11 +239,11 @@ export default function HomePage() {
                 >
                   {/* Left: Icon & Title */}
                   <div className="flex items-start sm:items-center gap-5 md:w-2/5">
-                    <div className="w-12 h-12 rounded-xl bg-[#F3F3F3] group-hover:bg-[#111111] text-[#111111] group-hover:text-[#10B981] flex items-center justify-center shrink-0 transition-colors duration-300">
+                    <div className="w-12 h-12 rounded-xl bg-[#F3F3F3] group-hover:bg-[#111111] text-[#111111] group-hover:text-[#17479E] flex items-center justify-center shrink-0 transition-colors duration-300">
                       <CategoryIcon className="w-6 h-6" />
                     </div>
                     <div>
-                      <h3 className="text-lg sm:text-xl font-bold text-[#111111] group-hover:text-[#10B981] transition-colors">
+                      <h3 className="text-lg sm:text-xl font-bold text-[#111111] group-hover:text-[#17479E] transition-colors">
                         {cat.name}
                       </h3>
                       <span className="text-xs text-[#777777] font-medium">
@@ -261,7 +261,7 @@ export default function HomePage() {
 
                   {/* Right: Direct Arrow Link */}
                   <div className="md:w-1/5 flex justify-end">
-                    <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#111111] group-hover:text-[#10B981] transition-colors">
+                    <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#111111] group-hover:text-[#17479E] transition-colors">
                       <span>Explore</span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform duration-300" />
                     </span>
@@ -278,7 +278,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-14 pb-6 border-b border-gray-200">
             <div>
-              <span className="text-xs font-bold text-[#10B981] tracking-widest uppercase">
+              <span className="text-xs font-bold text-[#17479E] tracking-widest uppercase">
                 Trade Certified Portfolio
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111111] mt-1">
@@ -290,7 +290,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/products"
-              className="px-5 py-2.5 rounded-lg bg-[#111111] hover:bg-black text-[#10B981] font-bold text-xs uppercase tracking-wider transition shadow-md shrink-0 flex items-center gap-2"
+              className="px-5 py-2.5 rounded-lg bg-[#111111] hover:bg-black text-[#17479E] font-bold text-xs uppercase tracking-wider transition shadow-md shrink-0 flex items-center gap-2"
             >
               <span>Explore Catalogue</span>
               <ArrowRight className="w-4 h-4" />
@@ -339,7 +339,7 @@ export default function HomePage() {
                         {/* Top Visual Area with Multicolour Gradient Banner & Text Over Image */}
                         <div className={`relative w-full h-72 sm:h-80 bg-gradient-to-br ${cardGradient} overflow-hidden flex items-center justify-center`}>
                           {/* Multicolour liquid paint light flares */}
-                          <div className="absolute -top-12 -left-12 w-48 h-48 rounded-full bg-[#10B981]/30 blur-2xl pointer-events-none" />
+                          <div className="absolute -top-12 -left-12 w-48 h-48 rounded-full bg-[#17479E]/30 blur-2xl pointer-events-none" />
                           <div className="absolute -bottom-12 -right-12 w-56 h-56 rounded-full bg-cyan-400/20 blur-2xl pointer-events-none" />
 
                           <Image
@@ -372,14 +372,14 @@ export default function HomePage() {
                           {/* Text Overlay directly on bottom of image */}
                           <div className="absolute bottom-3.5 left-3.5 right-3.5 z-30 pointer-events-auto space-y-1">
                             <div className="flex items-center gap-2">
-                              <span className="text-[10px] font-bold text-[#10B981] uppercase tracking-wider bg-black/60 px-2 py-0.5 rounded border border-[#10B981]/40 backdrop-blur-sm">
+                              <span className="text-[10px] font-bold text-[#17479E] uppercase tracking-wider bg-black/60 px-2 py-0.5 rounded border border-[#17479E]/40 backdrop-blur-sm">
                                 {prod.category}
                               </span>
                               <span className="text-[10px] text-gray-200 font-medium hidden sm:inline-block">
                                 Trade Certified Spec
                               </span>
                             </div>
-                            <h3 className="text-lg sm:text-xl font-bold text-white drop-shadow leading-tight group-hover:text-[#10B981] transition-colors">
+                            <h3 className="text-lg sm:text-xl font-bold text-white drop-shadow leading-tight group-hover:text-[#17479E] transition-colors">
                               <Link href={`/products/${prod.slug}`}>
                                 {prod.name}
                               </Link>
@@ -425,7 +425,7 @@ export default function HomePage() {
                                 onClick={() => handleToggleCompare(prod)}
                                 className={`py-1.5 px-3 rounded border text-xs font-semibold transition flex items-center justify-center gap-1 ${
                                   comparedProducts.some((p) => p.id === prod.id)
-                                    ? "bg-[#111111] text-[#10B981] border-[#111111]"
+                                    ? "bg-[#111111] text-[#17479E] border-[#111111]"
                                     : "bg-white text-gray-700 border-gray-300 hover:border-black"
                                 }`}
                               >
@@ -434,7 +434,7 @@ export default function HomePage() {
 
                               <Link
                                 href={`/request-a-quote?product=${encodeURIComponent(prod.name)}`}
-                                className="py-1.5 px-4 rounded bg-[#10B981] hover:bg-[#059669] text-black font-bold text-xs uppercase tracking-wider transition shadow-sm whitespace-nowrap inline-flex items-center gap-1.5"
+                                className="py-1.5 px-4 rounded bg-[#17479E] hover:bg-[#01326F] text-white font-bold text-xs uppercase tracking-wider transition shadow-sm whitespace-nowrap inline-flex items-center gap-1.5"
                               >
                                 <span>Get Quote</span>
                                 <ArrowRight className="w-3.5 h-3.5" />
@@ -464,7 +464,7 @@ export default function HomePage() {
                       </p>
                       <Link
                         href={`/products/${prod.slug}`}
-                        className={`inline-flex items-center gap-1.5 text-xs font-semibold text-[#10B981] hover:text-[#059669] uppercase tracking-wider pt-1 ${
+                        className={`inline-flex items-center gap-1.5 text-xs font-semibold text-[#17479E] hover:text-[#01326F] uppercase tracking-wider pt-1 ${
                           !isLeft ? "flex-row-reverse" : ""
                         }`}
                       >
@@ -483,7 +483,7 @@ export default function HomePage() {
       {/* 5. INDUSTRIES WE SERVE */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-          <span className="text-xs font-bold text-[#10B981] tracking-widest uppercase">Tailored Systems</span>
+          <span className="text-xs font-bold text-[#17479E] tracking-widest uppercase">Tailored Systems</span>
           <h2 className="text-3xl font-extrabold text-[#111111]">Industries & Clients We Serve</h2>
           <p className="text-sm text-[#555555]">
             Supplying automotive refinishers, multi-brand workshops, factories, detailing studios, and commercial fabricators.
@@ -493,17 +493,17 @@ export default function HomePage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <InteractiveTiltCard delayIndex={0}>
             <div>
-              <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#10B981] mb-5 group-hover:scale-110 group-hover:bg-emerald-50 transition-all duration-300">
-                <Car className="w-6 h-6 text-[#10B981]" />
+              <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#17479E] mb-5 group-hover:scale-110 group-hover:bg-blue-50 transition-all duration-300">
+                <Car className="w-6 h-6 text-[#17479E]" />
               </div>
-              <h3 className="font-bold text-base text-[#111111] mb-2 group-hover:text-[#10B981] transition-colors">
+              <h3 className="font-bold text-base text-[#111111] mb-2 group-hover:text-[#17479E] transition-colors">
                 Automotive Body Shops
               </h3>
               <p className="text-xs text-[#555555] leading-relaxed">
                 Complete crash repair supplies: 2K putty, high-build surfacers, OEM basecoats, and scratch-resistant clears.
               </p>
             </div>
-            <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400 group-hover:text-[#10B981] transition-colors">
+            <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400 group-hover:text-[#17479E] transition-colors">
               <span>Bodyshop Systems</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -511,17 +511,17 @@ export default function HomePage() {
 
           <InteractiveTiltCard delayIndex={1}>
             <div>
-              <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#10B981] mb-5 group-hover:scale-110 group-hover:bg-emerald-50 transition-all duration-300">
-                <Factory className="w-6 h-6 text-[#10B981]" />
+              <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#17479E] mb-5 group-hover:scale-110 group-hover:bg-blue-50 transition-all duration-300">
+                <Factory className="w-6 h-6 text-[#17479E]" />
               </div>
-              <h3 className="font-bold text-base text-[#111111] mb-2 group-hover:text-[#10B981] transition-colors">
+              <h3 className="font-bold text-base text-[#111111] mb-2 group-hover:text-[#17479E] transition-colors">
                 Industrial Manufacturing
               </h3>
               <p className="text-xs text-[#555555] leading-relaxed">
                 Heavy structural epoxies, polyurethane finishes, pipeline coatings, and industrial equipment primers.
               </p>
             </div>
-            <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400 group-hover:text-[#10B981] transition-colors">
+            <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400 group-hover:text-[#17479E] transition-colors">
               <span>Industrial Systems</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -529,17 +529,17 @@ export default function HomePage() {
 
           <InteractiveTiltCard delayIndex={2}>
             <div>
-              <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#10B981] mb-5 group-hover:scale-110 group-hover:bg-emerald-50 transition-all duration-300">
-                <RotaryBufferIcon className="w-6 h-6 text-[#10B981]" />
+              <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#17479E] mb-5 group-hover:scale-110 group-hover:bg-blue-50 transition-all duration-300">
+                <RotaryBufferIcon className="w-6 h-6 text-[#17479E]" />
               </div>
-              <h3 className="font-bold text-base text-[#111111] mb-2 group-hover:text-[#10B981] transition-colors">
+              <h3 className="font-bold text-base text-[#111111] mb-2 group-hover:text-[#17479E] transition-colors">
                 Detailing & Ceramic Studios
               </h3>
               <p className="text-xs text-[#555555] leading-relaxed">
                 High-tier rubbing compounds, polishing pads, microfibres, and premium gloss-restoring solutions.
               </p>
             </div>
-            <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400 group-hover:text-[#10B981] transition-colors">
+            <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400 group-hover:text-[#17479E] transition-colors">
               <span>Detailing Solutions</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -547,17 +547,17 @@ export default function HomePage() {
 
           <InteractiveTiltCard delayIndex={3}>
             <div>
-              <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#10B981] mb-5 group-hover:scale-110 group-hover:bg-emerald-50 transition-all duration-300">
-                <Wrench className="w-6 h-6 text-[#10B981]" />
+              <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#17479E] mb-5 group-hover:scale-110 group-hover:bg-blue-50 transition-all duration-300">
+                <Wrench className="w-6 h-6 text-[#17479E]" />
               </div>
-              <h3 className="font-bold text-base text-[#111111] mb-2 group-hover:text-[#10B981] transition-colors">
+              <h3 className="font-bold text-base text-[#111111] mb-2 group-hover:text-[#17479E] transition-colors">
                 Workshops & Dealers
               </h3>
               <p className="text-xs text-[#555555] leading-relaxed">
                 Bulk trade discounts, fast local Pune deliveries, and consistent shade matching for regular supply needs.
               </p>
             </div>
-            <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400 group-hover:text-[#10B981] transition-colors">
+            <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400 group-hover:text-[#17479E] transition-colors">
               <span>Commercial Supply</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -566,7 +566,7 @@ export default function HomePage() {
       </section>
 
       {/* 6. CALL TO ACTION & CATALOGUE DOWNLOAD */}
-      <section className="bg-[#111111] text-white py-16 px-4 sm:px-6 lg:px-8 border-t-2 border-[#10B981]">
+      <section className="bg-[#111111] text-white py-16 px-4 sm:px-6 lg:px-8 border-t-2 border-[#17479E]">
         <div className="max-w-5xl mx-auto text-center space-y-6">
           <h2 className="text-2xl sm:text-4xl font-extrabold">
             Ready to Streamline Your Paint & Refinish Requirements?
@@ -577,7 +577,7 @@ export default function HomePage() {
           <div className="pt-2 flex flex-wrap justify-center gap-4">
             <Link
               href="/request-a-quote"
-              className="px-8 py-3.5 rounded bg-[#10B981] hover:bg-[#059669] text-black font-extrabold text-xs uppercase tracking-wider transition shadow-lg"
+              className="px-8 py-3.5 rounded bg-[#17479E] hover:bg-[#01326F] text-white font-extrabold text-xs uppercase tracking-wider transition shadow-lg"
             >
               Request a Quotation
             </Link>
@@ -585,7 +585,7 @@ export default function HomePage() {
               href="/technical-resources"
               className="px-8 py-3.5 rounded bg-transparent hover:bg-[#222222] text-white border border-gray-600 font-bold text-xs uppercase tracking-wider transition inline-flex items-center gap-2"
             >
-              <Download className="w-4 h-4 text-[#10B981]" />
+              <Download className="w-4 h-4 text-[#17479E]" />
               Download Catalogues
             </Link>
           </div>

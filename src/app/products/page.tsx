@@ -84,23 +84,23 @@ export default function ProductsPage() {
       <Header />
 
       {/* Hero Banner with Kinetic Text & Glow */}
-      <section className="bg-fluid-banner text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-2 border-[#10B981] relative overflow-hidden">
-        <div className="absolute top-1/2 right-12 -translate-y-1/2 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
+      <section className="bg-fluid-banner text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-2 border-[#17479E] relative overflow-hidden">
+        <div className="absolute top-1/2 right-12 -translate-y-1/2 w-80 h-80 rounded-full bg-blue-600/10 blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto space-y-4 relative z-10 animate-fade-in-up">
           <div className="flex items-center gap-2 text-xs text-gray-300">
-            <Link href="/" className="hover:text-[#10B981] transition">Home</Link>
+            <Link href="/" className="hover:text-[#17479E] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-500" />
-            <span className="text-[#10B981] font-semibold">Products Catalogue</span>
+            <span className="text-[#17479E] font-semibold">Products Catalogue</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/60 text-[#10B981] text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
-            <Boxes className="w-3.5 h-3.5 text-[#10B981] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#17479E]/15 border border-[#17479E]/60 text-[#17479E] text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
+            <Boxes className="w-3.5 h-3.5 text-[#17479E] animate-pulse" />
             OEM Formulations · Commercial Systems · Batch Stock
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-            Product Catalogue &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 animate-text-shimmer">Solutions</span>
+            Product Catalogue &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-cyan-400 animate-text-shimmer">Solutions</span>
           </h1>
 
           <p className="text-base sm:text-lg text-gray-200 max-w-3xl font-light leading-relaxed">
@@ -113,7 +113,7 @@ export default function ProductsPage() {
               onClick={() => setSelectedCategory("all")}
               className={`px-3.5 py-1.5 rounded-full transition-all ${
                 selectedCategory === "all"
-                  ? "bg-[#10B981] text-black font-bold shadow-md shadow-emerald-500/20"
+                  ? "bg-[#17479E] text-white font-bold shadow-md shadow-blue-600/20"
                   : "bg-white/10 text-gray-200 hover:bg-white/20 border border-white/15"
               }`}
             >
@@ -129,7 +129,7 @@ export default function ProductsPage() {
                   onClick={() => setSelectedCategory(active ? "all" : cat.name)}
                   className={`px-3.5 py-1.5 rounded-full transition-all ${
                     active
-                      ? "bg-[#10B981] text-black font-bold shadow-md shadow-emerald-500/20"
+                      ? "bg-[#17479E] text-white font-bold shadow-md shadow-blue-600/20"
                       : "bg-white/10 text-gray-200 hover:bg-white/20 border border-white/15"
                   }`}
                 >
@@ -148,15 +148,15 @@ export default function ProductsPage() {
           <aside className="lg:col-span-1 space-y-6">
             <div className="p-6 rounded-2xl border border-slate-200/90 bg-slate-50/80 backdrop-blur-sm space-y-6 shadow-sm sticky top-28">
               <div className="flex justify-between items-center pb-4 border-b border-slate-200">
-                <h3 className="font-bold text-sm text-[#0F172A] flex items-center gap-2">
-                  <SlidersHorizontal className="w-4 h-4 text-[#10B981]" />
+                <h3 className="font-bold text-sm text-[#01326F] flex items-center gap-2">
+                  <SlidersHorizontal className="w-4 h-4 text-[#17479E]" />
                   Filters &amp; Refinements
                 </h3>
                 <button
                   onClick={handleClearFilters}
                   className="text-xs text-slate-500 hover:text-black flex items-center gap-1 transition-colors"
                 >
-                  <RotateCcw className="w-3 h-3 text-[#10B981]" /> Reset
+                  <RotateCcw className="w-3 h-3 text-[#17479E]" /> Reset
                 </button>
               </div>
 
@@ -165,7 +165,7 @@ export default function ProductsPage() {
                 <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center justify-between">
                   <span>Search</span>
                   {searchTerm && (
-                    <span className="text-[10px] text-emerald-600 font-semibold lowercase">filtering</span>
+                    <span className="text-[10px] text-blue-700 font-semibold lowercase">filtering</span>
                   )}
                 </label>
                 <div className="relative">
@@ -174,7 +174,7 @@ export default function ProductsPage() {
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="Search product, code, or brand..."
-                    className="w-full pl-9 pr-3 py-2.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-[#10B981] focus:ring-2 focus:ring-emerald-500/20 bg-white transition-all shadow-sm"
+                    className="w-full pl-9 pr-3 py-2.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-[#17479E] focus:ring-2 focus:ring-blue-600/20 bg-white transition-all shadow-sm"
                   />
                   <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                 </div>
@@ -188,7 +188,7 @@ export default function ProductsPage() {
                 <select
                   value={selectedBrand}
                   onChange={(e) => setSelectedBrand(e.target.value)}
-                  className="w-full p-2.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-[#10B981] focus:ring-2 focus:ring-emerald-500/20 bg-white transition-all shadow-sm font-medium"
+                  className="w-full p-2.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-[#17479E] focus:ring-2 focus:ring-blue-600/20 bg-white transition-all shadow-sm font-medium"
                 >
                   <option value="all">All Brands ({BRANDS_LIST.length})</option>
                   {BRANDS_LIST.map((b) => (
@@ -207,7 +207,7 @@ export default function ProductsPage() {
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="w-full p-2.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-[#10B981] focus:ring-2 focus:ring-emerald-500/20 bg-white transition-all shadow-sm font-medium"
+                  className="w-full p-2.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-[#17479E] focus:ring-2 focus:ring-blue-600/20 bg-white transition-all shadow-sm font-medium"
                 >
                   <option value="all">All Categories ({CATEGORIES_LIST.length})</option>
                   {CATEGORIES_LIST.map((c) => (
@@ -219,10 +219,10 @@ export default function ProductsPage() {
               </div>
 
               {/* Bulk Enquiry Direct Banner */}
-              <div className="p-5 rounded-2xl bg-[#0F172A] text-white space-y-3.5 border border-slate-800 shadow-xl relative overflow-hidden group">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
+              <div className="p-5 rounded-2xl bg-[#01326F] text-white space-y-3.5 border border-slate-800 shadow-xl relative overflow-hidden group">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-blue-600/10 rounded-full blur-2xl pointer-events-none" />
 
-                <div className="flex items-center gap-2 text-[#10B981] font-bold text-xs uppercase tracking-wider">
+                <div className="flex items-center gap-2 text-[#17479E] font-bold text-xs uppercase tracking-wider">
                   <Layers className="w-4 h-4" />
                   <span>Bulk Trade Quotes</span>
                 </div>
@@ -233,7 +233,7 @@ export default function ProductsPage() {
 
                 <Link
                   href="/request-a-quote?bulk=true"
-                  className="block text-center py-2.5 px-3 rounded-xl bg-[#10B981] hover:bg-[#059669] active:scale-95 text-black font-extrabold text-xs uppercase tracking-wider transition-all shadow-md shadow-emerald-500/25"
+                  className="block text-center py-2.5 px-3 rounded-xl bg-[#17479E] hover:bg-[#01326F] active:scale-95 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-md shadow-blue-600/25"
                 >
                   Submit Bulk Schedule
                 </Link>
@@ -246,7 +246,7 @@ export default function ProductsPage() {
             {/* Top Bar Sort and Results Count */}
             <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pb-4 border-b border-slate-200">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] animate-pulse" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#17479E] animate-pulse" />
                 <span className="text-xs text-slate-600 font-medium">
                   Showing <strong className="text-black font-extrabold">{filteredProducts.length}</strong> active formulations
                 </span>
@@ -257,7 +257,7 @@ export default function ProductsPage() {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="p-2 rounded-xl border border-slate-300 focus:outline-none focus:border-[#10B981] bg-white text-xs font-semibold shadow-sm"
+                  className="p-2 rounded-xl border border-slate-300 focus:outline-none focus:border-[#17479E] bg-white text-xs font-semibold shadow-sm"
                 >
                   <option value="name-asc">Product Name (A - Z)</option>
                   <option value="name-desc">Product Name (Z - A)</option>
@@ -288,7 +288,7 @@ export default function ProductsPage() {
                 </p>
                 <button
                   onClick={handleClearFilters}
-                  className="px-5 py-2.5 rounded-xl bg-[#10B981] hover:bg-[#059669] text-black font-extrabold text-xs uppercase tracking-wider shadow-md transition-all"
+                  className="px-5 py-2.5 rounded-xl bg-[#17479E] hover:bg-[#01326F] text-white font-extrabold text-xs uppercase tracking-wider shadow-md transition-all"
                 >
                   Reset All Filters
                 </button>

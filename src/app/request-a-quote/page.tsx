@@ -49,14 +49,14 @@ export default function RequestAQuotePage() {
       <Header />
 
       {/* Header Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#10B981]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#17479E]">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#10B981] transition">Home</Link>
+            <Link href="/" className="hover:text-[#17479E] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#10B981] font-semibold">Request a Quote</span>
+            <span className="text-[#17479E] font-semibold">Request a Quote</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#10B981]/20 border border-[#10B981] text-[#10B981] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#17479E]/20 border border-[#17479E] text-[#17479E] text-xs font-bold tracking-wider uppercase">
             Official Commercial Enquiry
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -70,8 +70,8 @@ export default function RequestAQuotePage() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 flex-1 w-full">
         {submitted ? (
-          <div className="p-10 rounded-2xl border border-[#10B981] bg-[#F9F9F9] text-center space-y-4 max-w-xl mx-auto shadow-xl">
-            <div className="w-16 h-16 rounded-full bg-[#10B981] text-black flex items-center justify-center mx-auto">
+          <div className="p-10 rounded-2xl border border-[#17479E] bg-[#F9F9F9] text-center space-y-4 max-w-xl mx-auto shadow-xl">
+            <div className="w-16 h-16 rounded-full bg-[#17479E] text-white flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-10 h-10" />
             </div>
             <h2 className="text-2xl font-extrabold text-[#111111]">Enquiry Received Successfully!</h2>
@@ -87,7 +87,7 @@ export default function RequestAQuotePage() {
               </button>
               <Link
                 href="/products"
-                className="px-6 py-2.5 rounded bg-[#10B981] text-black font-bold text-xs uppercase"
+                className="px-6 py-2.5 rounded bg-[#17479E] text-white font-bold text-xs uppercase"
               >
                 Browse Catalogue
               </Link>
@@ -98,7 +98,7 @@ export default function RequestAQuotePage() {
             {/* Left Side: Commercial Information, Assurance & Details */}
             <div className="lg:col-span-5 space-y-8">
               <div className="space-y-3">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#10B981]">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#17479E]">
                   Direct Trade Desk
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight">
@@ -112,7 +112,7 @@ export default function RequestAQuotePage() {
               {/* Benefits / Guarantees Highlights */}
               <div className="space-y-6 pt-2">
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-[#F5F5F5] text-[#10B981] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[#F5F5F5] text-[#17479E] flex items-center justify-center shrink-0">
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <div>
@@ -124,7 +124,7 @@ export default function RequestAQuotePage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-[#F5F5F5] text-[#10B981] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[#F5F5F5] text-[#17479E] flex items-center justify-center shrink-0">
                     <PackageCheck className="w-5 h-5" />
                   </div>
                   <div>
@@ -136,7 +136,7 @@ export default function RequestAQuotePage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-[#F5F5F5] text-[#10B981] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[#F5F5F5] text-[#17479E] flex items-center justify-center shrink-0">
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
@@ -151,12 +151,12 @@ export default function RequestAQuotePage() {
               {/* Contact Card */}
               <div className="p-6 rounded-2xl bg-[#111111] text-white space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#10B981]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#17479E]">
                     Immediate Assistance
                   </span>
                   <span className="flex h-2 w-2 relative">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
                   </span>
                 </div>
                 <p className="text-xs text-gray-300 leading-relaxed">
@@ -164,13 +164,13 @@ export default function RequestAQuotePage() {
                 </p>
                 <div className="pt-2 border-t border-gray-800 space-y-2 text-xs">
                   <div className="flex items-center gap-3">
-                    <Phone className="w-4 h-4 text-[#10B981]" />
-                    <a href="tel:+919876543210" className="hover:text-[#10B981] font-semibold transition">
+                    <Phone className="w-4 h-4 text-[#17479E]" />
+                    <a href="tel:+919876543210" className="hover:text-[#17479E] font-semibold transition">
                       +91 98765 43210
                     </a>
                   </div>
                   <div className="flex items-center gap-3">
-                    <MapPin className="w-4 h-4 text-[#10B981]" />
+                    <MapPin className="w-4 h-4 text-[#17479E]" />
                     <span className="text-gray-400">Pimpri-Chinchwad, Pune, Maharashtra</span>
                   </div>
                 </div>
@@ -181,7 +181,7 @@ export default function RequestAQuotePage() {
             <div className="lg:col-span-7">
               <div className="bg-white border border-[#E5E5E5] rounded-2xl shadow-xl p-6 sm:p-10">
                 <div className="mb-6 pb-4 border-b border-gray-100">
-                  <span className="text-xs font-bold text-[#10B981] uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#17479E] uppercase tracking-wider">
                     RFQ Form
                   </span>
                   <h3 className="text-xl font-extrabold text-[#111111] mt-1">
@@ -196,7 +196,7 @@ export default function RequestAQuotePage() {
                   {/* Customer Contact Information */}
                   <div className="space-y-4">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-2">
-                      <User className="w-3.5 h-3.5 text-[#10B981]" />
+                      <User className="w-3.5 h-3.5 text-[#17479E]" />
                       Contact & Business Details
                     </h4>
 
@@ -211,7 +211,7 @@ export default function RequestAQuotePage() {
                           placeholder="e.g. Rahul Sharma"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="w-full p-3 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#10B981] transition"
+                          className="w-full p-3 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#17479E] transition"
                         />
                       </div>
 
@@ -225,7 +225,7 @@ export default function RequestAQuotePage() {
                           placeholder="e.g. +91 98765 43210"
                           value={formData.mobile}
                           onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
-                          className="w-full p-3 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#10B981] transition"
+                          className="w-full p-3 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#17479E] transition"
                         />
                       </div>
 
@@ -238,7 +238,7 @@ export default function RequestAQuotePage() {
                           placeholder="e.g. rahul@example.com"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full p-3 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#10B981] transition"
+                          className="w-full p-3 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#17479E] transition"
                         />
                       </div>
 
@@ -251,7 +251,7 @@ export default function RequestAQuotePage() {
                           placeholder="e.g. Precision Bodyshop"
                           value={formData.company}
                           onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                          className="w-full p-3 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#10B981] transition"
+                          className="w-full p-3 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#17479E] transition"
                         />
                       </div>
 
@@ -265,7 +265,7 @@ export default function RequestAQuotePage() {
                           placeholder="e.g. Pimpri-Chinchwad, Pune"
                           value={formData.city}
                           onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                          className="w-full p-3 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#10B981] transition"
+                          className="w-full p-3 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#17479E] transition"
                         />
                       </div>
                     </div>
@@ -274,7 +274,7 @@ export default function RequestAQuotePage() {
                   {/* Requirement Details */}
                   <div className="space-y-4 pt-4 border-t border-gray-100">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-2">
-                      <FileText className="w-3.5 h-3.5 text-[#10B981]" />
+                      <FileText className="w-3.5 h-3.5 text-[#17479E]" />
                       Product Requirement
                     </h4>
 
@@ -286,7 +286,7 @@ export default function RequestAQuotePage() {
                         <select
                           value={formData.category}
                           onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                          className="w-full p-3 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#10B981] bg-white transition"
+                          className="w-full p-3 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#17479E] bg-white transition"
                         >
                           {CATEGORIES_LIST.map((c) => (
                             <option key={c.slug} value={c.name}>
@@ -302,7 +302,7 @@ export default function RequestAQuotePage() {
                             type="checkbox"
                             checked={formData.isBulk}
                             onChange={(e) => setFormData({ ...formData, isBulk: e.target.checked })}
-                            className="rounded border-gray-300 text-[#10B981] focus:ring-[#10B981] w-4 h-4"
+                            className="rounded border-gray-300 text-[#17479E] focus:ring-[#17479E] w-4 h-4"
                           />
                           <span>Bulk / Multi-Product Order</span>
                         </label>
@@ -318,7 +318,7 @@ export default function RequestAQuotePage() {
                           placeholder="Please list the products, quantities (e.g. 10 litres 2K Clearcoat, 20 boxes Norton Sanding Discs P320), or specific shade code..."
                           value={formData.requirement}
                           onChange={(e) => setFormData({ ...formData, requirement: e.target.value })}
-                          className="w-full p-3 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#10B981] transition"
+                          className="w-full p-3 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#17479E] transition"
                         />
                       </div>
                     </div>
@@ -328,7 +328,7 @@ export default function RequestAQuotePage() {
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="w-full py-4 rounded-xl bg-[#10B981] hover:bg-[#059669] text-black font-extrabold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2"
+                      className="w-full py-4 rounded-xl bg-[#17479E] hover:bg-[#01326F] text-white font-extrabold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2"
                     >
                       <Send className="w-4 h-4" /> Submit Quotation Request
                     </button>

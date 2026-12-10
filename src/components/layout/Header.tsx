@@ -27,27 +27,27 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-7 text-sm font-medium">
-            <Link href="/" className="text-white hover:text-[#10B981] transition">
+            <Link href="/" className="text-white hover:text-[#17479E] transition">
               Home
             </Link>
 
             {/* About Us Dropdown */}
             <div className="relative group py-2">
-              <Link href="/about-us" className="flex items-center gap-1 hover:text-[#10B981] transition">
+              <Link href="/about-us" className="flex items-center gap-1 hover:text-[#17479E] transition">
                 <span>About Us</span>
                 <ChevronDown className="w-3.5 h-3.5 group-hover:rotate-180 transition-transform duration-200" />
               </Link>
               <div className="absolute top-full left-0 w-52 bg-[#171717] border border-[#2b2b2b] rounded-lg shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                <Link href="/about-us" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#10B981] transition">
+                <Link href="/about-us" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#17479E] transition">
                   Overview
                 </Link>
-                <Link href="/vision-mission" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#10B981] transition">
+                <Link href="/vision-mission" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#17479E] transition">
                   Our Vision & Mission
                 </Link>
-                <Link href="/why-choose-us" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#10B981] transition">
+                <Link href="/why-choose-us" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#17479E] transition">
                   Why Choose Us
                 </Link>
-                <Link href="/infrastructure" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#10B981] transition">
+                <Link href="/infrastructure" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#17479E] transition">
                   Our Infrastructure
                 </Link>
               </div>
@@ -55,7 +55,7 @@ export function Header() {
 
             {/* Products Mega Menu Trigger */}
             <div className="relative group py-2">
-              <Link href="/products" className="flex items-center gap-1 text-white hover:text-[#10B981] transition">
+              <Link href="/products" className="flex items-center gap-1 text-white hover:text-[#17479E] transition">
                 <span>Products</span>
                 <ChevronDown className="w-3.5 h-3.5 group-hover:rotate-180 transition-transform duration-200" />
               </Link>
@@ -67,34 +67,34 @@ export function Header() {
                     <h4 className="text-white font-bold text-sm">Product Catalogue & Refinish Systems</h4>
                     <p className="text-xs text-gray-400">Discover paints, abrasives, and detailing products</p>
                   </div>
-                  <Link href="/products" className="text-xs text-[#10B981] hover:underline flex items-center gap-1 font-semibold">
+                  <Link href="/products" className="text-xs text-[#17479E] hover:underline flex items-center gap-1 font-semibold">
                     View Complete Catalogue <ArrowRight className="w-3 h-3" />
                   </Link>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <Link href="/automotive-paints" className="p-3 rounded-lg hover:bg-[#1f1f1f] border border-transparent hover:border-[#333333] transition group/item">
-                    <div className="font-semibold text-white group-hover/item:text-[#10B981] text-sm">Automotive Paints</div>
+                    <div className="font-semibold text-white group-hover/item:text-[#17479E] text-sm">Automotive Paints</div>
                     <p className="text-xs text-gray-400 mt-1">Basecoats, clearcoats, primers, and OEM finishes.</p>
                   </Link>
                   <Link href="/industrial-paints" className="p-3 rounded-lg hover:bg-[#1f1f1f] border border-transparent hover:border-[#333333] transition group/item">
-                    <div className="font-semibold text-white group-hover/item:text-[#10B981] text-sm">Industrial Paints</div>
+                    <div className="font-semibold text-white group-hover/item:text-[#17479E] text-sm">Industrial Paints</div>
                     <p className="text-xs text-gray-400 mt-1">Epoxy, polyurethane, anti-corrosive, and protective coatings.</p>
                   </Link>
                   <Link href="/automotive-refinish" className="p-3 rounded-lg hover:bg-[#1f1f1f] border border-transparent hover:border-[#333333] transition group/item">
-                    <div className="font-semibold text-white group-hover/item:text-[#10B981] text-sm">Automotive Refinish</div>
+                    <div className="font-semibold text-white group-hover/item:text-[#17479E] text-sm">Automotive Refinish</div>
                     <p className="text-xs text-gray-400 mt-1">Professional body-shop materials and surface repair.</p>
                   </Link>
                   <Link href="/abrasives-sanding" className="p-3 rounded-lg hover:bg-[#1f1f1f] border border-transparent hover:border-[#333333] transition group/item">
-                    <div className="font-semibold text-white group-hover/item:text-[#10B981] text-sm">Abrasives & Sanding</div>
+                    <div className="font-semibold text-white group-hover/item:text-[#17479E] text-sm">Abrasives & Sanding</div>
                     <p className="text-xs text-gray-400 mt-1">Sanding discs, abrasive sheets, rolls, and dry sanding.</p>
                   </Link>
                   <Link href="/polishing-finishing" className="p-3 rounded-lg hover:bg-[#1f1f1f] border border-transparent hover:border-[#333333] transition group/item">
-                    <div className="font-semibold text-white group-hover/item:text-[#10B981] text-sm">Polishing & Finishing</div>
+                    <div className="font-semibold text-white group-hover/item:text-[#17479E] text-sm">Polishing & Finishing</div>
                     <p className="text-xs text-gray-400 mt-1">Compounding, polishing pads, waxes, and ceramic solutions.</p>
                   </Link>
                   <Link href="/colour-matching-solutions" className="p-3 rounded-lg hover:bg-[#1f1f1f] border border-transparent hover:border-[#333333] transition group/item">
-                    <div className="font-semibold text-white group-hover/item:text-[#10B981] text-sm flex items-center gap-1.5">
+                    <div className="font-semibold text-white group-hover/item:text-[#17479E] text-sm flex items-center gap-1.5">
                       Colour Matching
                     </div>
                     <p className="text-xs text-gray-400 mt-1">Precision computerized shade creation and formulations.</p>
@@ -105,64 +105,64 @@ export function Header() {
 
             {/* Brands Dropdown */}
             <div className="relative group py-2">
-              <Link href="/brands" className="flex items-center gap-1 hover:text-[#10B981] transition">
+              <Link href="/brands" className="flex items-center gap-1 hover:text-[#17479E] transition">
                 <span>Brands</span>
                 <ChevronDown className="w-3.5 h-3.5 group-hover:rotate-180 transition-transform duration-200" />
               </Link>
               <div className="absolute top-full left-0 w-48 bg-[#171717] border border-[#2b2b2b] rounded-lg shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                <Link href="/brands" className="block px-4 py-2 font-semibold text-[#10B981] hover:bg-[#222222] transition border-b border-[#2b2b2b]">
+                <Link href="/brands" className="block px-4 py-2 font-semibold text-[#17479E] hover:bg-[#222222] transition border-b border-[#2b2b2b]">
                   All Brands
                 </Link>
-                <Link href="/brands/3m" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#10B981] transition">
+                <Link href="/brands/3m" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#17479E] transition">
                   3M
                 </Link>
-                <Link href="/brands/norton" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#10B981] transition">
+                <Link href="/brands/norton" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#17479E] transition">
                   Norton
                 </Link>
-                <Link href="/brands/esdee-paints" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#10B981] transition">
+                <Link href="/brands/esdee-paints" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#17479E] transition">
                   Esdee Paints
                 </Link>
-                <Link href="/brands/jotun" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#10B981] transition">
+                <Link href="/brands/jotun" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#17479E] transition">
                   Jotun
                 </Link>
-                <Link href="/brands/asian-paints" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#10B981] transition">
+                <Link href="/brands/asian-paints" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#17479E] transition">
                   Asian Paints
                 </Link>
               </div>
             </div>
 
-            <Link href="/industries-we-serve" className="hover:text-[#10B981] transition">
+            <Link href="/industries-we-serve" className="hover:text-[#17479E] transition">
               Industries
             </Link>
 
-            <Link href="/applications" className="hover:text-[#10B981] transition">
+            <Link href="/applications" className="hover:text-[#17479E] transition">
               Applications
             </Link>
 
-            <Link href="/gallery" className="hover:text-[#10B981] transition">
+            <Link href="/gallery" className="hover:text-[#17479E] transition">
               Gallery
             </Link>
 
             {/* Resources Dropdown */}
             <div className="relative group py-2">
-              <span className="flex items-center gap-1 cursor-pointer hover:text-[#10B981] transition">
+              <span className="flex items-center gap-1 cursor-pointer hover:text-[#17479E] transition">
                 <span>Resources</span>
                 <ChevronDown className="w-3.5 h-3.5 group-hover:rotate-180 transition-transform duration-200" />
               </span>
               <div className="absolute top-full left-0 w-48 bg-[#171717] border border-[#2b2b2b] rounded-lg shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                <Link href="/technical-resources" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#10B981] transition">
+                <Link href="/technical-resources" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#17479E] transition">
                   Technical Resources
                 </Link>
-                <Link href="/blog" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#10B981] transition">
+                <Link href="/blog" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#17479E] transition">
                   Blog & Knowledge
                 </Link>
-                <Link href="/faqs" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#10B981] transition">
+                <Link href="/faqs" className="block px-4 py-2 hover:bg-[#222222] hover:text-[#17479E] transition">
                   FAQs
                 </Link>
               </div>
             </div>
 
-            <Link href="/contact-us" className="hover:text-[#10B981] transition">
+            <Link href="/contact-us" className="hover:text-[#17479E] transition">
               Contact
             </Link>
           </nav>
@@ -178,7 +178,7 @@ export function Header() {
             </Link>
             <Link
               href="/request-a-quote"
-              className="px-5 py-2.5 rounded bg-[#10B981] hover:bg-[#059669] text-black font-bold text-xs uppercase tracking-wider transition shadow-md"
+              className="px-5 py-2.5 rounded bg-[#17479E] hover:bg-[#01326F] text-white font-bold text-xs uppercase tracking-wider transition shadow-md"
             >
               Request a Quote
             </Link>
@@ -188,7 +188,7 @@ export function Header() {
           <div className="lg:hidden flex items-center gap-2">
             <Link
               href="/request-a-quote"
-              className="px-3 py-1.5 rounded bg-[#10B981] text-black font-bold text-xs"
+              className="px-3 py-1.5 rounded bg-[#17479E] text-white font-bold text-xs"
             >
               Quote
             </Link>
@@ -209,7 +209,7 @@ export function Header() {
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-white hover:text-[#10B981] font-semibold"
+            className="block py-2 text-white hover:text-[#17479E] font-semibold"
           >
             Home
           </Link>
@@ -217,20 +217,20 @@ export function Header() {
           <div>
             <button
               onClick={() => setProductsOpen(!productsOpen)}
-              className="w-full flex justify-between items-center py-2 text-white hover:text-[#10B981] font-semibold"
+              className="w-full flex justify-between items-center py-2 text-white hover:text-[#17479E] font-semibold"
             >
               <span>Products</span>
               <ChevronDown className={`w-4 h-4 transition-transform ${productsOpen ? "rotate-180" : ""}`} />
             </button>
             {productsOpen && (
-              <div className="pl-4 space-y-2 py-2 text-sm text-gray-300 border-l-2 border-[#10B981] ml-2">
-                <Link href="/products" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#10B981]">All Products</Link>
-                <Link href="/automotive-paints" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#10B981]">Automotive Paints</Link>
-                <Link href="/industrial-paints" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#10B981]">Industrial Paints</Link>
-                <Link href="/automotive-refinish" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#10B981]">Automotive Refinish</Link>
-                <Link href="/abrasives-sanding" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#10B981]">Abrasives & Sanding</Link>
-                <Link href="/polishing-finishing" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#10B981]">Polishing & Finishing</Link>
-                <Link href="/colour-matching-solutions" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#10B981]">Colour Matching</Link>
+              <div className="pl-4 space-y-2 py-2 text-sm text-gray-300 border-l-2 border-[#17479E] ml-2">
+                <Link href="/products" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#17479E]">All Products</Link>
+                <Link href="/automotive-paints" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#17479E]">Automotive Paints</Link>
+                <Link href="/industrial-paints" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#17479E]">Industrial Paints</Link>
+                <Link href="/automotive-refinish" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#17479E]">Automotive Refinish</Link>
+                <Link href="/abrasives-sanding" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#17479E]">Abrasives & Sanding</Link>
+                <Link href="/polishing-finishing" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#17479E]">Polishing & Finishing</Link>
+                <Link href="/colour-matching-solutions" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#17479E]">Colour Matching</Link>
               </div>
             )}
           </div>
@@ -238,45 +238,45 @@ export function Header() {
           <div>
             <button
               onClick={() => setBrandsOpen(!brandsOpen)}
-              className="w-full flex justify-between items-center py-2 text-white hover:text-[#10B981] font-semibold"
+              className="w-full flex justify-between items-center py-2 text-white hover:text-[#17479E] font-semibold"
             >
               <span>Brands</span>
               <ChevronDown className={`w-4 h-4 transition-transform ${brandsOpen ? "rotate-180" : ""}`} />
             </button>
             {brandsOpen && (
-              <div className="pl-4 space-y-2 py-2 text-sm text-gray-300 border-l-2 border-[#10B981] ml-2">
-                <Link href="/brands" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#10B981]">All Brands</Link>
-                <Link href="/brands/3m" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#10B981]">3M</Link>
-                <Link href="/brands/norton" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#10B981]">Norton</Link>
-                <Link href="/brands/esdee-paints" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#10B981]">Esdee Paints</Link>
-                <Link href="/brands/jotun" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#10B981]">Jotun</Link>
-                <Link href="/brands/asian-paints" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#10B981]">Asian Paints</Link>
+              <div className="pl-4 space-y-2 py-2 text-sm text-gray-300 border-l-2 border-[#17479E] ml-2">
+                <Link href="/brands" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#17479E]">All Brands</Link>
+                <Link href="/brands/3m" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#17479E]">3M</Link>
+                <Link href="/brands/norton" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#17479E]">Norton</Link>
+                <Link href="/brands/esdee-paints" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#17479E]">Esdee Paints</Link>
+                <Link href="/brands/jotun" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#17479E]">Jotun</Link>
+                <Link href="/brands/asian-paints" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#17479E]">Asian Paints</Link>
               </div>
             )}
           </div>
 
-          <Link href="/about-us" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-white hover:text-[#10B981] font-semibold">
+          <Link href="/about-us" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-white hover:text-[#17479E] font-semibold">
             About Us
           </Link>
-          <Link href="/industries-we-serve" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-white hover:text-[#10B981] font-semibold">
+          <Link href="/industries-we-serve" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-white hover:text-[#17479E] font-semibold">
             Industries We Serve
           </Link>
-          <Link href="/applications" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-white hover:text-[#10B981] font-semibold">
+          <Link href="/applications" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-white hover:text-[#17479E] font-semibold">
             Applications
           </Link>
-          <Link href="/gallery" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-white hover:text-[#10B981] font-semibold">
+          <Link href="/gallery" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-white hover:text-[#17479E] font-semibold">
             Gallery & Projects
           </Link>
-          <Link href="/technical-resources" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-white hover:text-[#10B981] font-semibold">
+          <Link href="/technical-resources" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-white hover:text-[#17479E] font-semibold">
             Technical Resources
           </Link>
-          <Link href="/blog" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-white hover:text-[#10B981] font-semibold">
+          <Link href="/blog" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-white hover:text-[#17479E] font-semibold">
             Blog & Knowledge
           </Link>
-          <Link href="/faqs" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-white hover:text-[#10B981] font-semibold">
+          <Link href="/faqs" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-white hover:text-[#17479E] font-semibold">
             FAQs
           </Link>
-          <Link href="/contact-us" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-white hover:text-[#10B981] font-semibold">
+          <Link href="/contact-us" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-white hover:text-[#17479E] font-semibold">
             Contact Us
           </Link>
         </div>

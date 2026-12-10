@@ -30,7 +30,7 @@ function CompareContent() {
       </Link>
 
       <div className="mb-8">
-        <span className="text-xs font-bold text-[#10B981] uppercase tracking-wider">
+        <span className="text-xs font-bold text-[#17479E] uppercase tracking-wider">
           Side-by-Side Comparison
         </span>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111111] mt-1">
@@ -42,17 +42,17 @@ function CompareContent() {
       </div>
 
       {selectedProducts.length > 0 ? (
-        <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl bg-white shadow-sm hover:-translate-y-2 hover:shadow-2xl hover:shadow-emerald-500/10 hover:border-[#10B981] transition-all duration-350 ease-out">
+        <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl bg-white shadow-sm hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-600/10 hover:border-[#17479E] transition-all duration-350 ease-out">
           <table className="w-full text-left text-xs min-w-[700px]">
             {/* Header: Product Overview */}
             <thead>
               <tr className="bg-[#111111] text-white">
-                <th className="p-4 w-48 text-[#10B981] font-bold uppercase tracking-wider text-[11px]">
+                <th className="p-4 w-48 text-[#17479E] font-bold uppercase tracking-wider text-[11px]">
                   Feature / Product
                 </th>
                 {selectedProducts.map((p) => (
                   <th key={p.id} className="p-4 w-64 align-top">
-                    <span className="text-[10px] text-[#10B981] font-bold uppercase tracking-wider block">
+                    <span className="text-[10px] text-[#17479E] font-bold uppercase tracking-wider block">
                       {p.brand}
                     </span>
                     <span className="text-sm font-bold text-white block mt-1">
@@ -60,7 +60,7 @@ function CompareContent() {
                     </span>
                     <Link
                       href={`/request-a-quote?product=${encodeURIComponent(p.name)}`}
-                      className="inline-block mt-3 px-3 py-1.5 rounded bg-[#10B981] text-black font-bold text-[10px] uppercase tracking-wide hover:bg-[#059669] transition"
+                      className="inline-block mt-3 px-3 py-1.5 rounded bg-[#17479E] text-white font-bold text-[10px] uppercase tracking-wide hover:bg-[#01326F] transition"
                     >
                       Get Best Price
                     </Link>
@@ -121,7 +121,7 @@ function CompareContent() {
           </p>
           <Link
             href="/products"
-            className="inline-block px-5 py-2.5 rounded bg-[#10B981] text-black font-bold text-xs uppercase"
+            className="inline-block px-5 py-2.5 rounded bg-[#17479E] text-white font-bold text-xs uppercase"
           >
             Browse Products
           </Link>

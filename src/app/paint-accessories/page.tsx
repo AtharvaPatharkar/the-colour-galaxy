@@ -26,16 +26,16 @@ export default function PaintAccessoriesPage() {
       <TopContactBar />
       <Header />
 
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#10B981]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#17479E]">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#10B981] transition">Home</Link>
+            <Link href="/" className="hover:text-[#17479E] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <Link href="/products" className="hover:text-[#10B981] transition">Products</Link>
+            <Link href="/products" className="hover:text-[#17479E] transition">Products</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#10B981] font-semibold">Paint Accessories</span>
+            <span className="text-[#17479E] font-semibold">Paint Accessories</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#10B981]/20 border border-[#10B981] text-[#10B981] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#17479E]/20 border border-[#17479E] text-[#17479E] text-xs font-bold tracking-wider uppercase">
             Essential Consumables
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -59,21 +59,21 @@ export default function PaintAccessoriesPage() {
               <InteractiveTiltCard delayIndex={idx} className="h-full flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xs font-bold text-[#10B981] bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                    <span className="font-mono text-xs font-bold text-[#17479E] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
                       0{idx + 1} · CONSUMABLE
                     </span>
                     <span className="text-[10px] font-mono font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
                       OEM Grade
                     </span>
                   </div>
-                  <h3 className="text-lg font-bold text-[#111111] mb-2 group-hover:text-[#10B981] transition-colors">
+                  <h3 className="text-lg font-bold text-[#111111] mb-2 group-hover:text-[#17479E] transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-xs text-gray-600 leading-relaxed font-normal">
                     {item.desc}
                   </p>
                 </div>
-                <div className="mt-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-[#059669] font-semibold">
+                <div className="mt-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-[#01326F] font-semibold">
                   <span>View Stock &amp; Packaging</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -82,12 +82,12 @@ export default function PaintAccessoriesPage() {
           ))}
         </section>
 
-        <div className="p-8 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#10B981]">
+        <div className="p-8 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#17479E]">
           <div>
             <h3 className="text-lg font-bold">Bundle Accessories with Your Paint Order</h3>
             <p className="text-xs text-gray-300 mt-1">Combine masking tapes, cups, and strainers with your bulk paint shipment.</p>
           </div>
-          <Link href="/request-a-quote?category=Paint+Accessories" className="px-6 py-3 rounded bg-[#10B981] hover:bg-[#059669] text-black font-extrabold text-xs uppercase tracking-wider transition shrink-0">
+          <Link href="/request-a-quote?category=Paint+Accessories" className="px-6 py-3 rounded bg-[#17479E] hover:bg-[#01326F] text-white font-extrabold text-xs uppercase tracking-wider transition shrink-0">
             Request Consumables Quote
           </Link>
         </div>

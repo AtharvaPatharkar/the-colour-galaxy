@@ -101,23 +101,23 @@ export default function IndustriesWeServePage() {
       <Header />
 
       {/* Hero Banner with Kinetic Text Animations */}
-      <section className="bg-fluid-banner text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-2 border-[#10B981] relative overflow-hidden">
-        <div className="absolute top-1/2 right-12 -translate-y-1/2 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
+      <section className="bg-fluid-banner text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-2 border-[#17479E] relative overflow-hidden">
+        <div className="absolute top-1/2 right-12 -translate-y-1/2 w-80 h-80 rounded-full bg-blue-600/10 blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto space-y-4 relative z-10 animate-fade-in-up">
           <div className="flex items-center gap-2 text-xs text-gray-300">
-            <Link href="/" className="hover:text-[#10B981] transition">Home</Link>
+            <Link href="/" className="hover:text-[#17479E] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-500" />
-            <span className="text-[#10B981] font-semibold">Industries We Serve</span>
+            <span className="text-[#17479E] font-semibold">Industries We Serve</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/60 text-[#10B981] text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
-            <Factory className="w-3.5 h-3.5 text-[#10B981] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#17479E]/15 border border-[#17479E]/60 text-[#17479E] text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
+            <Factory className="w-3.5 h-3.5 text-[#17479E] animate-pulse" />
             Sector-Specific Solutions · Commercial Supply · Batch Pricing
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-            Industries <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 animate-text-shimmer">We Serve</span>
+            Industries <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-cyan-400 animate-text-shimmer">We Serve</span>
           </h1>
 
           <p className="text-base sm:text-lg text-gray-200 max-w-3xl font-light leading-relaxed">
@@ -141,15 +141,15 @@ export default function IndustriesWeServePage() {
                   <div className="space-y-4">
                     {/* Top Header Badge & Icon */}
                     <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                      <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold tracking-wider group-hover:bg-emerald-100 group-hover:text-emerald-800 transition-colors">
+                      <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold tracking-wider group-hover:bg-blue-100 group-hover:text-blue-900 transition-colors">
                         {ind.badge}
                       </span>
-                      <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#10B981] group-hover:scale-110 group-hover:bg-emerald-50 transition-all duration-300">
-                        <Icon className="w-5 h-5 text-[#10B981]" />
+                      <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#17479E] group-hover:scale-110 group-hover:bg-blue-50 transition-all duration-300">
+                        <Icon className="w-5 h-5 text-[#17479E]" />
                       </div>
                     </div>
 
-                    <h2 className="text-xl font-extrabold text-[#111111] group-hover:text-[#10B981] transition-colors tracking-tight">
+                    <h2 className="text-xl font-extrabold text-[#111111] group-hover:text-[#17479E] transition-colors tracking-tight">
                       {ind.title}
                     </h2>
 
@@ -166,7 +166,7 @@ export default function IndustriesWeServePage() {
                         <ul className="space-y-1 text-xs text-slate-500">
                           {ind.challenges.map((c, i) => (
                             <li key={i} className="flex items-center gap-2">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#17479E] shrink-0" />
                               <span>{c}</span>
                             </li>
                           ))}
@@ -174,7 +174,7 @@ export default function IndustriesWeServePage() {
                       </div>
 
                       <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
-                        <span className="text-[10px] font-bold text-[#059669] uppercase tracking-wider block mb-0.5">
+                        <span className="text-[10px] font-bold text-[#01326F] uppercase tracking-wider block mb-0.5">
                           Our Engineered Solution:
                         </span>
                         <p className="text-slate-600 text-[11px] leading-relaxed">
@@ -201,7 +201,7 @@ export default function IndustriesWeServePage() {
                   </div>
 
                   <div className="pt-5 mt-6 border-t border-slate-100">
-                    <div className="w-full py-3 px-4 rounded-xl bg-[#0F172A] group-hover:bg-[#10B981] text-[#10B981] group-hover:text-black font-bold text-xs uppercase tracking-wider text-center block transition-all shadow-sm flex items-center justify-center gap-2 group-hover:shadow-lg group-hover:shadow-emerald-500/20">
+                    <div className="w-full py-3 px-4 rounded-xl bg-[#01326F] group-hover:bg-[#17479E] text-[#17479E] group-hover:text-white font-bold text-xs uppercase tracking-wider text-center block transition-all shadow-sm flex items-center justify-center gap-2 group-hover:shadow-lg group-hover:shadow-blue-600/20">
                       <span>Explore {ind.title.split('&')[0].trim()}</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
                     </div>
@@ -213,8 +213,8 @@ export default function IndustriesWeServePage() {
         </div>
 
         {/* CTA Banner with Gradient Accent */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[#0F172A] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#10B981] shadow-2xl relative overflow-hidden group hover:border-emerald-400 transition-colors">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="p-8 sm:p-10 rounded-3xl bg-[#01326F] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#17479E] shadow-2xl relative overflow-hidden group hover:border-sky-400 transition-colors">
+          <div className="absolute top-0 right-0 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="space-y-2 relative z-10 text-center sm:text-left">
             <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
@@ -226,7 +226,7 @@ export default function IndustriesWeServePage() {
           </div>
           <Link
             href="/request-a-quote"
-            className="px-7 py-3.5 rounded-xl bg-[#10B981] hover:bg-[#059669] active:scale-95 text-black font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shadow-emerald-500/20 shrink-0 relative z-10"
+            className="px-7 py-3.5 rounded-xl bg-[#17479E] hover:bg-[#01326F] active:scale-95 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shadow-blue-600/20 shrink-0 relative z-10"
           >
             Request Industry Quotation
           </Link>

@@ -35,7 +35,6 @@ export function SubpageHero({
           proximity={140}
           shockRadius={220}
           shockStrength={4}
-          resistance={750}
           returnDuration={1.4}
         />
       </div>

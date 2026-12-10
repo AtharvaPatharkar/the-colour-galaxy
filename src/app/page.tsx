@@ -29,6 +29,7 @@ import LogoLoop, { LogoItem } from "@/components/reactbits/LogoLoop";
 import FlowingMenu, { FlowingMenuItem } from "@/components/reactbits/FlowingMenu";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import TiltedCard from "@/components/reactbits/TiltedCard";
+import FlexCarousel, { FlexCarouselItem } from "@/components/reactbits/FlexCarousel";
 import Iridescence from "@/components/reactbits/Iridescence";
 import SpecularButton from "@/components/reactbits/SpecularButton";
 
@@ -89,6 +90,13 @@ const BRAND_LOGOS: LogoItem[] = BRANDS_LIST.map((b) => ({
   href: `/brands/${b.slug}`,
 }));
 
+const FEATURED_CAROUSEL_ITEMS: FlexCarouselItem[] = INITIAL_PRODUCTS.slice(0, 6).map((prod) => ({
+  src: prod.image,
+  alt: prod.name,
+  title: prod.name,
+  subtitle: `${prod.brand} · ${prod.category}`,
+}));
+
 const PRODUCT_BADGE_STYLES = [
   { pill: "bg-[#F5F0FC] text-[#532C8C] border-[#532C8C]/20", btn: "bg-[#532C8C] hover:bg-[#36195E]", glare: "#7846C4" },
   { pill: "bg-[#FFF6F0] text-[#F36F21] border-[#F36F21]/25", btn: "bg-[#F36F21] hover:bg-[#D95B14]", glare: "#F7941D" },
@@ -97,6 +105,10 @@ const PRODUCT_BADGE_STYLES = [
 
 export default function HomePage() {
   const [comparedProducts, setComparedProducts] = useState<ProductItem[]>([]);
+  const [activeProductIdx, setActiveProductIdx] = useState(0);
+  const featuredProducts = INITIAL_PRODUCTS.slice(0, 6);
+  const activeProduct = featuredProducts[activeProductIdx] ?? featuredProducts[0];
+  const activeStyle = PRODUCT_BADGE_STYLES[activeProductIdx % PRODUCT_BADGE_STYLES.length];
 
   const handleToggleCompare = (product: ProductItem) => {
     setComparedProducts((prev) => {
@@ -330,21 +342,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. FEATURED PRODUCTS â€” 3D TILTED CARDS WITH GLARE */}
-      <section className="py-20 sm:py-24 bg-white border-b border-[#E6E4DF]">
+      {/* 5. FEATURED PAINT & REFINISH SYSTEMS — REACT BITS FLEX CAROUSEL */}
+      <section className="py-20 sm:py-24 bg-white border-b border-[#E6E4DF] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <KineticReveal>
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-14 pb-8 border-b border-[#E6E4DF]">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-10 pb-8 border-b border-[#E6E4DF]">
               <div>
                 <span className="font-mono text-[11px] font-bold text-[#0077C0] tracking-[0.18em] uppercase block mb-2">
-                  02 â€” Trade Certified Portfolio
+                  02 &mdash; Trade Certified Portfolio
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0D0E14] tracking-tight">
                   Featured Paint &amp; Refinish Systems
                 </h2>
-                <p className="text-sm text-[#525563] mt-2.5 max-w-2xl leading-relaxed">
-                  Hover to inspect 3D depth, compare technical specs side-by-side, or request commercial pricing.
-                </p>
               </div>
               <Link
                 href="/products"
@@ -355,98 +364,24 @@ export default function HomePage() {
               </Link>
             </div>
           </KineticReveal>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {INITIAL_PRODUCTS.slice(0, 6).map((prod, idx) => {
-              const style = PRODUCT_BADGE_STYLES[idx % PRODUCT_BADGE_STYLES.length];
-              const isCompared = comparedProducts.some((p) => p.id === prod.id);
-
-              return (
-                <KineticReveal key={prod.id} delay={idx * 70}>
-                  <div className="flex flex-col h-full rounded-3xl bg-[#FAF9F7] border border-[#E6E4DF] p-5 hover:border-[#0D0E14]/25 transition-colors">
-                    {/* 3D Tilted Visual Stage */}
-                    <TiltedCard
-                      containerHeight="250px"
-                      containerWidth="100%"
-                      rotateAmplitude={10}
-                      scaleOnHover={1.03}
-                      glare={0.28}
-                      glareColor={style.glare}
-                      radius="18px"
-                      showTooltip={false}
-                      className="bg-white border border-[#E6E4DF] rounded-2xl overflow-hidden"
-                    >
-                      <div className="w-full h-full flex flex-col justify-between p-4 bg-white">
-                        <div className="flex items-center justify-between">
-                          <Image
-                            src={prod.brandLogo || "/assets/logo/TCG_Logo.png"}
-                            alt={prod.brand}
-                            width={76}
-                            height={24}
-                            className="object-contain max-h-5 w-auto"
-                          />
-                          <span className="font-mono text-[11px] font-bold text-[#525563]">
-                            {String(idx + 1).padStart(2, "0")}
-                          </span>
-                        </div>
-                        <div className="flex-1 flex items-center justify-center py-2">
-                          <Image
-                            src={prod.image}
-                            alt={prod.name}
-                            width={240}
-                            height={170}
-                            className="object-contain max-h-36 w-auto drop-shadow-[0_14px_24px_rgba(13,14,20,0.16)]"
-                          />
-                        </div>
-                      </div>
-                    </TiltedCard>
-
-                    {/* Card Details */}
-                    <div className="pt-5 flex-1 flex flex-col justify-between space-y-4">
-                      <div className="space-y-2">
-                        <span
-                          className={`inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${style.pill}`}
-                        >
-                          {prod.category}
-                        </span>
-                        <h3 className="font-display text-lg font-bold text-[#0D0E14] leading-snug">
-                          <Link
-                            href={`/products/${prod.slug}`}
-                            className="hover:text-[#532C8C] transition-colors"
-                          >
-                            {prod.name}
-                          </Link>
-                        </h3>
-                        <p className="text-xs text-[#525563] line-clamp-2 leading-relaxed">
-                          {prod.shortDescription}
-                        </p>
-                      </div>
-
-                      <div className="pt-3 border-t border-[#E6E4DF] flex items-center justify-between gap-2">
-                        <button
-                          onClick={() => handleToggleCompare(prod)}
-                          className={`py-2 px-3.5 rounded-full border text-[11px] font-bold transition cursor-pointer ${isCompared
-                            ? "bg-[#0D0E14] text-white border-[#0D0E14]"
-                            : "bg-white text-[#0D0E14] border-[#E6E4DF] hover:border-[#0D0E14]"
-                            }`}
-                        >
-                          {isCompared ? "Comparing" : "Compare"}
-                        </button>
-
-                        <Link
-                          href={`/request-a-quote?product=${encodeURIComponent(prod.name)}`}
-                          className={`py-2 px-4 rounded-full ${style.btn} text-white font-bold text-[11px] uppercase tracking-wider transition inline-flex items-center gap-1.5`}
-                        >
-                          <span>Get Quote</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </KineticReveal>
-              );
-            })}
-          </div>
+        <div className="w-full relative" style={{ height: "540px" }}>
+          <FlexCarousel
+            items={FEATURED_CAROUSEL_ITEMS}
+            preset="liquid"
+            intro="rise"
+            cardHeight={0.55}
+            gap={16}
+            squeeze={0.2}
+            radius={16}
+            fit="natural"
+            autoplay
+            interval={4}
+            captions
+            focusOnClick
+            captureWheel
+          />
         </div>
       </section>
 

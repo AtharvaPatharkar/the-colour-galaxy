@@ -65,25 +65,25 @@ export default function InfrastructurePage() {
       <Header />
 
       {/* Hero Banner with Kinetic Text Animations */}
-      <section className="bg-fluid-banner text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-2 border-[#10B981] relative overflow-hidden">
-        <div className="absolute top-1/2 right-12 -translate-y-1/2 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
+      <section className="bg-fluid-banner text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-2 border-[#17479E] relative overflow-hidden">
+        <div className="absolute top-1/2 right-12 -translate-y-1/2 w-80 h-80 rounded-full bg-blue-600/10 blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto space-y-4 relative z-10 animate-fade-in-up">
           <div className="flex items-center gap-2 text-xs text-gray-300">
-            <Link href="/" className="hover:text-[#10B981] transition">Home</Link>
+            <Link href="/" className="hover:text-[#17479E] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-500" />
-            <Link href="/about-us" className="hover:text-[#10B981] transition">About Us</Link>
+            <Link href="/about-us" className="hover:text-[#17479E] transition">About Us</Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-500" />
-            <span className="text-[#10B981] font-semibold">Our Infrastructure</span>
+            <span className="text-[#17479E] font-semibold">Our Infrastructure</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/60 text-[#10B981] text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#10B981] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#17479E]/15 border border-[#17479E]/60 text-[#17479E] text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
+            <Sparkles className="w-3.5 h-3.5 text-[#17479E] animate-pulse" />
             Facilities, Technology &amp; Technical Capabilities
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-            Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 animate-text-shimmer">Infrastructure</span>
+            Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-cyan-400 animate-text-shimmer">Infrastructure</span>
           </h1>
 
           <p className="text-base sm:text-lg text-gray-200 max-w-3xl font-light leading-relaxed">
@@ -104,7 +104,7 @@ export default function InfrastructurePage() {
           <Link href="/why-choose-us" className="px-4 py-2 rounded-lg hover:bg-white text-gray-700 hover:text-black hover:border-gray-300 border border-transparent transition-all">
             Why Choose Us
           </Link>
-          <Link href="/infrastructure" className="px-4 py-2 rounded-lg bg-[#0F172A] text-[#10B981] shadow-sm">
+          <Link href="/infrastructure" className="px-4 py-2 rounded-lg bg-[#01326F] text-[#17479E] shadow-sm">
             Our Infrastructure
           </Link>
         </div>
@@ -114,7 +114,7 @@ export default function InfrastructurePage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full space-y-20">
         {/* Intro */}
         <div className="max-w-3xl space-y-4">
-          <span className="text-xs font-bold text-[#10B981] tracking-widest uppercase">
+          <span className="text-xs font-bold text-[#17479E] tracking-widest uppercase">
             Facility Overview &amp; Rigor
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight">
@@ -133,20 +133,20 @@ export default function InfrastructurePage() {
               <InteractiveTiltCard key={idx} delayIndex={idx}>
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#10B981] group-hover:scale-110 group-hover:bg-emerald-50 transition-all duration-300">
-                      <Icon className="w-6 h-6 text-[#10B981]" />
+                    <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#17479E] group-hover:scale-110 group-hover:bg-blue-50 transition-all duration-300">
+                      <Icon className="w-6 h-6 text-[#17479E]" />
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold tracking-wider group-hover:bg-emerald-100 group-hover:text-emerald-800 transition-colors">
+                      <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold tracking-wider group-hover:bg-blue-100 group-hover:text-blue-900 transition-colors">
                         {fac.badge}
                       </span>
-                      <span className="text-[10px] font-bold text-[#10B981] bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                      <span className="text-[10px] font-bold text-[#17479E] bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">
                         {fac.metric}
                       </span>
                     </div>
                   </div>
 
-                  <h3 className="font-bold text-lg sm:text-xl text-[#111111] mb-2 group-hover:text-[#10B981] transition-colors tracking-tight">
+                  <h3 className="font-bold text-lg sm:text-xl text-[#111111] mb-2 group-hover:text-[#17479E] transition-colors tracking-tight">
                     {fac.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
@@ -154,9 +154,9 @@ export default function InfrastructurePage() {
                   </p>
                 </div>
 
-                <div className="pt-4 mt-6 border-t border-slate-100 flex items-center justify-between text-xs text-[#059669] font-semibold">
+                <div className="pt-4 mt-6 border-t border-slate-100 flex items-center justify-between text-xs text-[#01326F] font-semibold">
                   <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#10B981]" /> Certified Operational Standard
+                    <CheckCircle2 className="w-4 h-4 text-[#17479E]" /> Certified Operational Standard
                   </span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -166,13 +166,13 @@ export default function InfrastructurePage() {
         </div>
 
         {/* Location & Visiting Details Card with Kinetic Depth */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[#0F172A] text-white border-l-4 border-[#10B981] shadow-2xl space-y-8 relative overflow-hidden group hover:border-emerald-400 transition-colors">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="p-8 sm:p-10 rounded-3xl bg-[#01326F] text-white border-l-4 border-[#17479E] shadow-2xl space-y-8 relative overflow-hidden group hover:border-sky-400 transition-colors">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md text-[#6EE7B7] flex items-center justify-center font-bold shadow-lg border border-white/20">
-                <MapPin className="w-6 h-6 text-[#10B981]" />
+                <MapPin className="w-6 h-6 text-[#17479E]" />
               </div>
               <div>
                 <span className="text-[10px] font-bold text-[#6EE7B7] uppercase tracking-wider block">
@@ -184,7 +184,7 @@ export default function InfrastructurePage() {
               </div>
             </div>
 
-            <span className="text-xs font-mono px-3 py-1 rounded-full bg-emerald-500/20 text-[#6EE7B7] border border-emerald-500/40 font-bold backdrop-blur-md self-start sm:self-auto">
+            <span className="text-xs font-mono px-3 py-1 rounded-full bg-blue-600/20 text-[#6EE7B7] border border-blue-600/40 font-bold backdrop-blur-md self-start sm:self-auto">
               OPEN FOR TRADE VISITS
             </span>
           </div>
@@ -222,7 +222,7 @@ export default function InfrastructurePage() {
           <div className="pt-2 flex flex-wrap gap-4 relative z-10">
             <Link
               href="/contact-us"
-              className="px-7 py-3.5 rounded-xl bg-[#10B981] hover:bg-[#059669] active:scale-95 text-black font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shadow-emerald-500/20"
+              className="px-7 py-3.5 rounded-xl bg-[#17479E] hover:bg-[#01326F] active:scale-95 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shadow-blue-600/20"
             >
               Get Directions &amp; Contact Desk
             </Link>

@@ -42,14 +42,14 @@ export default function ContactUsPage() {
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#10B981]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#17479E]">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#10B981] transition">Home</Link>
+            <Link href="/" className="hover:text-[#17479E] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#10B981] font-semibold">Contact Us</span>
+            <span className="text-[#17479E] font-semibold">Contact Us</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#10B981]/20 border border-[#10B981] text-[#10B981] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#17479E]/20 border border-[#17479E] text-[#17479E] text-xs font-bold tracking-wider uppercase">
             Direct Communication
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -67,7 +67,7 @@ export default function ContactUsPage() {
           {/* Left Column: Direct Contact Details & Timings */}
           <div className="lg:col-span-5 space-y-8 animate-fade-in-up delay-100">
             <div className="space-y-3">
-              <span className="text-xs font-bold text-[#10B981] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#17479E] uppercase tracking-wider">
                 Direct Channels
               </span>
               <h2 className="text-2xl font-extrabold text-[#111111]">
@@ -82,7 +82,7 @@ export default function ContactUsPage() {
             <div className="space-y-4 text-xs">
               {/* Address */}
               <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#111111] text-[#10B981] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-[#111111] text-[#17479E] flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
@@ -90,7 +90,7 @@ export default function ContactUsPage() {
                   <p className="text-gray-600 mt-1 leading-relaxed">
                     The Colour Galaxy, Pimpri-Chinchwad Industrial Corridor, Pune, Maharashtra 411019, India.
                   </p>
-                  <span className="text-[11px] text-[#059669] font-semibold mt-1 inline-block">
+                  <span className="text-[11px] text-[#01326F] font-semibold mt-1 inline-block">
                     Serving Pune, Pimpri, Chakan & Pan-Maharashtra
                   </span>
                 </div>
@@ -98,13 +98,13 @@ export default function ContactUsPage() {
 
               {/* Phone & Hotline */}
               <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#111111] text-[#10B981] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-[#111111] text-[#17479E] flex items-center justify-center shrink-0">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="font-bold text-sm text-[#111111]">Phone & Enquiry Hotline</h3>
                   <p className="text-gray-600 mt-1">
-                    <a href="tel:+919876543210" className="hover:text-[#10B981] font-semibold text-black text-sm block">
+                    <a href="tel:+919876543210" className="hover:text-[#17479E] font-semibold text-black text-sm block">
                       +91 98765 43210
                     </a>
                     <span className="text-gray-500">Available Monday to Saturday, 9:30 AM - 7:30 PM</span>
@@ -114,13 +114,13 @@ export default function ContactUsPage() {
 
               {/* Email */}
               <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#111111] text-[#10B981] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-[#111111] text-[#17479E] flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="font-bold text-sm text-[#111111]">Official Email Address</h3>
                   <p className="text-gray-600 mt-1">
-                    <a href="mailto:info@thecolourgalaxy.com" className="hover:text-[#10B981] font-medium block">
+                    <a href="mailto:info@thecolourgalaxy.com" className="hover:text-[#17479E] font-medium block">
                       info@thecolourgalaxy.com
                     </a>
                     <span className="text-gray-500">Quotations & Commercial Enquiries</span>
@@ -129,7 +129,7 @@ export default function ContactUsPage() {
               </div>
 
               {/* WhatsApp Quick Link */}
-              <div className="p-5 rounded-xl border border-emerald-200 bg-emerald-50/50 flex items-start gap-4">
+              <div className="p-5 rounded-xl border border-blue-200 bg-blue-50/50 flex items-start gap-4">
                 <div className="w-10 h-10 rounded-lg bg-[#25D366] text-white flex items-center justify-center shrink-0">
                   <WhatsAppIcon className="w-5 h-5" />
                 </div>
@@ -142,7 +142,7 @@ export default function ContactUsPage() {
                     href="https://wa.me/919876543210?text=Hello%20The%20Colour%20Galaxy,%20I%20have%20an%20enquiry."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block mt-2 text-xs font-bold text-emerald-700 hover:underline"
+                    className="inline-block mt-2 text-xs font-bold text-blue-800 hover:underline"
                   >
                     Open WhatsApp Chat &rarr;
                   </a>
@@ -151,7 +151,7 @@ export default function ContactUsPage() {
 
               {/* Working Hours */}
               <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#111111] text-[#10B981] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-[#111111] text-[#17479E] flex items-center justify-center shrink-0">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
@@ -175,7 +175,7 @@ export default function ContactUsPage() {
           <div className="lg:col-span-7 animate-fade-in-up delay-200">
             <div className="bg-white border border-[#E5E5E5] rounded-2xl shadow-lg p-6 sm:p-10">
               <div className="mb-6 pb-4 border-b border-gray-100">
-                <span className="text-xs font-bold text-[#10B981] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#17479E] uppercase tracking-wider">
                   Online Messaging
                 </span>
                 <h3 className="text-xl font-extrabold text-[#111111] mt-1">
@@ -187,8 +187,8 @@ export default function ContactUsPage() {
               </div>
 
               {submitted ? (
-                <div className="p-8 rounded-xl bg-[#F9F9F9] border border-[#10B981] text-center space-y-4">
-                  <div className="w-14 h-14 rounded-full bg-[#10B981] text-black flex items-center justify-center mx-auto">
+                <div className="p-8 rounded-xl bg-[#F9F9F9] border border-[#17479E] text-center space-y-4">
+                  <div className="w-14 h-14 rounded-full bg-[#17479E] text-white flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h4 className="text-xl font-extrabold text-[#111111]">Message Sent Successfully</h4>
@@ -215,7 +215,7 @@ export default function ContactUsPage() {
                         placeholder="e.g. Anand Kulkarni"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#10B981]"
+                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#17479E]"
                       />
                     </div>
 
@@ -229,7 +229,7 @@ export default function ContactUsPage() {
                         placeholder="e.g. +91 98765 43210"
                         value={formData.mobile}
                         onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
-                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#10B981]"
+                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#17479E]"
                       />
                     </div>
 
@@ -242,7 +242,7 @@ export default function ContactUsPage() {
                         placeholder="e.g. anand@example.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#10B981]"
+                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#17479E]"
                       />
                     </div>
 
@@ -255,7 +255,7 @@ export default function ContactUsPage() {
                         placeholder="e.g. Kulkarni Motors"
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#10B981]"
+                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#17479E]"
                       />
                     </div>
 
@@ -269,7 +269,7 @@ export default function ContactUsPage() {
                         placeholder="e.g. Pimpri-Chinchwad, Pune"
                         value={formData.city}
                         onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#10B981]"
+                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#17479E]"
                       />
                     </div>
 
@@ -280,7 +280,7 @@ export default function ContactUsPage() {
                       <select
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#10B981] bg-white"
+                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#17479E] bg-white"
                       >
                         <option value="General Product Enquiry">General Product Enquiry</option>
                         <option value="Automotive Refinish Supply">Automotive Refinish Supply</option>
@@ -300,14 +300,14 @@ export default function ContactUsPage() {
                         placeholder="Please describe your enquiry, quantities needed, or vehicle paint details..."
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#10B981]"
+                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#17479E]"
                       />
                     </div>
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-[#10B981] hover:bg-[#059669] text-black font-extrabold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 mt-4"
+                    className="w-full py-3.5 rounded-xl bg-[#17479E] hover:bg-[#01326F] text-white font-extrabold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 mt-4"
                   >
                     <Send className="w-4 h-4" /> Send Message
                   </button>
@@ -324,7 +324,7 @@ export default function ContactUsPage() {
         <div className="space-y-4 animate-fade-in-up delay-300">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
             <div>
-              <span className="text-xs font-bold text-[#10B981] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#17479E] uppercase tracking-wider">
                 Interactive Map
               </span>
               <h3 className="text-xl font-extrabold text-[#111111]">
@@ -337,7 +337,7 @@ export default function ContactUsPage() {
               rel="noopener noreferrer"
               className="px-4 py-2 rounded-lg bg-[#111111] text-white hover:bg-black text-xs font-bold uppercase tracking-wider transition flex items-center gap-1.5"
             >
-              <Navigation className="w-3.5 h-3.5 text-[#10B981]" /> Get Directions on Google Maps
+              <Navigation className="w-3.5 h-3.5 text-[#17479E]" /> Get Directions on Google Maps
             </a>
           </div>
 

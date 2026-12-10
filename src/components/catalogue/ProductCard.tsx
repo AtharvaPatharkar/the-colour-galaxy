@@ -13,11 +13,11 @@ interface ProductCardProps {
 
 export function ProductCard({ product, isCompared, onToggleCompare }: ProductCardProps) {
   return (
-    <div className="group rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-2xl hover:shadow-emerald-500/10 hover:-translate-y-2 hover:border-emerald-500/40 transition-all duration-350 ease-out flex flex-col justify-between overflow-hidden relative">
+    <div className="group rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-2xl hover:shadow-blue-600/10 hover:-translate-y-2 hover:border-blue-600/40 transition-all duration-350 ease-out flex flex-col justify-between overflow-hidden relative">
       {/* Visual Product Box */}
       <div className="relative p-6 bg-[#F9F9F9] flex items-center justify-center min-h-[220px] overflow-hidden">
         {/* Brand Tag */}
-        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0F172A] text-[#10B981] text-[11px] font-bold tracking-wider uppercase z-10 shadow-sm border border-emerald-500/30">
+        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#01326F] text-[#17479E] text-[11px] font-bold tracking-wider uppercase z-10 shadow-sm border border-blue-600/30">
           {product.brand}
         </span>
 
@@ -41,7 +41,7 @@ export function ProductCard({ product, isCompared, onToggleCompare }: ProductCar
       {/* Product Content Details */}
       <div className="p-5 flex-1 flex flex-col justify-between">
         <div>
-          <h3 className="text-base font-bold text-[#111111] group-hover:text-[#059669] transition-colors line-clamp-2">
+          <h3 className="text-base font-bold text-[#111111] group-hover:text-[#01326F] transition-colors line-clamp-2">
             <Link href={`/products/${product.slug}`}>
               {product.name}
             </Link>
@@ -66,7 +66,7 @@ export function ProductCard({ product, isCompared, onToggleCompare }: ProductCar
           <div className="flex items-center justify-between gap-2">
             <Link
               href={`/products/${product.slug}?enquiry=true`}
-              className="flex-1 py-2 px-3 rounded bg-[#10B981] hover:bg-[#059669] text-black font-bold text-xs tracking-wider uppercase text-center transition shadow-sm"
+              className="flex-1 py-2 px-3 rounded bg-[#17479E] hover:bg-[#01326F] text-white font-bold text-xs tracking-wider uppercase text-center transition shadow-sm"
             >
               Get Best Price
             </Link>
@@ -76,7 +76,7 @@ export function ProductCard({ product, isCompared, onToggleCompare }: ProductCar
                 onClick={() => onToggleCompare(product)}
                 className={`p-2 rounded border transition flex items-center justify-center text-xs ${
                   isCompared
-                    ? "bg-[#111111] border-[#111111] text-[#10B981]"
+                    ? "bg-[#111111] border-[#111111] text-[#17479E]"
                     : "border-gray-300 text-gray-600 hover:border-[#111111] hover:text-[#111111]"
                 }`}
                 title={isCompared ? "Remove from comparison" : "Add to compare"}

@@ -34,7 +34,7 @@ export default function ApplicationsPage() {
       phaseName: "Substrate Prep",
       title: "Surface Preparation & Degreasing",
       icon: Wrench,
-      accent: "from-emerald-500/10 to-teal-500/10",
+      accent: "from-blue-600/10 to-sky-500/10",
       description: "Thorough chemical and mechanical decontamination of bare metal, OEM e-coats, and plastic bumpers prior to repair.",
       recommendedProducts: ["Solvent Degreasers", "Anti-Static Tack Cloths", "Pre-Cleaners"],
       cureTime: "5 - 10 Mins Flash",
@@ -48,7 +48,7 @@ export default function ApplicationsPage() {
       phaseName: "Body Repair",
       title: "Dent Leveling & Body Filling",
       icon: Layers,
-      accent: "from-teal-500/10 to-emerald-500/10",
+      accent: "from-sky-500/10 to-blue-600/10",
       description: "Precision collision leveling using lightweight polyester body fillers and ultra-fine spot putty glazing.",
       recommendedProducts: ["Lightweight Body Fillers", "Glazing Putties", "Plastic Spreaders"],
       cureTime: "15 - 20 Mins Cure",
@@ -62,7 +62,7 @@ export default function ApplicationsPage() {
       phaseName: "Primer Build",
       title: "Primer Surfacing & Sanding",
       icon: ShieldCheck,
-      accent: "from-emerald-500/10 to-cyan-500/10",
+      accent: "from-blue-600/10 to-cyan-500/10",
       description: "High-build 2K acrylic primer surfacer application to seal repair boundaries and create a flat foundation.",
       recommendedProducts: ["2K High-Build Surfacers", "Norton P320-P500 Discs", "Guide Coats"],
       cureTime: "3 - 4 Hrs Air Dry",
@@ -76,7 +76,7 @@ export default function ApplicationsPage() {
       phaseName: "Colour Layer",
       title: "Basecoat Application & Shade Matching",
       icon: Palette,
-      accent: "from-cyan-500/10 to-emerald-500/10",
+      accent: "from-cyan-500/10 to-blue-600/10",
       description: "Precision computerized shade delivery for OEM solid, metallic, and tri-coat pearl paint formulations.",
       recommendedProducts: ["Computerized Basecoats", "Pearl Tints", "Viscosity Cups"],
       cureTime: "10 - 15 Mins Flash",
@@ -90,7 +90,7 @@ export default function ApplicationsPage() {
       phaseName: "Clear Gloss",
       title: "Clearcoat Gloss Protection",
       icon: RotaryBufferIcon,
-      accent: "from-emerald-500/10 to-teal-500/10",
+      accent: "from-blue-600/10 to-sky-500/10",
       description: "Two-component polyurethane high-solid clearcoats delivering deep optical reflection and UV shielding.",
       recommendedProducts: ["2K HS Clearcoats", "Isocyanate Hardeners", "Reactive Thinners"],
       cureTime: "8 - 12 Hrs Handling",
@@ -104,7 +104,7 @@ export default function ApplicationsPage() {
       phaseName: "Showcar Finish",
       title: "Compounding, Polishing & Detailing",
       icon: CheckCircle2,
-      accent: "from-teal-500/10 to-emerald-500/10",
+      accent: "from-sky-500/10 to-blue-600/10",
       description: "Eliminating micro nibs, orange peel, and P1500–P3000 sanding marks to achieve showroom mirror gloss.",
       recommendedProducts: ["3M Fast Cut Compounds", "Waffle Foam Pads", "Ultra-Fine Glazes"],
       cureTime: "Immediate Gloss",
@@ -124,26 +124,26 @@ export default function ApplicationsPage() {
       <Header />
 
       {/* Hero Banner with Consistent Fluid Swirl Texture and Kinetic Animations */}
-      <section className="bg-fluid-banner text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-2 border-[#10B981] relative overflow-hidden">
+      <section className="bg-fluid-banner text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-2 border-[#17479E] relative overflow-hidden">
         {/* Animated Radial Ambient Glows */}
-        <div className="absolute top-1/2 right-12 -translate-y-1/2 w-80 h-80 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-10 -left-10 w-72 h-72 rounded-full bg-teal-500/10 blur-3xl pointer-events-none" />
+        <div className="absolute top-1/2 right-12 -translate-y-1/2 w-80 h-80 rounded-full bg-blue-600/15 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-10 -left-10 w-72 h-72 rounded-full bg-sky-500/10 blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto relative z-10 space-y-4 animate-fade-in-up">
           <div className="flex items-center gap-2 text-xs text-gray-300">
-            <Link href="/" className="hover:text-[#10B981] transition">Home</Link>
+            <Link href="/" className="hover:text-[#17479E] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            <span className="text-[#10B981] font-semibold">Applications</span>
+            <span className="text-[#17479E] font-semibold">Applications</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/60 text-[#10B981] text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#10B981] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#17479E]/15 border border-[#17479E]/60 text-[#17479E] text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
+            <Sparkles className="w-3.5 h-3.5 text-[#17479E] animate-pulse" />
             Sequential Bodyshop Refinishing Workflow
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-4xl">
             Automotive Refinish{" "}
-            <span className="animate-text-shimmer bg-gradient-to-r from-emerald-400 via-teal-200 to-emerald-400 bg-[200%_auto] bg-clip-text text-transparent">
+            <span className="animate-text-shimmer bg-gradient-to-r from-sky-400 via-sky-200 to-sky-400 bg-[200%_auto] bg-clip-text text-transparent">
               Process &amp; Applications
             </span>
           </h1>
@@ -158,11 +158,11 @@ export default function ApplicationsPage() {
               <a
                 key={idx}
                 href={`#step-${idx + 1}`}
-                className="p-3 rounded-xl bg-black/40 backdrop-blur-md border border-white/10 hover:border-[#10B981] hover:bg-black/60 transition flex flex-col gap-1 text-left group"
+                className="p-3 rounded-xl bg-black/40 backdrop-blur-md border border-white/10 hover:border-[#17479E] hover:bg-black/60 transition flex flex-col gap-1 text-left group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono text-emerald-400 font-bold">{s.stage}</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 group-hover:scale-150 transition-transform" />
+                  <span className="text-[10px] font-mono text-sky-400 font-bold">{s.stage}</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400 group-hover:scale-150 transition-transform" />
                 </div>
                 <span className="text-xs font-bold text-slate-200 group-hover:text-white truncate">{s.phaseName}</span>
               </a>
@@ -176,8 +176,8 @@ export default function ApplicationsPage() {
         {/* Filter Tabs */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b border-slate-200">
           <div>
-            <span className="text-xs font-bold text-[#10B981] tracking-widest uppercase block">Refinish Protocol</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight">
+            <span className="text-xs font-bold text-[#17479E] tracking-widest uppercase block">Refinish Protocol</span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#01326F] tracking-tight">
               Sequential Process Stages
             </h2>
           </div>
@@ -187,7 +187,7 @@ export default function ApplicationsPage() {
               onClick={() => setActiveTab("all")}
               className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
                 activeTab === "all"
-                  ? "bg-[#0F172A] text-white shadow-md"
+                  ? "bg-[#01326F] text-white shadow-md"
                   : "text-slate-600 hover:text-black"
               }`}
             >
@@ -197,7 +197,7 @@ export default function ApplicationsPage() {
               onClick={() => setActiveTab("prep")}
               className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
                 activeTab === "prep"
-                  ? "bg-[#0F172A] text-white shadow-md"
+                  ? "bg-[#01326F] text-white shadow-md"
                   : "text-slate-600 hover:text-black"
               }`}
             >
@@ -207,7 +207,7 @@ export default function ApplicationsPage() {
               onClick={() => setActiveTab("coating")}
               className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
                 activeTab === "coating"
-                  ? "bg-[#0F172A] text-white shadow-md"
+                  ? "bg-[#01326F] text-white shadow-md"
                   : "text-slate-600 hover:text-black"
               }`}
             >
@@ -217,7 +217,7 @@ export default function ApplicationsPage() {
               onClick={() => setActiveTab("finishing")}
               className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
                 activeTab === "finishing"
-                  ? "bg-[#0F172A] text-white shadow-md"
+                  ? "bg-[#01326F] text-white shadow-md"
                   : "text-slate-600 hover:text-black"
               }`}
             >
@@ -236,9 +236,9 @@ export default function ApplicationsPage() {
         </div>
 
         {/* Technical Support Banner */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[#0F172A] text-white flex flex-col lg:flex-row justify-between items-center gap-8 border-l-4 border-[#10B981] shadow-2xl relative overflow-hidden">
+        <div className="p-8 sm:p-10 rounded-3xl bg-[#01326F] text-white flex flex-col lg:flex-row justify-between items-center gap-8 border-l-4 border-[#17479E] shadow-2xl relative overflow-hidden">
           <div className="space-y-2 text-center lg:text-left relative z-10">
-            <span className="text-xs font-mono font-bold text-[#10B981] uppercase tracking-widest">
+            <span className="text-xs font-mono font-bold text-[#17479E] uppercase tracking-widest">
               Pimpri-Chinchwad Technical Desk
             </span>
             <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
@@ -257,7 +257,7 @@ export default function ApplicationsPage() {
             </Link>
             <Link
               href="/request-a-quote"
-              className="px-6 py-3.5 rounded-xl bg-[#10B981] hover:bg-[#059669] text-black font-extrabold text-xs uppercase tracking-wider text-center transition-all shadow-lg active:scale-95"
+              className="px-6 py-3.5 rounded-xl bg-[#17479E] hover:bg-[#01326F] text-white font-extrabold text-xs uppercase tracking-wider text-center transition-all shadow-lg active:scale-95"
             >
               Order Bodyshop Supplies
             </Link>

@@ -78,14 +78,14 @@ export default function TechnicalResourcesPage() {
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#10B981]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#17479E]">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#10B981] transition">Home</Link>
+            <Link href="/" className="hover:text-[#17479E] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#10B981] font-semibold">Technical Resources</span>
+            <span className="text-[#17479E] font-semibold">Technical Resources</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#10B981]/20 border border-[#10B981] text-[#10B981] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#17479E]/20 border border-[#17479E] text-[#17479E] text-xs font-bold tracking-wider uppercase">
             Downloadable Catalogues
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -109,7 +109,7 @@ export default function TechnicalResourcesPage() {
               <InteractiveTiltCard delayIndex={idx} className="h-full flex flex-col justify-between">
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
-                    <div className="w-12 h-12 rounded-xl bg-slate-900 text-[#10B981] flex items-center justify-center font-bold shadow-md group-hover:scale-110 transition-transform">
+                    <div className="w-12 h-12 rounded-xl bg-slate-900 text-[#17479E] flex items-center justify-center font-bold shadow-md group-hover:scale-110 transition-transform">
                       <FileText className="w-6 h-6" />
                     </div>
                     <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200">
@@ -117,11 +117,11 @@ export default function TechnicalResourcesPage() {
                     </span>
                   </div>
 
-                  <span className="text-xs font-bold text-[#10B981] uppercase tracking-wider block">
+                  <span className="text-xs font-bold text-[#17479E] uppercase tracking-wider block">
                     {cat.category}
                   </span>
 
-                  <h2 className="text-lg font-extrabold text-[#111111] group-hover:text-[#059669] transition">
+                  <h2 className="text-lg font-extrabold text-[#111111] group-hover:text-[#01326F] transition">
                     {cat.title}
                   </h2>
 
@@ -131,7 +131,7 @@ export default function TechnicalResourcesPage() {
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-slate-100">
-                  <div className="w-full py-3 px-4 rounded-xl bg-slate-900 group-hover:bg-[#10B981] text-[#10B981] group-hover:text-black font-bold text-xs uppercase tracking-wider text-center transition shadow-sm flex items-center justify-center gap-2">
+                  <div className="w-full py-3 px-4 rounded-xl bg-slate-900 group-hover:bg-[#17479E] text-[#17479E] group-hover:text-white font-bold text-xs uppercase tracking-wider text-center transition shadow-sm flex items-center justify-center gap-2">
                     <Download className="w-4 h-4" />
                     {cat.actionLabel}
                   </div>
@@ -144,7 +144,7 @@ export default function TechnicalResourcesPage() {
         {/* Future Scope Notice (Document 03 & 04 Compliance) */}
         <div className="p-6 rounded-xl bg-[#F9F9F9] border border-[#E5E5E5] text-xs text-gray-600 space-y-2">
           <div className="flex items-center gap-2 font-semibold text-gray-800">
-            <FileCheck2 className="w-4 h-4 text-[#10B981]" />
+            <FileCheck2 className="w-4 h-4 text-[#17479E]" />
             Technical Data Sheets (TDS) & Material Safety Data Sheets (MSDS)
           </div>
           <p>

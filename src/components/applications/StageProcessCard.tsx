@@ -70,14 +70,14 @@ export function StageProcessCard({ stage, index }: StageProcessCardProps) {
             : "transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
           transformStyle: "preserve-3d",
         }}
-        className="relative h-full rounded-3xl p-[1.5px] overflow-hidden transition-shadow duration-500 hover:shadow-[0_22px_45px_-12px_rgba(16,185,129,0.28)]"
+        className="relative h-full rounded-3xl p-[1.5px] overflow-hidden transition-shadow duration-500 hover:shadow-[0_22px_45px_-12px_rgba(23, 71, 158,0.28)]"
       >
         {/* Animated Gradient Border Beam */}
         <div
           className="absolute inset-0 transition-opacity duration-500 rounded-3xl"
           style={{
             background: isHovered
-              ? `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, rgba(16, 185, 129, 0.9), rgba(52, 211, 153, 0.4), transparent 70%)`
+              ? `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, rgba(23, 71, 158, 0.9), rgba(56, 189, 248, 0.4), transparent 70%)`
               : "linear-gradient(135deg, rgba(226, 232, 240, 0.9) 0%, rgba(203, 213, 225, 0.4) 100%)",
           }}
         />
@@ -89,12 +89,12 @@ export function StageProcessCard({ stage, index }: StageProcessCardProps) {
             className="absolute inset-0 pointer-events-none transition-opacity duration-300"
             style={{
               opacity: isHovered ? 1 : 0,
-              background: `radial-gradient(350px circle at ${mousePos.x}px ${mousePos.y}px, rgba(16, 185, 129, 0.08), transparent 80%)`,
+              background: `radial-gradient(350px circle at ${mousePos.x}px ${mousePos.y}px, rgba(23, 71, 158, 0.08), transparent 80%)`,
             }}
           />
 
           {/* Watermark Stage Number Background */}
-          <span className="absolute -right-3 -top-3 text-7xl font-black text-slate-100 select-none pointer-events-none transition-transform duration-500 group-hover:scale-110 group-hover:text-emerald-50 font-mono">
+          <span className="absolute -right-3 -top-3 text-7xl font-black text-slate-100 select-none pointer-events-none transition-transform duration-500 group-hover:scale-110 group-hover:text-blue-50 font-mono">
             0{index + 1}
           </span>
 
@@ -103,23 +103,23 @@ export function StageProcessCard({ stage, index }: StageProcessCardProps) {
             {/* Stage Pill + Icon */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-[#0F172A] text-white text-[11px] font-mono font-bold tracking-wider uppercase shadow-sm">
+                <span className="px-3 py-1 rounded-full bg-[#01326F] text-white text-[11px] font-mono font-bold tracking-wider uppercase shadow-sm">
                   {stage.stage}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold tracking-wide">
+                <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-bold tracking-wide">
                   {stage.phaseName}
                 </span>
               </div>
 
               {/* Glowing Icon Container */}
-              <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-[#10B981] flex items-center justify-center shadow-md transition-all duration-300 group-hover:from-[#10B981] group-hover:to-teal-500 group-hover:text-black group-hover:scale-110 group-hover:rotate-6">
+              <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-[#17479E] flex items-center justify-center shadow-md transition-all duration-300 group-hover:from-[#17479E] group-hover:to-sky-500 group-hover:text-black group-hover:scale-110 group-hover:rotate-6">
                 <Icon className="w-5 h-5 transition-transform" />
               </div>
             </div>
 
             {/* Title & Description */}
             <div>
-              <h3 className="text-xl font-extrabold text-[#0F172A] tracking-tight group-hover:text-[#059669] transition-colors duration-200">
+              <h3 className="text-xl font-extrabold text-[#01326F] tracking-tight group-hover:text-[#01326F] transition-colors duration-200">
                 {stage.title}
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed font-normal mt-2">
@@ -129,9 +129,9 @@ export function StageProcessCard({ stage, index }: StageProcessCardProps) {
 
             {/* Live Metrics Grid */}
             <div className="grid grid-cols-2 gap-2.5 pt-1">
-              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 transition-colors group-hover:border-emerald-200/80 group-hover:bg-emerald-50/30">
+              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 transition-colors group-hover:border-blue-200/80 group-hover:bg-blue-50/30">
                 <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-500 uppercase">
-                  <Clock className="w-3.5 h-3.5 text-[#10B981]" />
+                  <Clock className="w-3.5 h-3.5 text-[#17479E]" />
                   <span>Dry Interval</span>
                 </div>
                 <span className="text-xs font-bold text-slate-900 block mt-1 truncate">
@@ -139,9 +139,9 @@ export function StageProcessCard({ stage, index }: StageProcessCardProps) {
                 </span>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 transition-colors group-hover:border-emerald-200/80 group-hover:bg-emerald-50/30">
+              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 transition-colors group-hover:border-blue-200/80 group-hover:bg-blue-50/30">
                 <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-500 uppercase">
-                  <Gauge className="w-3.5 h-3.5 text-[#10B981]" />
+                  <Gauge className="w-3.5 h-3.5 text-[#17479E]" />
                   <span>Mixing Ratio</span>
                 </div>
                 <span className="text-xs font-bold text-slate-900 block mt-1 truncate">
@@ -159,7 +159,7 @@ export function StageProcessCard({ stage, index }: StageProcessCardProps) {
                 {stage.recommendedProducts.map((p, i) => (
                   <span
                     key={i}
-                    className="px-2.5 py-1 rounded-lg bg-slate-100 text-[11px] font-medium text-slate-700 transition-colors group-hover:bg-emerald-50 group-hover:text-emerald-800"
+                    className="px-2.5 py-1 rounded-lg bg-slate-100 text-[11px] font-medium text-slate-700 transition-colors group-hover:bg-blue-50 group-hover:text-blue-900"
                   >
                     {p}
                   </span>
@@ -168,10 +168,10 @@ export function StageProcessCard({ stage, index }: StageProcessCardProps) {
             </div>
 
             {/* Technician Lab Note */}
-            <div className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border border-emerald-500/20 text-[11px] text-slate-800 leading-relaxed flex items-start gap-2.5">
-              <Info className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-2xl bg-gradient-to-r from-blue-600/10 via-sky-500/5 to-transparent border border-blue-600/20 text-[11px] text-slate-800 leading-relaxed flex items-start gap-2.5">
+              <Info className="w-4 h-4 text-[#01326F] shrink-0 mt-0.5" />
               <div>
-                <strong className="font-bold text-emerald-950">Bodyshop Guideline: </strong>
+                <strong className="font-bold text-slate-950">Bodyshop Guideline: </strong>
                 {stage.guidelines}
               </div>
             </div>
@@ -179,11 +179,11 @@ export function StageProcessCard({ stage, index }: StageProcessCardProps) {
 
           {/* Interactive Bottom Button Bar */}
           <div className="relative z-10 mt-7 pt-4 border-t border-slate-100 flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-700 group-hover:text-[#059669] transition-colors flex items-center gap-1.5">
+            <span className="text-xs font-bold text-slate-700 group-hover:text-[#01326F] transition-colors flex items-center gap-1.5">
               <span>View Materials &amp; Spec Sheet</span>
             </span>
 
-            <div className="w-9 h-9 rounded-full bg-slate-100 group-hover:bg-[#10B981] text-slate-800 group-hover:text-black flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-md group-hover:shadow-emerald-500/30">
+            <div className="w-9 h-9 rounded-full bg-slate-100 group-hover:bg-[#17479E] text-slate-800 group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-md group-hover:shadow-blue-600/30">
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </div>
           </div>

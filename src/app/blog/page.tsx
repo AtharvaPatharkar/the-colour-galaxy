@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
+import { SubpageHero } from "@/components/shared/SubpageHero";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 
@@ -77,29 +78,18 @@ const BLOG_POSTS = [
 
 export default function BlogPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-tcg-dotted text-[#0D0E14]">
       <TopContactBar />
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#17479E]">
-        <div className="max-w-7xl mx-auto space-y-4">
-          <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#17479E] transition">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#17479E] font-semibold">Blog & Knowledge Centre</span>
-          </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#17479E]/20 border border-[#17479E] text-[#17479E] text-xs font-bold tracking-wider uppercase">
-            Technical Knowledge
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            Blog & Technical Knowledge Centre
-          </h1>
-          <p className="text-base sm:text-lg text-gray-300 max-w-3xl font-light leading-relaxed">
-            Practical insights, application guides, and best practices curated by refinishing and coating specialists in Pune.
-          </p>
-        </div>
-      </section>
+      <SubpageHero
+        eyebrow="The Colour Galaxy"
+        title="Blog & Technical Knowledge Centre"
+        
+        description="Practical insights, application guides, and best practices curated by refinishing and coating specialists in Pune."
+        breadcrumb={[{"label":"Blog & Knowledge Centre"}]}
+      />
 
       {/* Main Articles Grid */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full space-y-16">
@@ -107,11 +97,11 @@ export default function BlogPage() {
           {BLOG_POSTS.map((post) => (
             <article
               key={post.slug}
-              className="rounded-2xl border border-[#E5E5E5] bg-white hover:border-[#17479E] hover:shadow-2xl hover:shadow-blue-600/15 hover:-translate-y-2.5 transition-all duration-350 ease-out flex flex-col justify-between overflow-hidden group"
+              className="rounded-2xl border border-[#E5E5E5] bg-white hover:border-[#532C8C] hover:shadow-2xl hover:shadow-blue-600/15 hover:-translate-y-2.5 transition-all duration-350 ease-out flex flex-col justify-between overflow-hidden group"
             >
               <div className="p-8 space-y-4">
                 <div className="flex justify-between items-center text-[11px] text-gray-500">
-                  <span className="px-2.5 py-1 rounded bg-[#F3F3F3] font-bold uppercase tracking-wider text-[#17479E]">
+                  <span className="px-2.5 py-1 rounded bg-[#F3F3F3] font-bold uppercase tracking-wider text-[#532C8C]">
                     {post.category}
                   </span>
                   <span className="flex items-center gap-1">
@@ -119,7 +109,7 @@ export default function BlogPage() {
                   </span>
                 </div>
 
-                <h2 className="text-lg font-extrabold text-[#111111] group-hover:text-[#01326F] transition leading-snug">
+                <h2 className="text-lg font-extrabold text-[#0D0E14] group-hover:text-[#F36F21] transition leading-snug">
                   {post.title}
                 </h2>
 
@@ -140,7 +130,7 @@ export default function BlogPage() {
               <div className="p-6 bg-[#F9F9F9] border-t border-gray-100">
                 <Link
                   href="/request-a-quote"
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#111111] hover:bg-black text-[#17479E] font-bold text-xs uppercase tracking-wider text-center block transition shadow-sm group-hover:bg-[#17479E] group-hover:text-white flex items-center justify-center gap-2"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#111111] hover:bg-black text-[#532C8C] font-bold text-xs uppercase tracking-wider text-center block transition shadow-sm group-hover:bg-[#532C8C] group-hover:text-white flex items-center justify-center gap-2"
                 >
                   Consult on this Subject <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -150,7 +140,7 @@ export default function BlogPage() {
         </div>
 
         {/* Newsletter / Enquiry Box */}
-        <div className="p-10 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#17479E] shadow-xl">
+        <div className="p-10 rounded-2xl bg-tcg-dotted text-[#0D0E14] border-t border-[#E6E4DF] flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#532C8C] shadow-xl">
           <div>
             <h3 className="text-xl font-bold text-white">Have a Specific Technical Question?</h3>
             <p className="text-xs text-gray-300 mt-1 max-w-xl">
@@ -159,7 +149,7 @@ export default function BlogPage() {
           </div>
           <Link
             href="/contact-us"
-            className="px-6 py-3.5 rounded bg-[#17479E] hover:bg-[#01326F] text-white font-extrabold text-xs uppercase tracking-wider transition shadow-md shrink-0"
+            className="px-6 py-3.5 rounded bg-[#532C8C] hover:bg-[#F36F21] text-white font-extrabold text-xs uppercase tracking-wider transition shadow-md shrink-0"
           >
             Ask a Specialist
           </Link>

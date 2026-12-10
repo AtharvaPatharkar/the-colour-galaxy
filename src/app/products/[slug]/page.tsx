@@ -32,20 +32,20 @@ export default function ProductDetailPage({ params }: PageProps) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-tcg-dotted text-[#0D0E14]">
       <TopContactBar />
       <Header />
 
       {/* Breadcrumb Bar */}
-      <div className="bg-[#111111] text-white py-6 px-4 border-b border-[#262626]">
+      <div className="bg-tcg-dotted text-[#0D0E14] border-t border-[#E6E4DF] py-6 px-4 border-b border-[#262626]">
         <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-gray-400">
-          <Link href="/" className="hover:text-[#17479E] transition">Home</Link>
+          <Link href="/" className="hover:text-[#532C8C] transition">Home</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <Link href="/products" className="hover:text-[#17479E] transition">Products</Link>
+          <Link href="/products" className="hover:text-[#532C8C] transition">Products</Link>
           <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-gray-300">{product.category}</span>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-[#17479E] font-semibold truncate max-w-[200px] sm:max-w-none">
+          <span className="text-[#532C8C] font-semibold truncate max-w-[200px] sm:max-w-none">
             {product.name}
           </span>
         </div>
@@ -64,17 +64,17 @@ export default function ProductDetailPage({ params }: PageProps) {
           {/* Left Column: Visual Showcase */}
           <div className="lg:col-span-5 space-y-4">
             <div className="p-12 rounded-2xl border border-[#E5E5E5] bg-[#F9F9F9] flex flex-col items-center justify-center min-h-[380px] shadow-sm relative">
-              <span className="absolute top-4 left-4 px-3 py-1 rounded bg-[#111111] text-[#17479E] text-xs font-bold tracking-wider uppercase">
+              <span className="absolute top-4 left-4 px-3 py-1 rounded bg-[#111111] text-[#532C8C] text-xs font-bold tracking-wider uppercase">
                 {product.brand}
               </span>
-              <div className="w-32 h-32 rounded-3xl bg-[#111111] text-[#17479E] flex items-center justify-center font-extrabold text-4xl shadow-xl">
+              <div className="w-32 h-32 rounded-3xl bg-[#111111] text-[#532C8C] flex items-center justify-center font-extrabold text-4xl shadow-xl">
                 {product.brand.substring(0, 2).toUpperCase()}
               </div>
             </div>
 
             <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] text-xs text-gray-600 space-y-2">
               <div className="flex items-center gap-2 font-semibold text-gray-800">
-                <ShieldCheck className="w-4 h-4 text-[#17479E]" />
+                <ShieldCheck className="w-4 h-4 text-[#532C8C]" />
                 Genuine Certified Product
               </div>
               <p>Direct supply from authorized manufacturer/distributor channels with complete batch traceability.</p>
@@ -84,10 +84,10 @@ export default function ProductDetailPage({ params }: PageProps) {
           {/* Right Column: Information & Enquiries */}
           <div className="lg:col-span-7 space-y-8">
             <div className="space-y-3">
-              <span className="text-xs font-bold text-[#17479E] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#532C8C] uppercase tracking-wider">
                 {product.category}
               </span>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111111]">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0D0E14]">
                 {product.name}
               </h1>
               <p className="text-sm text-[#555555] leading-relaxed">
@@ -96,11 +96,11 @@ export default function ProductDetailPage({ params }: PageProps) {
             </div>
 
             {/* Strict Business Model Banner: No Public Price */}
-            <div className="p-5 rounded-xl bg-[#111111] text-white space-y-4 border-l-4 border-[#17479E]">
+            <div className="p-5 rounded-xl bg-tcg-dotted text-[#0D0E14] border-t border-[#E6E4DF] space-y-4 border-l-4 border-[#532C8C]">
               <div className="flex justify-between items-center">
                 <div>
                   <span className="text-xs text-gray-400">Pricing Policy</span>
-                  <div className="text-lg font-bold text-[#17479E]">
+                  <div className="text-lg font-bold text-[#532C8C]">
                     Wholesale & Retail Quotation Only
                   </div>
                 </div>
@@ -115,7 +115,7 @@ export default function ProductDetailPage({ params }: PageProps) {
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   href={`/request-a-quote?product=${encodeURIComponent(product.name)}`}
-                  className="flex-1 py-3 px-5 rounded bg-[#17479E] hover:bg-[#01326F] text-white font-extrabold text-xs uppercase tracking-wider text-center transition shadow-md"
+                  className="flex-1 py-3 px-5 rounded bg-[#532C8C] hover:bg-[#F36F21] text-white font-extrabold text-xs uppercase tracking-wider text-center transition shadow-md"
                 >
                   Request Official Quotation
                 </Link>
@@ -132,8 +132,8 @@ export default function ProductDetailPage({ params }: PageProps) {
 
             {/* Technical Specifications */}
             <div className="space-y-4">
-              <h3 className="text-lg font-bold text-[#111111] pb-2 border-b border-gray-200 flex items-center gap-2">
-                <FileCheck2 className="w-5 h-5 text-[#17479E]" />
+              <h3 className="text-lg font-bold text-[#0D0E14] pb-2 border-b border-gray-200 flex items-center gap-2">
+                <FileCheck2 className="w-5 h-5 text-[#532C8C]" />
                 Technical Specifications
               </h3>
               <div className="rounded-xl border border-[#E5E5E5] overflow-hidden">
@@ -152,8 +152,8 @@ export default function ProductDetailPage({ params }: PageProps) {
 
             {/* Applications */}
             <div className="space-y-3">
-              <h3 className="text-lg font-bold text-[#111111] pb-2 border-b border-gray-200 flex items-center gap-2">
-                <Layers className="w-5 h-5 text-[#17479E]" />
+              <h3 className="text-lg font-bold text-[#0D0E14] pb-2 border-b border-gray-200 flex items-center gap-2">
+                <Layers className="w-5 h-5 text-[#532C8C]" />
                 Recommended Applications
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -162,7 +162,7 @@ export default function ProductDetailPage({ params }: PageProps) {
                     key={app}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3F3F3] border border-[#E5E5E5] text-xs text-gray-800 font-medium"
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#17479E]" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#532C8C]" />
                     {app}
                   </span>
                 ))}

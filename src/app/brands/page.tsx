@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronRight, ArrowRight, ShieldCheck, CheckCircle2, Award, Sparkles, Star, ExternalLink, Check } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
+import { SubpageHero } from "@/components/shared/SubpageHero";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { InteractiveTiltCard } from "@/components/home/InteractiveTiltCard";
@@ -15,35 +16,18 @@ export const metadata = {
 
 export default function BrandsPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-tcg-dotted text-[#0D0E14]">
       <TopContactBar />
       <Header />
 
       {/* Hero Banner with Kinetic Text & Glow */}
-      <section className="bg-fluid-banner text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-2 border-[#17479E] relative overflow-hidden">
-        <div className="absolute top-1/2 right-12 -translate-y-1/2 w-80 h-80 rounded-full bg-blue-600/10 blur-3xl pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto space-y-4 relative z-10 animate-fade-in-up">
-          <div className="flex items-center gap-2 text-xs text-gray-300">
-            <Link href="/" className="hover:text-[#17479E] transition">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-gray-500" />
-            <span className="text-[#17479E] font-semibold">Brands</span>
-          </div>
-
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#17479E]/15 border border-[#17479E]/60 text-[#17479E] text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
-            <Award className="w-3.5 h-3.5 text-[#17479E] animate-pulse" />
-            Authorized Principals · Direct OEM Tier · 100% Genuine
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-            Our Brand <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-cyan-400 animate-text-shimmer">Portfolio</span>
-          </h1>
-
-          <p className="text-base sm:text-lg text-gray-200 max-w-3xl font-light leading-relaxed">
-            We partner with global and domestic market leaders to deliver 100% original automotive refinish systems, heavy-duty industrial coatings, and precision surface sanding abrasives.
-          </p>
-        </div>
-      </section>
+      <SubpageHero
+        eyebrow="Authorized Principals · Direct OEM Tier · 100% Genuine"
+        title="Our Brand"
+        highlight="Portfolio"
+        description="We partner with global and domestic market leaders to deliver 100% original automotive refinish systems, heavy-duty industrial coatings, and precision surface sanding abrasives."
+        breadcrumb={[{"label":"Brands"}]}
+      />
 
       {/* Main Brands Grid: Entire Card is Clickable to Detail Page */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full space-y-16">
@@ -60,16 +44,16 @@ export default function BrandsPage() {
                   <div>
                     {/* Top Badge & Verified Mark */}
                     <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
-                      <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold tracking-wider group-hover:bg-blue-100 group-hover:text-blue-900 transition-colors">
+                      <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold tracking-wider group-hover:bg-[#F5F0FC] group-hover:text-[#532C8C] transition-colors">
                         AUTHORIZED PARTNER
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#01326F]">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#17479E]" /> Genuine
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#F36F21]">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#532C8C]" /> Genuine
                       </span>
                     </div>
 
                     {/* Brand Visual Logo Showcase */}
-                    <div className="w-full h-24 relative flex items-center justify-center p-3 mb-4 rounded-xl bg-slate-50 border border-slate-100 group-hover:bg-blue-50/40 group-hover:border-blue-200/50 transition-all duration-300">
+                    <div className="w-full h-24 relative flex items-center justify-center p-3 mb-4 rounded-xl bg-slate-50 border border-slate-100 group-hover:bg-[#F5F0FC]/40 group-hover:border-[#532C8C]/20/50 transition-all duration-300">
                       <Image
                         src={brand.logo}
                         alt={`${brand.name} Official Logo`}
@@ -79,7 +63,7 @@ export default function BrandsPage() {
                       />
                     </div>
 
-                    <h2 className="text-xl font-extrabold text-[#111111] group-hover:text-[#17479E] transition-colors tracking-tight">
+                    <h2 className="text-xl font-extrabold text-[#0D0E14] group-hover:text-[#532C8C] transition-colors tracking-tight">
                       {brand.name}
                     </h2>
                     <p className="text-xs text-gray-500 mt-1 line-clamp-2 leading-relaxed">
@@ -95,7 +79,7 @@ export default function BrandsPage() {
                       </strong>
                     </div>
 
-                    <div className="w-full py-3 px-4 rounded-xl bg-[#01326F] group-hover:bg-[#17479E] text-[#17479E] group-hover:text-white font-bold text-xs uppercase tracking-wider text-center block transition-all shadow-sm flex items-center justify-center gap-2 group-hover:shadow-lg group-hover:shadow-blue-600/20">
+                    <div className="w-full py-3 px-4 rounded-xl bg-[#F36F21] group-hover:bg-[#532C8C] text-[#532C8C] group-hover:text-white font-bold text-xs uppercase tracking-wider text-center block transition-all shadow-sm flex items-center justify-center gap-2 group-hover:shadow-lg group-hover:shadow-blue-600/20">
                       <span>View {brand.name} Detail &amp; Products</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
                     </div>
@@ -109,7 +93,7 @@ export default function BrandsPage() {
         {/* Verification Note (Document 02 & Document 04 Compliance) */}
         <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200 text-xs text-gray-600 space-y-3 relative overflow-hidden">
           <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
-            <ShieldCheck className="w-5 h-5 text-[#17479E]" />
+            <ShieldCheck className="w-5 h-5 text-[#532C8C]" />
             Brand Authenticity, Factory Seal &amp; Direct Traceability
           </div>
           <p className="leading-relaxed">

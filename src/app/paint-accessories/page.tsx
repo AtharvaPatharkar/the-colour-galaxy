@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ChevronRight, ArrowRight, CheckCircle2 } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
+import { SubpageHero } from "@/components/shared/SubpageHero";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { InteractiveTiltCard } from "@/components/home/InteractiveTiltCard";
@@ -22,30 +23,17 @@ export default function PaintAccessoriesPage() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-tcg-dotted text-[#0D0E14]">
       <TopContactBar />
       <Header />
 
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#17479E]">
-        <div className="max-w-7xl mx-auto space-y-4">
-          <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#17479E] transition">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <Link href="/products" className="hover:text-[#17479E] transition">Products</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#17479E] font-semibold">Paint Accessories</span>
-          </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#17479E]/20 border border-[#17479E] text-[#17479E] text-xs font-bold tracking-wider uppercase">
-            Essential Consumables
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            Paint Accessories & Allied Consumables
-          </h1>
-          <p className="text-base sm:text-lg text-gray-300 max-w-3xl font-light leading-relaxed">
-            High-reliability body shop accessories that prevent contamination, ensure accurate mixing ratios, and maintain paint booth cleanliness.
-          </p>
-        </div>
-      </section>
+      <SubpageHero
+        eyebrow="The Colour Galaxy"
+        title="Paint Accessories & Allied Consumables"
+        
+        description="High-reliability body shop accessories that prevent contamination, ensure accurate mixing ratios, and maintain paint booth cleanliness."
+        breadcrumb={[{"label":"Products","href":"/products"},{"label":"Paint Accessories"}]}
+      />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 flex-1 w-full space-y-16">
         {/* Interactive 3D Architecture Consumable Cards */}
@@ -59,21 +47,21 @@ export default function PaintAccessoriesPage() {
               <InteractiveTiltCard delayIndex={idx} className="h-full flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xs font-bold text-[#17479E] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+                    <span className="font-mono text-xs font-bold text-[#532C8C] bg-[#F5F0FC] px-2.5 py-0.5 rounded-full border border-[#532C8C]/20">
                       0{idx + 1} · CONSUMABLE
                     </span>
                     <span className="text-[10px] font-mono font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
                       OEM Grade
                     </span>
                   </div>
-                  <h3 className="text-lg font-bold text-[#111111] mb-2 group-hover:text-[#17479E] transition-colors">
+                  <h3 className="text-lg font-bold text-[#0D0E14] mb-2 group-hover:text-[#532C8C] transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-xs text-gray-600 leading-relaxed font-normal">
                     {item.desc}
                   </p>
                 </div>
-                <div className="mt-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-[#01326F] font-semibold">
+                <div className="mt-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-[#F36F21] font-semibold">
                   <span>View Stock &amp; Packaging</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -82,12 +70,12 @@ export default function PaintAccessoriesPage() {
           ))}
         </section>
 
-        <div className="p-8 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#17479E]">
+        <div className="p-8 rounded-2xl bg-tcg-dotted text-[#0D0E14] border-t border-[#E6E4DF] flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#532C8C]">
           <div>
             <h3 className="text-lg font-bold">Bundle Accessories with Your Paint Order</h3>
             <p className="text-xs text-gray-300 mt-1">Combine masking tapes, cups, and strainers with your bulk paint shipment.</p>
           </div>
-          <Link href="/request-a-quote?category=Paint+Accessories" className="px-6 py-3 rounded bg-[#17479E] hover:bg-[#01326F] text-white font-extrabold text-xs uppercase tracking-wider transition shrink-0">
+          <Link href="/request-a-quote?category=Paint+Accessories" className="px-6 py-3 rounded bg-[#532C8C] hover:bg-[#F36F21] text-white font-extrabold text-xs uppercase tracking-wider transition shrink-0">
             Request Consumables Quote
           </Link>
         </div>

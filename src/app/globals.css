@@ -65,7 +65,19 @@ h1, h2, h3, h4, .font-display {
   font-family: var(--font-mono);
 }
 
-/* Bespoke Subtle Architectural Grid & Paper Grain (Non-AI) */
+/* Bespoke Subtle Architectural Dotted & Grid Canvases */
+.bg-tcg-dotted {
+  background-color: #FAF9F7;
+  background-image: radial-gradient(rgba(83, 44, 140, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.bg-tcg-dotted-white {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(rgba(13, 14, 20, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
 .bg-atelier-grid {
   background-color: #FAF9F7;
   background-image:

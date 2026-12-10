@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
+import { SubpageHero } from "@/components/shared/SubpageHero";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { InteractiveTiltCard } from "@/components/home/InteractiveTiltCard";
@@ -73,29 +74,18 @@ export default function TechnicalResourcesPage() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-tcg-dotted text-[#0D0E14]">
       <TopContactBar />
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#17479E]">
-        <div className="max-w-7xl mx-auto space-y-4">
-          <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#17479E] transition">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#17479E] font-semibold">Technical Resources</span>
-          </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#17479E]/20 border border-[#17479E] text-[#17479E] text-xs font-bold tracking-wider uppercase">
-            Downloadable Catalogues
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            Technical Resources & PDF Catalogues
-          </h1>
-          <p className="text-base sm:text-lg text-gray-300 max-w-3xl font-light leading-relaxed">
-            Access official downloadable product brochures, category catalogues, application guides, and technical reference charts.
-          </p>
-        </div>
-      </section>
+      <SubpageHero
+        eyebrow="The Colour Galaxy"
+        title="Technical Resources & PDF Catalogues"
+        
+        description="Access official downloadable product brochures, category catalogues, application guides, and technical reference charts."
+        breadcrumb={[{"label":"Technical Resources"}]}
+      />
 
       {/* Main Catalogues Grid */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full space-y-16">
@@ -109,7 +99,7 @@ export default function TechnicalResourcesPage() {
               <InteractiveTiltCard delayIndex={idx} className="h-full flex flex-col justify-between">
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
-                    <div className="w-12 h-12 rounded-xl bg-slate-900 text-[#17479E] flex items-center justify-center font-bold shadow-md group-hover:scale-110 transition-transform">
+                    <div className="w-12 h-12 rounded-xl bg-slate-900 text-[#532C8C] flex items-center justify-center font-bold shadow-md group-hover:scale-110 transition-transform">
                       <FileText className="w-6 h-6" />
                     </div>
                     <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200">
@@ -117,11 +107,11 @@ export default function TechnicalResourcesPage() {
                     </span>
                   </div>
 
-                  <span className="text-xs font-bold text-[#17479E] uppercase tracking-wider block">
+                  <span className="text-xs font-bold text-[#532C8C] uppercase tracking-wider block">
                     {cat.category}
                   </span>
 
-                  <h2 className="text-lg font-extrabold text-[#111111] group-hover:text-[#01326F] transition">
+                  <h2 className="text-lg font-extrabold text-[#0D0E14] group-hover:text-[#F36F21] transition">
                     {cat.title}
                   </h2>
 
@@ -131,7 +121,7 @@ export default function TechnicalResourcesPage() {
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-slate-100">
-                  <div className="w-full py-3 px-4 rounded-xl bg-slate-900 group-hover:bg-[#17479E] text-[#17479E] group-hover:text-white font-bold text-xs uppercase tracking-wider text-center transition shadow-sm flex items-center justify-center gap-2">
+                  <div className="w-full py-3 px-4 rounded-xl bg-slate-900 group-hover:bg-[#532C8C] text-[#532C8C] group-hover:text-white font-bold text-xs uppercase tracking-wider text-center transition shadow-sm flex items-center justify-center gap-2">
                     <Download className="w-4 h-4" />
                     {cat.actionLabel}
                   </div>
@@ -144,7 +134,7 @@ export default function TechnicalResourcesPage() {
         {/* Future Scope Notice (Document 03 & 04 Compliance) */}
         <div className="p-6 rounded-xl bg-[#F9F9F9] border border-[#E5E5E5] text-xs text-gray-600 space-y-2">
           <div className="flex items-center gap-2 font-semibold text-gray-800">
-            <FileCheck2 className="w-4 h-4 text-[#17479E]" />
+            <FileCheck2 className="w-4 h-4 text-[#532C8C]" />
             Technical Data Sheets (TDS) & Material Safety Data Sheets (MSDS)
           </div>
           <p>

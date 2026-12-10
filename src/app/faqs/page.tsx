@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
+import { SubpageHero } from "@/components/shared/SubpageHero";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp, WhatsAppIcon } from "@/components/shared/FloatingWhatsApp";
 
@@ -60,29 +61,18 @@ export default function FAQsPage() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-tcg-dotted text-[#0D0E14]">
       <TopContactBar />
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#17479E]">
-        <div className="max-w-7xl mx-auto space-y-4">
-          <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#17479E] transition">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#17479E] font-semibold">FAQs</span>
-          </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#17479E]/20 border border-[#17479E] text-[#17479E] text-xs font-bold tracking-wider uppercase">
-            Frequently Asked Questions
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            Frequently Asked Questions
-          </h1>
-          <p className="text-base sm:text-lg text-gray-300 max-w-3xl font-light leading-relaxed">
-            Find answers to common questions about our quotation model, shade matching turnaround, brand authenticity, and local Pune deliveries.
-          </p>
-        </div>
-      </section>
+      <SubpageHero
+        eyebrow="The Colour Galaxy"
+        title="Frequently Asked Questions"
+        
+        description="Find answers to common questions about our quotation model, shade matching turnaround, brand authenticity, and local Pune deliveries."
+        breadcrumb={[{"label":"FAQs"}]}
+      />
 
       {/* Main Content */}
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full space-y-12">
@@ -93,7 +83,7 @@ export default function FAQsPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search questions (e.g. colour matching, quotation, bulk)..."
-            className="w-full pl-11 pr-4 py-3.5 text-xs sm:text-sm rounded-xl border border-[#D1D5DB] focus:outline-none focus:border-[#17479E] shadow-sm bg-white hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-600/10 hover:border-[#17479E] transition-all duration-350 ease-out"
+            className="w-full pl-11 pr-4 py-3.5 text-xs sm:text-sm rounded-xl border border-[#D1D5DB] focus:outline-none focus:border-[#532C8C] shadow-sm bg-white hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-600/10 hover:border-[#532C8C] transition-all duration-350 ease-out"
           />
           <Search className="w-5 h-5 text-gray-400 absolute left-3.5 top-3.5" />
         </div>
@@ -111,10 +101,10 @@ export default function FAQsPage() {
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   className="w-full p-5 text-left flex justify-between items-center gap-4 bg-white hover:bg-[#F9F9F9] transition"
                 >
-                  <span className="font-bold text-sm sm:text-base text-[#111111]">
+                  <span className="font-bold text-sm sm:text-base text-[#0D0E14]">
                     {faq.question}
                   </span>
-                  <ChevronDown className={`w-4 h-4 text-[#17479E] shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                  <ChevronDown className={`w-4 h-4 text-[#532C8C] shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} />
                 </button>
                 {isOpen && (
                   <div className="p-5 pt-0 text-xs sm:text-sm text-gray-600 leading-relaxed border-t border-gray-100 bg-[#FAFAFA]">
@@ -127,7 +117,7 @@ export default function FAQsPage() {
         </div>
 
         {/* Still Have Questions Box */}
-        <div className="p-8 sm:p-10 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#17479E]">
+        <div className="p-8 sm:p-10 rounded-2xl bg-tcg-dotted text-[#0D0E14] border-t border-[#E6E4DF] flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#532C8C]">
           <div>
             <h3 className="text-xl font-bold text-white">Still have questions?</h3>
             <p className="text-xs text-gray-300 mt-1">
@@ -137,7 +127,7 @@ export default function FAQsPage() {
           <div className="flex gap-3 shrink-0">
             <Link
               href="/contact-us"
-              className="px-5 py-2.5 rounded bg-[#17479E] hover:bg-[#01326F] text-white font-extrabold text-xs uppercase tracking-wider transition shadow-md"
+              className="px-5 py-2.5 rounded bg-[#532C8C] hover:bg-[#F36F21] text-white font-extrabold text-xs uppercase tracking-wider transition shadow-md"
             >
               Contact Us
             </Link>

@@ -83,19 +83,19 @@ export function InteractiveTiltCard({
           transform: `rotateX(${rotation.x.toFixed(2)}deg) rotateY(${rotation.y.toFixed(2)}deg) translateZ(0px)`,
           transition: "transform 0.15s ease-out, box-shadow 0.25s ease-out, border-color 0.25s ease-out",
         }}
-        className="relative h-full rounded-2xl bg-white border border-slate-200/90 hover:border-blue-600/50 shadow-sm hover:shadow-2xl hover:shadow-blue-600/10 p-7 flex flex-col justify-between overflow-hidden group"
+        className="relative h-full rounded-2xl bg-white border border-[#E6E4DF] hover:border-[#F36F21]/50 shadow-[0_4px_20px_-10px_rgba(13,14,20,0.08)] hover:shadow-[0_24px_45px_-18px_rgba(13,14,20,0.16)] p-7 flex flex-col justify-between overflow-hidden group"
       >
         {/* Dynamic Interactive Spotlight Glow Follower */}
         <div
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"
           style={{
             opacity: spotlight.opacity,
-            background: `radial-gradient(circle 180px at ${spotlight.x}% ${spotlight.y}%, rgba(23, 71, 158, 0.18), transparent 70%)`,
+            background: `radial-gradient(circle 190px at ${spotlight.x}% ${spotlight.y}%, rgba(243, 111, 33, 0.15), transparent 70%)`,
           }}
         />
 
         {/* Top Floating Glow Pill */}
-        <div className="absolute top-0 left-6 right-6 h-1 rounded-b-full bg-gradient-to-r from-blue-600/0 via-blue-600/40 to-sky-400/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <div className="absolute top-0 left-6 right-6 h-[3px] rounded-b-full bg-gradient-to-r from-[#532C8C] via-[#F36F21] to-[#0077C0] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
         {/* Card Content with 3D Pop on hover */}
         <div className="relative z-10 flex flex-col h-full justify-between">

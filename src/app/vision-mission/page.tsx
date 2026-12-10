@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { 
   Target, 
   Eye, 
@@ -17,48 +17,30 @@ import {
 import { SpectroShadeIcon } from "@/components/shared/BrandLogo";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
+import { SubpageHero } from "@/components/shared/SubpageHero";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { InteractiveTiltCard } from "@/components/home/InteractiveTiltCard";
 
 export const metadata = {
   title: "Vision & Mission | The Colour Galaxy | Pune",
-  description: "Read the long-term vision, mission, and core values of The Colour Galaxy — setting the standard for automotive refinish and industrial coatings.",
+  description: "Read the long-term vision, mission, and core values of The Colour Galaxy â€” setting the standard for automotive refinish and industrial coatings.",
 };
 
 export default function VisionMissionPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-tcg-dotted text-[#0D0E14]">
       <TopContactBar />
       <Header />
 
       {/* Hero Banner with Kinetic Text Animations */}
-      <section className="bg-fluid-banner text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-2 border-[#17479E] relative overflow-hidden">
-        <div className="absolute top-1/2 right-12 -translate-y-1/2 w-72 h-72 rounded-full bg-blue-600/10 blur-3xl pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto space-y-4 relative z-10 animate-fade-in-up">
-          <div className="flex items-center gap-2 text-xs text-gray-300">
-            <Link href="/" className="hover:text-[#17479E] transition">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-gray-500" />
-            <Link href="/about-us" className="hover:text-[#17479E] transition">About Us</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-gray-500" />
-            <span className="text-[#17479E] font-semibold">Vision &amp; Mission</span>
-          </div>
-
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#17479E]/15 border border-[#17479E]/60 text-[#17479E] text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#17479E] animate-pulse" />
-            Purpose, Responsibility &amp; Forward Vision
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-            Our Vision, Mission &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-cyan-400 animate-text-shimmer">Values</span>
-          </h1>
-
-          <p className="text-base sm:text-lg text-gray-200 max-w-3xl font-light leading-relaxed">
-            Guiding principles engineered around technical excellence, sustainable surface protection, zero-defect formulations, and transparent commercial partnerships across Maharashtra.
-          </p>
-        </div>
-      </section>
+      <SubpageHero
+        eyebrow="Purpose, Responsibility & Forward Vision"
+        title="Our Vision, Mission &"
+        highlight="Values"
+        description="Guiding principles engineered around technical excellence, sustainable surface protection, zero-defect formulations, and transparent commercial partnerships across Maharashtra."
+        breadcrumb={[{"label":"About Us","href":"/about-us"},{"label":"Vision &amp; Mission"}]}
+      />
 
       {/* Sub-Navigation */}
       <div className="bg-[#F9F9F9] border-b border-[#E5E5E5] sticky top-20 z-30 backdrop-blur-md bg-opacity-95">
@@ -66,7 +48,7 @@ export default function VisionMissionPage() {
           <Link href="/about-us" className="px-4 py-2 rounded-lg hover:bg-white text-gray-700 hover:text-black hover:border-gray-300 border border-transparent transition-all">
             Overview
           </Link>
-          <Link href="/vision-mission" className="px-4 py-2 rounded-lg bg-[#01326F] text-[#17479E] shadow-sm">
+          <Link href="/vision-mission" className="px-4 py-2 rounded-lg bg-[#F36F21] text-[#532C8C] shadow-sm">
             Vision &amp; Mission
           </Link>
           <Link href="/why-choose-us" className="px-4 py-2 rounded-lg hover:bg-white text-gray-700 hover:text-black hover:border-gray-300 border border-transparent transition-all">
@@ -93,8 +75,8 @@ export default function VisionMissionPage() {
                 <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md text-[#6EE7B7] border border-white/20 flex items-center justify-center font-bold shadow-lg group-hover:scale-110 group-hover:bg-blue-600/20 group-hover:border-sky-400/40 transition-all duration-300">
                   <Eye className="w-7 h-7 text-[#6EE7B7]" />
                 </div>
-                <span className="text-xs font-mono px-3 py-1 rounded-full bg-[#17479E]/25 text-[#6EE7B7] border border-[#17479E]/50 font-bold backdrop-blur-md">
-                  VISION · 2030
+                <span className="text-xs font-mono px-3 py-1 rounded-full bg-[#532C8C]/25 text-[#6EE7B7] border border-[#532C8C]/50 font-bold backdrop-blur-md">
+                  VISION Â· 2030
                 </span>
               </div>
 
@@ -108,7 +90,7 @@ export default function VisionMissionPage() {
               </div>
 
               <p className="text-sm text-gray-200 leading-relaxed font-normal">
-                To stand as the most dependable and technically sophisticated provider of automotive refinish systems, eco-conscious industrial coatings, and colour formulation engineering in Western India — celebrated for rigorous material authenticity, environmental consciousness, and trade craftsmanship.
+                To stand as the most dependable and technically sophisticated provider of automotive refinish systems, eco-conscious industrial coatings, and colour formulation engineering in Western India â€” celebrated for rigorous material authenticity, environmental consciousness, and trade craftsmanship.
               </p>
 
               <ul className="space-y-3 text-xs text-gray-200 pt-5 border-t border-white/15">
@@ -145,8 +127,8 @@ export default function VisionMissionPage() {
                 <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md text-[#6EE7B7] border border-white/20 flex items-center justify-center font-bold shadow-lg group-hover:scale-110 group-hover:bg-blue-600/20 group-hover:border-sky-400/40 transition-all duration-300">
                   <Target className="w-7 h-7 text-[#6EE7B7]" />
                 </div>
-                <span className="text-xs font-mono px-3 py-1 rounded-full bg-[#17479E]/25 text-[#6EE7B7] border border-[#17479E]/50 font-bold backdrop-blur-md">
-                  MISSION · ACTION
+                <span className="text-xs font-mono px-3 py-1 rounded-full bg-[#532C8C]/25 text-[#6EE7B7] border border-[#532C8C]/50 font-bold backdrop-blur-md">
+                  MISSION Â· ACTION
                 </span>
               </div>
 
@@ -160,7 +142,7 @@ export default function VisionMissionPage() {
               </div>
 
               <p className="text-sm text-gray-200 leading-relaxed font-normal">
-                To equip body shops, industrial coaters, and detailing specialists with rapid, on-demand access to certified surface systems, spectrophotometer shade matching, and technical troubleshooting — enabling every partner to execute flawless, long-lasting surface protection.
+                To equip body shops, industrial coaters, and detailing specialists with rapid, on-demand access to certified surface systems, spectrophotometer shade matching, and technical troubleshooting â€” enabling every partner to execute flawless, long-lasting surface protection.
               </p>
 
               <ul className="space-y-3 text-xs text-gray-200 pt-5 border-t border-white/15">
@@ -190,8 +172,8 @@ export default function VisionMissionPage() {
         {/* Core Values Section: 3D Interactive Tilt & Moving Cards */}
         <div className="space-y-10 pt-10 border-t border-[#E5E5E5]">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-bold text-[#17479E] tracking-widest uppercase">The Pillars of Our Business</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight">
+            <span className="text-xs font-bold text-[#532C8C] tracking-widest uppercase">The Pillars of Our Business</span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0D0E14] tracking-tight">
               Core Principles &amp; Standards
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto">
@@ -202,17 +184,17 @@ export default function VisionMissionPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <InteractiveTiltCard delayIndex={0}>
               <div>
-                <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#17479E] mb-5 group-hover:scale-110 group-hover:bg-blue-50 transition-all duration-300">
-                  <ShieldCheck className="w-6 h-6 text-[#17479E]" />
+                <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#532C8C] mb-5 group-hover:scale-110 group-hover:bg-[#F5F0FC] transition-all duration-300">
+                  <ShieldCheck className="w-6 h-6 text-[#532C8C]" />
                 </div>
-                <h3 className="font-bold text-base text-[#111111] mb-2 group-hover:text-[#17479E] transition-colors">
+                <h3 className="font-bold text-base text-[#0D0E14] mb-2 group-hover:text-[#532C8C] transition-colors">
                   Integrity &amp; Authenticity
                 </h3>
                 <p className="text-xs text-gray-600 leading-relaxed">
                   We supply 100% genuine products directly sourced from certified manufacturers. Guaranteed zero adulterated or counterfeit batches.
                 </p>
               </div>
-              <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400 group-hover:text-[#17479E] transition-colors">
+              <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400 group-hover:text-[#532C8C] transition-colors">
                 <span>Verified Stock</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </div>
@@ -220,17 +202,17 @@ export default function VisionMissionPage() {
 
             <InteractiveTiltCard delayIndex={1}>
               <div>
-                <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#17479E] mb-5 group-hover:scale-110 group-hover:bg-blue-50 transition-all duration-300">
-                  <SpectroShadeIcon className="w-6 h-6 text-[#17479E]" />
+                <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#532C8C] mb-5 group-hover:scale-110 group-hover:bg-[#F5F0FC] transition-all duration-300">
+                  <SpectroShadeIcon className="w-6 h-6 text-[#532C8C]" />
                 </div>
-                <h3 className="font-bold text-base text-[#111111] mb-2 group-hover:text-[#17479E] transition-colors">
+                <h3 className="font-bold text-base text-[#0D0E14] mb-2 group-hover:text-[#532C8C] transition-colors">
                   Precision &amp; Accuracy
                 </h3>
                 <p className="text-xs text-gray-600 leading-relaxed">
                   Whether formulating complex pearlescent automotive metallics or calculating substrate DFT specs, precision is our absolute benchmark.
                 </p>
               </div>
-              <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400 group-hover:text-[#17479E] transition-colors">
+              <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400 group-hover:text-[#532C8C] transition-colors">
                 <span>Delta-E Standard</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </div>
@@ -238,17 +220,17 @@ export default function VisionMissionPage() {
 
             <InteractiveTiltCard delayIndex={2}>
               <div>
-                <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#17479E] mb-5 group-hover:scale-110 group-hover:bg-blue-50 transition-all duration-300">
-                  <HeartHandshake className="w-6 h-6 text-[#17479E]" />
+                <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#532C8C] mb-5 group-hover:scale-110 group-hover:bg-[#F5F0FC] transition-all duration-300">
+                  <HeartHandshake className="w-6 h-6 text-[#532C8C]" />
                 </div>
-                <h3 className="font-bold text-base text-[#111111] mb-2 group-hover:text-[#17479E] transition-colors">
+                <h3 className="font-bold text-base text-[#0D0E14] mb-2 group-hover:text-[#532C8C] transition-colors">
                   Customer Commitment
                 </h3>
                 <p className="text-xs text-gray-600 leading-relaxed">
                   We collaborate alongside paint technicians and manufacturing engineers with on-ground mixing ratios, flash-off times, and technical assistance.
                 </p>
               </div>
-              <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400 group-hover:text-[#17479E] transition-colors">
+              <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400 group-hover:text-[#532C8C] transition-colors">
                 <span>On-Ground Support</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </div>
@@ -256,17 +238,17 @@ export default function VisionMissionPage() {
 
             <InteractiveTiltCard delayIndex={3}>
               <div>
-                <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#17479E] mb-5 group-hover:scale-110 group-hover:bg-blue-50 transition-all duration-300">
-                  <Award className="w-6 h-6 text-[#17479E]" />
+                <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#532C8C] mb-5 group-hover:scale-110 group-hover:bg-[#F5F0FC] transition-all duration-300">
+                  <Award className="w-6 h-6 text-[#532C8C]" />
                 </div>
-                <h3 className="font-bold text-base text-[#111111] mb-2 group-hover:text-[#17479E] transition-colors">
+                <h3 className="font-bold text-base text-[#0D0E14] mb-2 group-hover:text-[#532C8C] transition-colors">
                   Reliable Partnership
                 </h3>
                 <p className="text-xs text-gray-600 leading-relaxed">
                   Fast quotation response, volume-indexed invoicing, and immediate Pune inventory availability preventing expensive workshop downtime.
                 </p>
               </div>
-              <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400 group-hover:text-[#17479E] transition-colors">
+              <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400 group-hover:text-[#532C8C] transition-colors">
                 <span>Zero Downtime</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </div>
@@ -275,7 +257,7 @@ export default function VisionMissionPage() {
         </div>
 
         {/* CTA Banner with Gradient Accent & Micro-Bounces */}
-        <div className="p-8 sm:p-10 rounded-2xl bg-[#01326F] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#17479E] shadow-2xl relative overflow-hidden group hover:border-sky-400 transition-colors">
+        <div className="p-8 sm:p-10 rounded-2xl bg-[#F36F21] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#532C8C] shadow-2xl relative overflow-hidden group hover:border-sky-400 transition-colors">
           <div className="absolute top-0 right-0 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="space-y-2 relative z-10 text-center sm:text-left">
@@ -288,7 +270,7 @@ export default function VisionMissionPage() {
           </div>
           <Link
             href="/request-a-quote"
-            className="px-7 py-3.5 rounded-xl bg-[#17479E] hover:bg-[#01326F] active:scale-95 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shadow-blue-600/20 shrink-0 relative z-10"
+            className="px-7 py-3.5 rounded-xl bg-[#532C8C] hover:bg-[#F36F21] active:scale-95 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shadow-blue-600/20 shrink-0 relative z-10"
           >
             Request Quotation
           </Link>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { 
   Building2, 
   Target, 
@@ -17,6 +17,7 @@ import {
   Check
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
+import { SubpageHero } from "@/components/shared/SubpageHero";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { InteractiveTiltCard } from "@/components/home/InteractiveTiltCard";
@@ -28,39 +29,22 @@ export const metadata = {
 
 export default function AboutUsPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-tcg-dotted text-[#0D0E14]">
       <Header />
 
       {/* Hero Banner with Kinetic Text Animations */}
-      <section className="bg-fluid-banner text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-2 border-[#17479E] relative overflow-hidden">
-        <div className="absolute top-1/2 right-10 -translate-y-1/2 w-80 h-80 rounded-full bg-blue-600/10 blur-3xl pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto space-y-4 relative z-10 animate-fade-in-up">
-          <div className="flex items-center gap-2 text-xs text-gray-300">
-            <Link href="/" className="hover:text-[#17479E] transition">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-gray-500" />
-            <span className="text-[#17479E] font-semibold">About Us</span>
-          </div>
-
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#17479E]/15 border border-[#17479E]/60 text-[#17479E] text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
-            <Sparkles className="w-3.5 h-3.5 animate-spin text-[#17479E]" style={{ animationDuration: '8s' }} />
-            Corporate Profile &amp; Heritage
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-            About <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-cyan-400 animate-text-shimmer">The Colour Galaxy</span>
-          </h1>
-
-          <p className="text-base sm:text-lg text-gray-200 max-w-3xl font-light leading-relaxed">
-            Leading distributor & solution provider for Automotive Refinishing, Industrial Protective Coatings, Precision Sanding Abrasives, and Computerized Colour Matching in Pune.
-          </p>
-        </div>
-      </section>
+      <SubpageHero
+        eyebrow="Corporate Profile & Heritage"
+        title="About"
+        highlight="The Colour Galaxy"
+        description="Leading distributor & solution provider for Automotive Refinishing, Industrial Protective Coatings, Precision Sanding Abrasives, and Computerized Colour Matching in Pune."
+        breadcrumb={[{"label":"About Us"}]}
+      />
 
       {/* Quick Sub-Navigation with Smooth Active States */}
       <div className="bg-[#F9F9F9] border-b border-[#E5E5E5] sticky top-20 z-30 backdrop-blur-md bg-opacity-95">
         <div className="max-w-7xl mx-auto px-4 flex flex-wrap gap-2 py-3 text-xs font-bold uppercase tracking-wider">
-          <Link href="/about-us" className="px-4 py-2 rounded-lg bg-[#01326F] text-[#17479E] shadow-sm">
+          <Link href="/about-us" className="px-4 py-2 rounded-lg bg-[#F36F21] text-[#532C8C] shadow-sm">
             Overview
           </Link>
           <Link href="/vision-mission" className="px-4 py-2 rounded-lg hover:bg-white text-gray-700 hover:text-black hover:border-gray-300 border border-transparent transition-all">
@@ -86,13 +70,13 @@ export default function AboutUsPage() {
             <div className="lg:col-span-7 flex flex-col justify-between space-y-8">
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#17479E] animate-pulse" />
-                  <span className="text-xs font-bold text-[#17479E] tracking-widest uppercase">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#532C8C] animate-pulse" />
+                  <span className="text-xs font-bold text-[#532C8C] tracking-widest uppercase">
                     Who We Are
                   </span>
                 </div>
 
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111111] leading-tight tracking-tight">
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0D0E14] leading-tight tracking-tight">
                   A Passion for Surface Perfection &amp; Professional Paint Systems
                 </h2>
 
@@ -109,22 +93,22 @@ export default function AboutUsPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="group p-5 rounded-xl border border-slate-200/80 bg-white hover:border-blue-600/50 hover:shadow-xl hover:shadow-blue-600/10 hover:-translate-y-2 transition-all duration-300 ease-out flex flex-col justify-between">
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full inline-block">Pillar 01</span>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-[#532C8C] bg-[#F5F0FC] px-2 py-0.5 rounded-full inline-block">Pillar 01</span>
                     <h4 className="text-sm font-bold text-gray-900 group-hover:text-blue-700 transition-colors">Authorized Genuine Sourcing</h4>
                     <p className="text-xs text-gray-600 leading-relaxed">100% factory-sealed original inventory direct from OEM manufacturing partners.</p>
                   </div>
-                  <div className="mt-3 pt-2 border-t border-slate-100 flex items-center text-[11px] font-semibold text-blue-600 opacity-80 group-hover:opacity-100 transition-opacity">
+                  <div className="mt-3 pt-2 border-t border-slate-100 flex items-center text-[11px] font-semibold text-[#532C8C] opacity-80 group-hover:opacity-100 transition-opacity">
                     <span>Direct Factory Supply</span>
                   </div>
                 </div>
 
                 <div className="group p-5 rounded-xl border border-slate-200/80 bg-white hover:border-blue-600/50 hover:shadow-xl hover:shadow-blue-600/10 hover:-translate-y-2 transition-all duration-300 ease-out flex flex-col justify-between">
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-[#17479E] bg-blue-50 px-2 py-0.5 rounded-full inline-block">Pillar 02</span>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-[#532C8C] bg-[#F5F0FC] px-2 py-0.5 rounded-full inline-block">Pillar 02</span>
                     <h4 className="text-sm font-bold text-gray-900 group-hover:text-blue-700 transition-colors">Precision Shade Formulations</h4>
                     <p className="text-xs text-gray-600 leading-relaxed">Automated tinting dispensations with computerized spectrophotometer OEM matching.</p>
                   </div>
-                  <div className="mt-3 pt-2 border-t border-slate-100 flex items-center text-[11px] font-semibold text-[#17479E] opacity-80 group-hover:opacity-100 transition-opacity">
+                  <div className="mt-3 pt-2 border-t border-slate-100 flex items-center text-[11px] font-semibold text-[#532C8C] opacity-80 group-hover:opacity-100 transition-opacity">
                     <span>Computerized Accuracy</span>
                   </div>
                 </div>
@@ -154,7 +138,7 @@ export default function AboutUsPage() {
             </div>
 
             {/* Right Interactive Highlights Panel */}
-            <div className="lg:col-span-5 relative rounded-2xl overflow-hidden shadow-2xl border-2 border-[#17479E]/50 hover:border-[#17479E] transition-all duration-500 group">
+            <div className="lg:col-span-5 relative rounded-2xl overflow-hidden shadow-2xl border-2 border-[#532C8C]/50 hover:border-[#532C8C] transition-all duration-500 group">
               {/* Background Fluid Artwork */}
               <div 
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-700 group-hover:scale-105"
@@ -173,7 +157,7 @@ export default function AboutUsPage() {
                         Corporate Highlights
                       </h3>
                     </div>
-                    <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-[#17479E]/30 text-[#6EE7B7] border border-[#17479E]/60 font-bold backdrop-blur-md">
+                    <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-[#532C8C]/30 text-[#6EE7B7] border border-[#532C8C]/60 font-bold backdrop-blur-md">
                       TCG PUNE
                     </span>
                   </div>
@@ -224,7 +208,7 @@ export default function AboutUsPage() {
 
                 <Link
                   href="/request-a-quote"
-                  className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#17479E] via-[#6EE7B7] to-[#17479E] hover:brightness-110 active:scale-95 text-black font-black text-xs uppercase tracking-wider text-center block transition-all shadow-xl"
+                  className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#532C8C] via-[#6EE7B7] to-[#532C8C] hover:brightness-110 active:scale-95 text-black font-black text-xs uppercase tracking-wider text-center block transition-all shadow-xl"
                 >
                   Request a Trade Quotation
                 </Link>
@@ -237,16 +221,16 @@ export default function AboutUsPage() {
         <div className="space-y-10 pt-10 border-t border-gray-200">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
             <div>
-              <span className="text-xs font-bold text-[#17479E] tracking-widest uppercase">
+              <span className="text-xs font-bold text-[#532C8C] tracking-widest uppercase">
                 Target Sectors
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111111] mt-1 tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0D0E14] mt-1 tracking-tight">
                 Who Relies on Our Paint &amp; Refinish Systems
               </h2>
             </div>
             <Link
               href="/industries-we-serve"
-              className="text-xs font-bold text-[#111111] hover:text-[#17479E] flex items-center gap-1.5 transition group"
+              className="text-xs font-bold text-[#0D0E14] hover:text-[#532C8C] flex items-center gap-1.5 transition group"
             >
               <span>Explore All Industries</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -258,10 +242,10 @@ export default function AboutUsPage() {
             {/* Sector 1: Automobile Body Shops */}
             <div className="py-7 flex flex-col md:flex-row md:items-baseline justify-between gap-4 row-sweep-hover px-4 rounded-xl group">
               <div className="flex items-baseline gap-4 md:w-1/3 shrink-0">
-                <span className="font-mono text-sm font-bold text-[#17479E] bg-blue-50 px-2 py-0.5 rounded">
+                <span className="font-mono text-sm font-bold text-[#532C8C] bg-[#F5F0FC] px-2 py-0.5 rounded">
                   01
                 </span>
-                <h3 className="text-lg font-bold text-[#111111] group-hover:text-[#17479E] transition-colors">
+                <h3 className="text-lg font-bold text-[#0D0E14] group-hover:text-[#532C8C] transition-colors">
                   Automobile Body Shops
                 </h3>
               </div>
@@ -271,7 +255,7 @@ export default function AboutUsPage() {
               <div className="md:w-1/6 md:text-right shrink-0">
                 <Link
                   href="/industries-we-serve#automotive-body-shops"
-                  className="text-xs font-semibold text-[#111111] group-hover:text-[#17479E] inline-flex items-center gap-1.5 transition-colors"
+                  className="text-xs font-semibold text-[#0D0E14] group-hover:text-[#532C8C] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>Learn more</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -282,10 +266,10 @@ export default function AboutUsPage() {
             {/* Sector 2: Industrial Fabricators */}
             <div className="py-7 flex flex-col md:flex-row md:items-baseline justify-between gap-4 row-sweep-hover px-4 rounded-xl group">
               <div className="flex items-baseline gap-4 md:w-1/3 shrink-0">
-                <span className="font-mono text-sm font-bold text-[#17479E] bg-blue-50 px-2 py-0.5 rounded">
+                <span className="font-mono text-sm font-bold text-[#532C8C] bg-[#F5F0FC] px-2 py-0.5 rounded">
                   02
                 </span>
-                <h3 className="text-lg font-bold text-[#111111] group-hover:text-[#17479E] transition-colors">
+                <h3 className="text-lg font-bold text-[#0D0E14] group-hover:text-[#532C8C] transition-colors">
                   Industrial Fabricators
                 </h3>
               </div>
@@ -295,7 +279,7 @@ export default function AboutUsPage() {
               <div className="md:w-1/6 md:text-right shrink-0">
                 <Link
                   href="/industries-we-serve#industrial-coatings"
-                  className="text-xs font-semibold text-[#111111] group-hover:text-[#17479E] inline-flex items-center gap-1.5 transition-colors"
+                  className="text-xs font-semibold text-[#0D0E14] group-hover:text-[#532C8C] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>Learn more</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -306,10 +290,10 @@ export default function AboutUsPage() {
             {/* Sector 3: Detailing Studios */}
             <div className="py-7 flex flex-col md:flex-row md:items-baseline justify-between gap-4 row-sweep-hover px-4 rounded-xl group">
               <div className="flex items-baseline gap-4 md:w-1/3 shrink-0">
-                <span className="font-mono text-sm font-bold text-[#17479E] bg-blue-50 px-2 py-0.5 rounded">
+                <span className="font-mono text-sm font-bold text-[#532C8C] bg-[#F5F0FC] px-2 py-0.5 rounded">
                   03
                 </span>
-                <h3 className="text-lg font-bold text-[#111111] group-hover:text-[#17479E] transition-colors">
+                <h3 className="text-lg font-bold text-[#0D0E14] group-hover:text-[#532C8C] transition-colors">
                   Detailing Studios
                 </h3>
               </div>
@@ -319,7 +303,7 @@ export default function AboutUsPage() {
               <div className="md:w-1/6 md:text-right shrink-0">
                 <Link
                   href="/industries-we-serve#detailing-studios"
-                  className="text-xs font-semibold text-[#111111] group-hover:text-[#17479E] inline-flex items-center gap-1.5 transition-colors"
+                  className="text-xs font-semibold text-[#0D0E14] group-hover:text-[#532C8C] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>Learn more</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -330,10 +314,10 @@ export default function AboutUsPage() {
             {/* Sector 4: Commercial Fleet Operators */}
             <div className="py-7 flex flex-col md:flex-row md:items-baseline justify-between gap-4 row-sweep-hover px-4 rounded-xl group">
               <div className="flex items-baseline gap-4 md:w-1/3 shrink-0">
-                <span className="font-mono text-sm font-bold text-[#17479E] bg-blue-50 px-2 py-0.5 rounded">
+                <span className="font-mono text-sm font-bold text-[#532C8C] bg-[#F5F0FC] px-2 py-0.5 rounded">
                   04
                 </span>
-                <h3 className="text-lg font-bold text-[#111111] group-hover:text-[#17479E] transition-colors">
+                <h3 className="text-lg font-bold text-[#0D0E14] group-hover:text-[#532C8C] transition-colors">
                   Commercial Fleet Operators
                 </h3>
               </div>
@@ -343,7 +327,7 @@ export default function AboutUsPage() {
               <div className="md:w-1/6 md:text-right shrink-0">
                 <Link
                   href="/industries-we-serve#commercial-fleets"
-                  className="text-xs font-semibold text-[#111111] group-hover:text-[#17479E] inline-flex items-center gap-1.5 transition-colors"
+                  className="text-xs font-semibold text-[#0D0E14] group-hover:text-[#532C8C] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>Learn more</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -374,7 +358,7 @@ export default function AboutUsPage() {
             </Link>
             <Link
               href="/request-a-quote"
-              className="px-6 py-2.5 rounded-xl bg-[#17479E] hover:bg-[#01326F] active:scale-95 text-white text-xs font-extrabold uppercase tracking-wider transition-all shadow-lg shadow-blue-600/20"
+              className="px-6 py-2.5 rounded-xl bg-[#532C8C] hover:bg-[#F36F21] active:scale-95 text-white text-xs font-extrabold uppercase tracking-wider transition-all shadow-lg shadow-blue-600/20"
             >
               Request Quotation
             </Link>

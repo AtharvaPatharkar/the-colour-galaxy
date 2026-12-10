@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
+import { SubpageHero } from "@/components/shared/SubpageHero";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { InteractiveTiltCard } from "@/components/home/InteractiveTiltCard";
@@ -62,7 +63,7 @@ const GALLERY_DATA: GalleryItem[] = [
     description: "Ready-stock pallets of Norton ceramic-grain hook & loop sanding discs and multi-hole dust extraction abrasives.",
     tag: "Abrasives",
     colorScheme: "from-slate-900 via-slate-900 to-cyan-950",
-    stats: "P80 – P3000 Range",
+    stats: "P80 â€“ P3000 Range",
     targetHref: "/abrasives-sanding"
   },
   {
@@ -92,7 +93,7 @@ const GALLERY_DATA: GalleryItem[] = [
     description: "Organized storage bays preventing thermal degradation of volatile 2K isocyanate hardeners, thinners, and basecoats.",
     tag: "Storage Facility",
     colorScheme: "from-slate-900 via-zinc-900 to-slate-950",
-    stats: "20°C - 24°C Monitored",
+    stats: "20Â°C - 24Â°C Monitored",
     targetHref: "/infrastructure"
   },
   {
@@ -144,62 +145,24 @@ export default function GalleryPage() {
     : GALLERY_DATA.filter((item) => item.category === selectedCategory);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50/50 text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-slate-50/50 text-[#0D0E14]">
       <TopContactBar />
       <Header />
 
       {/* Hero Banner with Consistent Fluid Swirl Texture and Kinetic Animations */}
-      <section className="bg-fluid-banner text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-2 border-[#17479E] relative overflow-hidden">
-        {/* Animated Radial Ambient Glows */}
-        <div className="absolute top-1/2 right-12 -translate-y-1/2 w-80 h-80 rounded-full bg-blue-600/15 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-10 -left-10 w-72 h-72 rounded-full bg-sky-500/10 blur-3xl pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto space-y-4 relative z-10 animate-fade-in-up">
-          <div className="flex items-center gap-2 text-xs text-gray-300">
-            <Link href="/" className="hover:text-[#17479E] transition">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            <span className="text-[#17479E] font-semibold">Projects &amp; Gallery</span>
-          </div>
-
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#17479E]/15 border border-[#17479E]/60 text-[#17479E] text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
-            <Camera className="w-3.5 h-3.5 text-[#17479E] animate-pulse" />
-            Visual Operations Portfolio
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-4xl">
-            Projects &amp; Operations{" "}
-            <span className="animate-text-shimmer bg-gradient-to-r from-sky-400 via-sky-200 to-sky-400 bg-[200%_auto] bg-clip-text text-transparent">
-              Visual Gallery
-            </span>
-          </h1>
-
-          <p className="text-sm sm:text-base text-gray-200 max-w-3xl font-light leading-relaxed">
-            Take a visual tour of our Pimpri-Chinchwad automated mixing labs, warehouse operations, high-solid 2K clearcoat finishes, and heavy industrial protective anti-corrosion projects across Maharashtra.
-          </p>
-
-          {/* Quick Counter Row */}
-          <div className="pt-4 flex flex-wrap gap-6 sm:gap-12 border-t border-white/15 text-xs text-slate-300">
-            <div>
-              <span className="text-xl sm:text-2xl font-black text-white block">2,500+</span>
-              <span className="text-gray-300 text-[11px] uppercase tracking-wider">Shades Formulated</span>
-            </div>
-            <div>
-              <span className="text-xl sm:text-2xl font-black text-[#17479E] block">10,000+</span>
-              <span className="text-gray-300 text-[11px] uppercase tracking-wider">Abrasives Stocked</span>
-            </div>
-            <div>
-              <span className="text-xl sm:text-2xl font-black text-sky-400 block">500+</span>
-              <span className="text-gray-300 text-[11px] uppercase tracking-wider">Bodyshop Partners</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <SubpageHero
+        eyebrow="Visual Operations Portfolio"
+        title="Projects & Operations"
+        highlight="Visual Gallery"
+        description="Take a visual tour of our Pimpri-Chinchwad automated mixing labs, warehouse operations, high-solid 2K clearcoat finishes, and heavy industrial protective anti-corrosion projects across Maharashtra."
+        breadcrumb={[{"label":"Projects &amp; Gallery"}]}
+      />
 
       {/* Category Filter Controls */}
       <div className="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-20 z-30 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center gap-2 py-4">
           <span className="text-xs font-bold text-slate-400 uppercase tracking-widest mr-2 flex items-center gap-1.5 hidden sm:inline-flex">
-            <Filter className="w-3.5 h-3.5 text-[#17479E]" />
+            <Filter className="w-3.5 h-3.5 text-[#532C8C]" />
             Filter By:
           </span>
           {CATEGORIES.map((cat) => (
@@ -208,7 +171,7 @@ export default function GalleryPage() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 selectedCategory === cat
-                  ? "bg-[#01326F] text-white shadow-md shadow-slate-900/10 scale-102"
+                  ? "bg-[#F36F21] text-white shadow-md shadow-slate-900/10 scale-102"
                   : "bg-slate-100 text-slate-600 hover:text-black hover:bg-slate-200/80"
               }`}
             >
@@ -225,7 +188,7 @@ export default function GalleryPage() {
             <div key={item.id} className="h-full">
               <InteractiveTiltCard
                 delayIndex={idx}
-                className="h-full flex flex-col justify-between overflow-hidden group border-slate-200/90 hover:border-[#17479E] transition-all bg-white"
+                className="h-full flex flex-col justify-between overflow-hidden group border-slate-200/90 hover:border-[#532C8C] transition-all bg-white"
               >
                 {/* Visual Showcase Card Box */}
                 <div
@@ -236,7 +199,7 @@ export default function GalleryPage() {
                   <div className="absolute inset-0 bg-[radial-gradient(#ffffff15_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
 
                   {/* Top Badges */}
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md text-[#17479E] text-[10px] font-mono font-bold uppercase tracking-wider border border-blue-600/30">
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md text-[#532C8C] text-[10px] font-mono font-bold uppercase tracking-wider border border-blue-600/30">
                     {item.category}
                   </span>
                   <span className="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-white/15 backdrop-blur-md text-white text-[10px] font-medium border border-white/10">
@@ -244,7 +207,7 @@ export default function GalleryPage() {
                   </span>
 
                   {/* Center Camera Icon with Kinetic Scale */}
-                  <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[#17479E] group-hover:text-white text-white transition-all duration-300 shadow-lg">
+                  <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[#532C8C] group-hover:text-white text-white transition-all duration-300 shadow-lg">
                     <Camera className="w-6 h-6 transition-transform" />
                   </div>
 
@@ -253,8 +216,8 @@ export default function GalleryPage() {
                   </span>
 
                   {/* Hover Overlay with Inspect Button */}
-                  <div className="absolute inset-0 bg-[#01326F]/70 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2">
-                    <div className="px-4 py-2 rounded-xl bg-[#17479E] text-white text-xs font-extrabold uppercase tracking-wider flex items-center gap-2 shadow-lg scale-90 group-hover:scale-100 transition-transform">
+                  <div className="absolute inset-0 bg-[#F36F21]/70 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2">
+                    <div className="px-4 py-2 rounded-xl bg-[#532C8C] text-white text-xs font-extrabold uppercase tracking-wider flex items-center gap-2 shadow-lg scale-90 group-hover:scale-100 transition-transform">
                       <ZoomIn className="w-4 h-4" />
                       <span>Inspect Details</span>
                     </div>
@@ -264,15 +227,15 @@ export default function GalleryPage() {
                 {/* Caption & Metadata */}
                 <div className="pt-5 flex-1 flex flex-col justify-between">
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-[#01326F] font-bold">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-[#F36F21] font-bold">
                       <span>Verified Operation</span>
                       {item.stats && (
-                        <span className="bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full text-[10px]">
+                        <span className="bg-[#F5F0FC] border border-[#532C8C]/20 px-2 py-0.5 rounded-full text-[10px]">
                           {item.stats}
                         </span>
                       )}
                     </div>
-                    <h3 className="font-extrabold text-base text-[#01326F] group-hover:text-[#01326F] transition-colors line-clamp-1">
+                    <h3 className="font-extrabold text-base text-[#F36F21] group-hover:text-[#F36F21] transition-colors line-clamp-1">
                       {item.title}
                     </h3>
                     <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
@@ -284,14 +247,14 @@ export default function GalleryPage() {
                   <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
                     <button
                       onClick={() => setActiveModalItem(item)}
-                      className="text-xs font-bold text-slate-700 hover:text-[#17479E] transition flex items-center gap-1.5 cursor-pointer"
+                      className="text-xs font-bold text-slate-700 hover:text-[#532C8C] transition flex items-center gap-1.5 cursor-pointer"
                     >
-                      <Eye className="w-3.5 h-3.5 text-[#17479E]" />
+                      <Eye className="w-3.5 h-3.5 text-[#532C8C]" />
                       <span>Quick Preview</span>
                     </button>
                     <Link
                       href={item.targetHref}
-                      className="text-xs font-bold text-[#01326F] hover:text-[#17479E] flex items-center gap-1 group/link transition"
+                      className="text-xs font-bold text-[#F36F21] hover:text-[#532C8C] flex items-center gap-1 group/link transition"
                     >
                       <span>Explore Range</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
@@ -311,7 +274,7 @@ export default function GalleryPage() {
           >
             <div 
               onClick={(e) => e.stopPropagation()}
-              className="bg-[#01326F] text-white border border-slate-800 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative animate-in zoom-in-95 duration-200"
+              className="bg-[#F36F21] text-white border border-slate-800 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative animate-in zoom-in-95 duration-200"
             >
               <button
                 onClick={() => setActiveModalItem(null)}
@@ -323,10 +286,10 @@ export default function GalleryPage() {
 
               <div className={`h-64 bg-gradient-to-tr ${activeModalItem.colorScheme} flex flex-col items-center justify-center p-6 text-white text-center relative overflow-hidden`}>
                 <div className="absolute inset-0 bg-[radial-gradient(#ffffff20_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
-                <div className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-3 text-[#17479E]">
+                <div className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-3 text-[#532C8C]">
                   <Camera className="w-8 h-8" />
                 </div>
-                <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#17479E] bg-black/40 px-3 py-1 rounded-full border border-blue-600/20">
+                <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#532C8C] bg-black/40 px-3 py-1 rounded-full border border-blue-600/20">
                   {activeModalItem.category}
                 </span>
                 <h3 className="text-xl sm:text-2xl font-black mt-2 max-w-lg">
@@ -336,7 +299,7 @@ export default function GalleryPage() {
 
               <div className="p-6 sm:p-8 space-y-5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-3 py-1 rounded-full bg-blue-600/20 text-[#17479E] text-xs font-mono font-bold uppercase tracking-wider border border-blue-600/30">
+                  <span className="px-3 py-1 rounded-full bg-blue-600/20 text-[#532C8C] text-xs font-mono font-bold uppercase tracking-wider border border-blue-600/30">
                     Tag: {activeModalItem.tag}
                   </span>
                   {activeModalItem.stats && (
@@ -352,7 +315,7 @@ export default function GalleryPage() {
 
                 <div className="pt-4 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                   <div className="text-xs text-slate-400 flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-[#17479E]" />
+                    <MapPin className="w-4 h-4 text-[#532C8C]" />
                     <span>The Colour Galaxy, Pimpri-Chinchwad, Pune</span>
                   </div>
                   <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -364,7 +327,7 @@ export default function GalleryPage() {
                     </Link>
                     <Link
                       href={`/request-a-quote?requirement=${encodeURIComponent(activeModalItem.title)}`}
-                      className="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-[#17479E] hover:bg-[#01326F] text-white font-extrabold text-xs uppercase tracking-wider text-center transition shadow-lg active:scale-95"
+                      className="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-[#532C8C] hover:bg-[#F36F21] text-white font-extrabold text-xs uppercase tracking-wider text-center transition shadow-lg active:scale-95"
                     >
                       Enquire for System
                     </Link>
@@ -376,9 +339,9 @@ export default function GalleryPage() {
         )}
 
         {/* Verification Banner */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[#01326F] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#17479E] shadow-2xl relative overflow-hidden">
+        <div className="p-8 sm:p-10 rounded-3xl bg-[#F36F21] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#532C8C] shadow-2xl relative overflow-hidden">
           <div className="space-y-1 text-center sm:text-left">
-            <span className="text-xs font-mono font-bold text-[#17479E] uppercase tracking-widest">
+            <span className="text-xs font-mono font-bold text-[#532C8C] uppercase tracking-widest">
               Live Color Studio Inspection
             </span>
             <h3 className="text-xl font-bold text-white tracking-tight">
@@ -390,7 +353,7 @@ export default function GalleryPage() {
           </div>
           <Link
             href="/contact-us"
-            className="px-6 py-3.5 rounded-xl bg-[#17479E] hover:bg-[#01326F] text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shrink-0 active:scale-95"
+            className="px-6 py-3.5 rounded-xl bg-[#532C8C] hover:bg-[#F36F21] text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shrink-0 active:scale-95"
           >
             Schedule a Studio Visit
           </Link>

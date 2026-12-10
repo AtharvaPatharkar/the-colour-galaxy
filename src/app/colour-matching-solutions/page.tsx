@@ -1,10 +1,11 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
 import { ChevronRight, CheckCircle2, Send, MessageCircle, Clock, Sparkles, Phone, MapPin, Palette, ArrowRight, Eye, ShieldCheck, Check } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
+import { SubpageHero } from "@/components/shared/SubpageHero";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { InteractiveTiltCard } from "@/components/home/InteractiveTiltCard";
@@ -44,37 +45,18 @@ export default function ColourMatchingSolutionsPage() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-tcg-dotted text-[#0D0E14]">
       <TopContactBar />
       <Header />
 
       {/* Hero Banner with Kinetic Text Animations */}
-      <section className="bg-fluid-banner text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-2 border-[#17479E] relative overflow-hidden">
-        <div className="absolute top-1/2 right-12 -translate-y-1/2 w-80 h-80 rounded-full bg-blue-600/10 blur-3xl pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto space-y-4 relative z-10 animate-fade-in-up">
-          <div className="flex items-center gap-2 text-xs text-gray-300">
-            <Link href="/" className="hover:text-[#17479E] transition">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-gray-500" />
-            <Link href="/products" className="hover:text-[#17479E] transition">Products</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-gray-500" />
-            <span className="text-[#17479E] font-semibold">Colour Matching Solutions</span>
-          </div>
-
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#17479E]/15 border border-[#17479E]/60 text-[#17479E] text-xs font-bold tracking-wider uppercase backdrop-blur-sm">
-            <Palette className="w-3.5 h-3.5 text-[#17479E] animate-pulse" />
-            Computerized Tinting · Spectrophotometer Lab · Zero Mismatch
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-            Automotive &amp; Industrial <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-cyan-400 animate-text-shimmer">Colour Matching</span>
-          </h1>
-
-          <p className="text-base sm:text-lg text-gray-200 max-w-3xl font-light leading-relaxed">
-            Eliminate panel mismatch in crash repairs. Precision computerized shade formulations calibrated against OEM global paint codes and physical customer samples in Pimpri-Chinchwad.
-          </p>
-        </div>
-      </section>
+      <SubpageHero
+        eyebrow="Computerized Tinting Â· Spectrophotometer Lab Â· Zero Mismatch"
+        title="Automotive & Industrial"
+        highlight="Colour Matching"
+        description="Eliminate panel mismatch in crash repairs. Precision computerized shade formulations calibrated against OEM global paint codes and physical customer samples in Pimpri-Chinchwad."
+        breadcrumb={[{"label":"Products","href":"/products"},{"label":"Colour Matching Solutions"}]}
+      />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full space-y-16">
         {/* Interactive 3D Architecture Spec Cards */}
@@ -88,21 +70,21 @@ export default function ColourMatchingSolutionsPage() {
               <InteractiveTiltCard delayIndex={idx}>
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xs font-bold text-[#17479E] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+                    <span className="font-mono text-xs font-bold text-[#532C8C] bg-[#F5F0FC] px-2.5 py-0.5 rounded-full border border-[#532C8C]/20">
                       PHASE 0{idx + 1}
                     </span>
                     <span className="text-[10px] font-mono font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
                       {item.badge}
                     </span>
                   </div>
-                  <h3 className="text-lg font-bold text-[#111111] mb-2 group-hover:text-[#17479E] transition-colors">
+                  <h3 className="text-lg font-bold text-[#0D0E14] mb-2 group-hover:text-[#532C8C] transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-xs text-gray-600 leading-relaxed font-normal">
                     {item.description}
                   </p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-[#01326F] font-semibold">
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-[#F36F21] font-semibold">
                   <span>Book Shade Matching</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -116,14 +98,14 @@ export default function ColourMatchingSolutionsPage() {
           {/* Form */}
           <div className="lg:col-span-7 p-8 sm:p-10 rounded-3xl bg-slate-50 border border-slate-200 shadow-sm space-y-6">
             <div className="space-y-1 border-b border-slate-200 pb-4">
-              <span className="text-xs font-bold text-[#17479E] tracking-widest uppercase">Direct Lab Booking</span>
-              <h2 className="text-2xl font-extrabold text-[#111111] tracking-tight">Submit Shade Formulation Request</h2>
+              <span className="text-xs font-bold text-[#532C8C] tracking-widest uppercase">Direct Lab Booking</span>
+              <h2 className="text-2xl font-extrabold text-[#0D0E14] tracking-tight">Submit Shade Formulation Request</h2>
               <p className="text-xs text-gray-600">Provide vehicle info or paint code. We mix sample test cards within 2-4 hours.</p>
             </div>
 
             {submitted ? (
-              <div className="p-8 rounded-2xl bg-blue-50 border border-blue-200 text-center space-y-3">
-                <div className="w-12 h-12 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center mx-auto">
+              <div className="p-8 rounded-2xl bg-[#F5F0FC] border border-[#532C8C]/20 text-center space-y-3">
+                <div className="w-12 h-12 rounded-full bg-[#F5F0FC] text-blue-700 flex items-center justify-center mx-auto">
                   <Check className="w-6 h-6 stroke-[3]" />
                 </div>
                 <h3 className="text-lg font-bold text-blue-950">Shade Formulation Request Received!</h3>
@@ -142,7 +124,7 @@ export default function ColourMatchingSolutionsPage() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. Ramesh Motors / Rohit Sharma"
-                      className="w-full p-3 rounded-xl border border-slate-300 focus:outline-none focus:border-[#17479E] focus:ring-2 focus:ring-blue-600/20 bg-white"
+                      className="w-full p-3 rounded-xl border border-slate-300 focus:outline-none focus:border-[#532C8C] focus:ring-2 focus:ring-blue-600/20 bg-white"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -153,7 +135,7 @@ export default function ColourMatchingSolutionsPage() {
                       value={formData.mobile}
                       onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
                       placeholder="e.g. +91 98765 43210"
-                      className="w-full p-3 rounded-xl border border-slate-300 focus:outline-none focus:border-[#17479E] focus:ring-2 focus:ring-blue-600/20 bg-white"
+                      className="w-full p-3 rounded-xl border border-slate-300 focus:outline-none focus:border-[#532C8C] focus:ring-2 focus:ring-blue-600/20 bg-white"
                     />
                   </div>
                 </div>
@@ -167,7 +149,7 @@ export default function ColourMatchingSolutionsPage() {
                       value={formData.vehicle}
                       onChange={(e) => setFormData({ ...formData, vehicle: e.target.value })}
                       placeholder="e.g. Hyundai Creta / Tata Nexon White"
-                      className="w-full p-3 rounded-xl border border-slate-300 focus:outline-none focus:border-[#17479E] focus:ring-2 focus:ring-blue-600/20 bg-white"
+                      className="w-full p-3 rounded-xl border border-slate-300 focus:outline-none focus:border-[#532C8C] focus:ring-2 focus:ring-blue-600/20 bg-white"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -177,7 +159,7 @@ export default function ColourMatchingSolutionsPage() {
                       value={formData.shadeCode}
                       onChange={(e) => setFormData({ ...formData, shadeCode: e.target.value })}
                       placeholder="e.g. B6 / 1D4 / NH-731P"
-                      className="w-full p-3 rounded-xl border border-slate-300 focus:outline-none focus:border-[#17479E] focus:ring-2 focus:ring-blue-600/20 bg-white"
+                      className="w-full p-3 rounded-xl border border-slate-300 focus:outline-none focus:border-[#532C8C] focus:ring-2 focus:ring-blue-600/20 bg-white"
                     />
                   </div>
                 </div>
@@ -187,7 +169,7 @@ export default function ColourMatchingSolutionsPage() {
                   <select
                     value={formData.quantity}
                     onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
-                    className="w-full p-3 rounded-xl border border-slate-300 focus:outline-none focus:border-[#17479E] focus:ring-2 focus:ring-blue-600/20 bg-white font-medium"
+                    className="w-full p-3 rounded-xl border border-slate-300 focus:outline-none focus:border-[#532C8C] focus:ring-2 focus:ring-blue-600/20 bg-white font-medium"
                   >
                     <option value="500ml">500 ml (Touch-up / Small Panel)</option>
                     <option value="1 Litre">1 Litre (Bumper / Fender / Door)</option>
@@ -203,13 +185,13 @@ export default function ColourMatchingSolutionsPage() {
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                     placeholder="Specify if sending a fuel lid, requiring 2K clearcoat recommendations, or metallic flake matching."
-                    className="w-full p-3 rounded-xl border border-slate-300 focus:outline-none focus:border-[#17479E] focus:ring-2 focus:ring-blue-600/20 bg-white"
+                    className="w-full p-3 rounded-xl border border-slate-300 focus:outline-none focus:border-[#532C8C] focus:ring-2 focus:ring-blue-600/20 bg-white"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-4 rounded-xl bg-[#17479E] hover:bg-[#01326F] active:scale-95 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2"
+                  className="w-full py-3.5 px-4 rounded-xl bg-[#532C8C] hover:bg-[#F36F21] active:scale-95 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2"
                 >
                   <Send className="w-4 h-4" /> Submit Colour Matching Request
                 </button>
@@ -219,7 +201,7 @@ export default function ColourMatchingSolutionsPage() {
 
           {/* Right Side Info Pods */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="p-8 rounded-3xl bg-[#01326F] text-white border-l-4 border-[#17479E] shadow-2xl space-y-6 relative overflow-hidden">
+            <div className="p-8 rounded-3xl bg-[#F36F21] text-white border-l-4 border-[#532C8C] shadow-2xl space-y-6 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
               <div className="space-y-2 relative z-10">
                 <span className="text-[10px] font-bold text-[#6EE7B7] uppercase tracking-wider block">Lab Guidelines</span>

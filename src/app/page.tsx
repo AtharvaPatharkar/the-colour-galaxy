@@ -262,21 +262,21 @@ export default function HomePage() {
         />
       </section>
 
-      {/* 3. EXPLORE OUR SOLUTIONS — FULL-WIDTH LEFT-TO-RIGHT SLIDER & FLIP DESCRIPTION */}
-      <section className="py-14 sm:py-16 bg-[#0D0E14] text-white relative overflow-hidden">
+      {/* 3. EXPLORE OUR SOLUTIONS — FULL-WIDTH DOTTED CANVAS + LEFT-TO-RIGHT SLIDER */}
+      <section className="py-14 sm:py-16 bg-tcg-dotted text-[#0D0E14] border-b border-[#E6E4DF] relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div>
-              <span className="font-mono text-[11px] font-bold text-[#F7941D] tracking-[0.18em] uppercase block mb-2">
+              <span className="font-mono text-[11px] font-bold text-[#F36F21] tracking-[0.18em] uppercase block mb-2">
                 01 &mdash; Complete Systems
               </span>
-              <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+              <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0D0E14]">
                 Explore Our Solutions
               </h2>
             </div>
             <Link
               href="/products"
-              className="text-xs font-mono uppercase tracking-wider text-white/80 hover:text-[#F36F21] inline-flex items-center gap-2 transition-colors shrink-0"
+              className="text-xs font-mono uppercase tracking-wider text-[#525563] hover:text-[#F36F21] inline-flex items-center gap-2 transition-colors shrink-0"
             >
               <span>Full Product Directory</span>
               <ArrowRight className="w-4 h-4" />
@@ -284,7 +284,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="w-full divide-y divide-white/10 border-y border-white/10">
+        <div className="w-full divide-y divide-[#E6E4DF] border-y border-[#E6E4DF]">
           {CATEGORIES_LIST.map((cat, idx) => {
             const accents = ["#532C8C", "#0077C0", "#F36F21", "#E1251B", "#F7941D", "#1FA2E0"];
             const accent = accents[idx % accents.length];
@@ -296,7 +296,7 @@ export default function HomePage() {
                 className="group relative block w-full py-4 sm:py-5 overflow-hidden"
               >
                 {/* Left-to-Right White Slider Wipe */}
-                <div className="absolute inset-0 bg-white -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none" />
+                <div className="absolute inset-0 bg-white -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none shadow-sm" />
 
                 {/* Left Accent Bar */}
                 <span
@@ -306,13 +306,13 @@ export default function HomePage() {
 
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex items-center justify-between gap-6">
                   <div className="flex items-center gap-6 flex-1 min-w-0">
-                    <span className="font-mono text-xs text-white/40 group-hover:text-[#0D0E14]/50 transition-colors shrink-0">
+                    <span className="font-mono text-xs text-[#525563]/70 group-hover:text-[#0D0E14] transition-colors shrink-0">
                       0{idx + 1}
                     </span>
 
                     {/* Flip-Card Swap: Title vanishes, Description appears */}
                     <div className="relative flex-1 min-h-[2rem] flex items-center overflow-hidden">
-                      <h3 className="font-display text-xl sm:text-2xl font-bold text-white transition-all duration-400 ease-out group-hover:opacity-0 group-hover:-translate-y-4">
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0D0E14] transition-all duration-400 ease-out group-hover:opacity-0 group-hover:-translate-y-4">
                         {cat.name}
                       </h3>
                       <p className="absolute inset-y-0 left-0 flex items-center text-xs sm:text-base font-medium text-[#0D0E14] opacity-0 translate-y-4 transition-all duration-400 ease-out group-hover:opacity-100 group-hover:translate-y-0 pr-4">
@@ -322,10 +322,10 @@ export default function HomePage() {
                   </div>
 
                   <div className="flex items-center gap-4 shrink-0">
-                    <span className="font-mono text-xs text-white/55 group-hover:text-[#F36F21] font-semibold transition-colors">
+                    <span className="font-mono text-xs text-[#525563] group-hover:text-[#F36F21] font-semibold transition-colors">
                       {cat.count}
                     </span>
-                    <ArrowUpRight className="w-5 h-5 text-white/50 group-hover:text-[#0D0E14] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                    <ArrowUpRight className="w-5 h-5 text-[#525563] group-hover:text-[#0D0E14] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                   </div>
                 </div>
               </Link>
@@ -505,33 +505,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. FINAL CTA WITH REACT BITS WEBGL COLORBENDS SHADER */}
-      <section className="relative bg-[#0D0E14] text-white py-24 sm:py-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="absolute inset-0 z-0 opacity-65">
-          <ColorBends
-            colors={["#532C8C", "#F36F21", "#0077C0", "#E1251B", "#F7941D"]}
-            rotation={28}
-            speed={0.25}
-            scale={1.15}
-            frequency={1.2}
-            warpStrength={1.0}
-            mouseInfluence={0.6}
-            parallax={0.35}
-            noise={0.04}
-            intensity={1.1}
-            bandWidth={1.1}
+      {/* 7. FINAL CTA WITH DOTTED CANVAS & PEARLESCENT IRIDESCENCE */}
+      <section className="relative bg-tcg-dotted text-[#0D0E14] py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div className="absolute inset-0 z-0 opacity-45">
+          <Iridescence
+            color={[0.95, 0.91, 0.99]}
+            mouseReact
+            clickSwirl
+            amplitude={0.1}
+            speed={0.5}
+            saturation={0.7}
+            brightness={1.06}
+            sheen={0.4}
           />
         </div>
 
         <div className="max-w-4xl mx-auto text-center space-y-6 relative z-10">
           <KineticReveal>
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F7941D] block mb-3">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#532C8C] font-bold block mb-3">
               Partner With The Colour Galaxy
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#0D0E14]">
               Ready to Streamline Your Paint &amp; Refinish Requirements?
             </h2>
-            <p className="text-sm sm:text-base text-white/75 max-w-2xl mx-auto mt-4 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#525563] max-w-2xl mx-auto mt-4 leading-relaxed font-medium">
               Contact our product specialists in Pimpri-Chinchwad today. Request quotes for specific parts or submit bulk requirement sheets.
             </p>
             <div className="pt-7 flex flex-wrap justify-center gap-4">
@@ -540,7 +537,7 @@ export default function HomePage() {
                   size="lg"
                   radius={999}
                   tint="#F36F21"
-                  tintOpacity={0.22}
+                  tintOpacity={0.92}
                   textColor="#FFFFFF"
                   lineColor="#F7941D"
                   baseColor="#F36F21"
@@ -562,22 +559,22 @@ export default function HomePage() {
                 <SpecularButton
                   size="lg"
                   radius={999}
-                  tint="#ffffff"
-                  tintOpacity={0.05}
-                  textColor="#F5F5F5"
-                  lineColor="#1FA2E0"
-                  baseColor="#525252"
+                  tint="#0D0E14"
+                  tintOpacity={0.06}
+                  textColor="#0D0E14"
+                  lineColor="#532C8C"
+                  baseColor="#CBD5E1"
                   intensity={1}
                   idleIntensity={0.35}
                   shineSize={10}
                   shineFade={34}
                   thickness={1.2}
-                  glow={1}
+                  glow={0.9}
                   followMouse
                   proximity={250}
                   className="font-bold text-xs uppercase tracking-wider"
                 >
-                  <Download className="w-4 h-4 text-[#1FA2E0]" />
+                  <Download className="w-4 h-4 text-[#0077C0]" />
                   <span>Download Catalogues</span>
                 </SpecularButton>
               </Link>

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import Image from "next/image";
@@ -30,6 +30,7 @@ import FlowingMenu, { FlowingMenuItem } from "@/components/reactbits/FlowingMenu
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import TiltedCard from "@/components/reactbits/TiltedCard";
 import Threads from "@/components/reactbits/Threads";
+import AeroShards from "@/components/reactbits/AeroShards";
 import SpecularButton from "@/components/reactbits/SpecularButton";
 
 import {
@@ -97,6 +98,7 @@ const PRODUCT_BADGE_STYLES = [
 
 export default function HomePage() {
   const [comparedProducts, setComparedProducts] = useState<ProductItem[]>([]);
+  const [heroGpuFailed, setHeroGpuFailed] = useState(false);
 
   const handleToggleCompare = (product: ProductItem) => {
     setComparedProducts((prev) => {
@@ -115,17 +117,47 @@ export default function HomePage() {
       <TopContactBar />
       <Header />
 
-      {/* 1. WEBGL THREADS HERO + 3D TILTED ATELIER SHOWCASE */}
+      {/* 1. WEBGPU AEROSHARDS HERO */}
       <section className="relative bg-[#0D0E14] text-white overflow-hidden min-h-[520px] lg:h-[calc(80vh-83px)] lg:min-h-[480px] lg:max-h-[600px] flex items-center">
-        {/* React Bits WebGL Threads Shader in TCG Logo Colors */}
-        <div className="absolute inset-0 z-0 opacity-80">
-          <Threads
-            color="#F36F21"
-            accentColor="#0077C0"
-            amplitude={1.2}
-            distance={0.28}
-            enableMouseInteraction
-          />
+        {/* React Bits WebGPU AeroShards in TCG Logo Colors (with WebGL Threads fallback) */}
+        <div className="absolute inset-0 z-0">
+          {!heroGpuFailed ? (
+            <AeroShards
+              shardColor="#532C8C"
+              accentColor="#F36F21"
+              placement="full"
+              material="glass"
+              markers="plus"
+              count={1300}
+              depthOfField={0.75}
+              vignette={0.3}
+              mouseInteraction
+              pulseOnClick
+              holdToGather
+              lightMode={false}
+              shardSize={1}
+              spread={1}
+              twist={1}
+              billow={1}
+              speed={1}
+              scale={1}
+              glow={0.35}
+              grain={0.06}
+              intro
+              mouseStrength={0.6}
+              parallax={0.5}
+              paused={false}
+              onError={() => setHeroGpuFailed(true)}
+            />
+          ) : (
+            <Threads
+              color="#F36F21"
+              accentColor="#0077C0"
+              amplitude={1.2}
+              distance={0.28}
+              enableMouseInteraction
+            />
+          )}
         </div>
 
         {/* Contrast Scrim for Crisp Readability */}
@@ -389,11 +421,10 @@ export default function HomePage() {
                       <div className="pt-3 border-t border-[#E6E4DF] flex items-center justify-between gap-2">
                         <button
                           onClick={() => handleToggleCompare(prod)}
-                          className={`py-2 px-3.5 rounded-full border text-[11px] font-bold transition cursor-pointer ${
-                            isCompared
-                              ? "bg-[#0D0E14] text-white border-[#0D0E14]"
-                              : "bg-white text-[#0D0E14] border-[#E6E4DF] hover:border-[#0D0E14]"
-                          }`}
+                          className={`py-2 px-3.5 rounded-full border text-[11px] font-bold transition cursor-pointer ${isCompared
+                            ? "bg-[#0D0E14] text-white border-[#0D0E14]"
+                            : "bg-white text-[#0D0E14] border-[#E6E4DF] hover:border-[#0D0E14]"
+                            }`}
                         >
                           {isCompared ? "Comparing" : "Compare"}
                         </button>

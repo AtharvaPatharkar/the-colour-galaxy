@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 
@@ -9,9 +9,9 @@ export function Footer() {
       <div className="h-[3px] w-full tcg-spectrum-bar" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-[#E6E4DF]">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-[#E6E4DF]">
           {/* Col 1: Company Profile */}
-          <div className="space-y-4">
+          <div className="col-span-2 lg:col-span-1 space-y-4">
             <div className="inline-flex items-center">
               <BrandLogo className="h-12 w-auto" width={150} height={64} variant="footer" />
             </div>
@@ -90,7 +90,7 @@ export function Footer() {
           </div>
 
           {/* Col 4: Contact & Enquiries */}
-          <div className="space-y-4">
+          <div className="col-span-2 lg:col-span-1 space-y-4">
             <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-[#0D0E14] border-b border-[#E6E4DF] pb-2.5">
               Contact &amp; Enquiries
             </h4>

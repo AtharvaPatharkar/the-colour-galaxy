@@ -129,7 +129,7 @@ export default function HomePage() {
       <Header />
 
       {/* 1. PEARLESCENT IRIDESCENCE HERO (LIGHT THEME) */}
-      <section className="relative bg-[#FAF9F7] text-[#0D0E14] overflow-hidden min-h-[520px] lg:h-[calc(80vh-83px)] lg:min-h-[480px] lg:max-h-[600px] flex items-center border-b border-[#E6E4DF]">
+      <section className="relative bg-[#FAF9F7] text-[#0D0E14] overflow-hidden min-h-[380px] sm:min-h-[440px] lg:h-[calc(80vh-83px)] lg:min-h-[480px] lg:max-h-[600px] flex items-center border-b border-[#E6E4DF]">
         {/* React Bits Iridescence: Soft Pearlescent Liquid Paint Sheen */}
         <div className="absolute inset-0 z-0 opacity-65">
           <Iridescence
@@ -178,8 +178,8 @@ export default function HomePage() {
               Authorized automotive &amp; industrial paint systems, abrasives, and computerized colour matching in Pune.
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-4">
-              <Link href="/products">
+            <div className="pt-2 flex flex-row flex-nowrap items-center gap-2.5 sm:gap-4">
+              <Link href="/products" className="shrink-0">
                 <SpecularButton
                   size="md"
                   radius={999}
@@ -196,14 +196,14 @@ export default function HomePage() {
                   glow={1.1}
                   followMouse
                   proximity={240}
-                  className="font-bold text-xs uppercase tracking-wider"
+                  className="font-bold !px-4 !py-2.5 sm:!px-7 sm:!py-3.5 !text-[11px] sm:!text-xs uppercase tracking-wider whitespace-nowrap"
                 >
                   <span>Explore Catalogue</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </SpecularButton>
               </Link>
 
-              <Link href="/request-a-quote">
+              <Link href="/request-a-quote" className="shrink-0">
                 <SpecularButton
                   size="md"
                   radius={999}
@@ -220,7 +220,7 @@ export default function HomePage() {
                   glow={0.9}
                   followMouse
                   proximity={240}
-                  className="font-bold text-xs uppercase tracking-wider"
+                  className="font-bold !px-4 !py-2.5 sm:!px-7 sm:!py-3.5 !text-[11px] sm:!text-xs uppercase tracking-wider whitespace-nowrap"
                 >
                   <span>Request Quotation</span>
                 </SpecularButton>
@@ -367,12 +367,12 @@ export default function HomePage() {
           </KineticReveal>
         </div>
 
-        <div className="w-full relative" style={{ height: "540px" }}>
+        <div className="w-full relative h-[380px] sm:h-[460px] lg:h-[540px]">
           <FlexCarousel
             items={FEATURED_CAROUSEL_ITEMS}
             preset="liquid"
             intro="rise"
-            cardHeight={0.55}
+            cardHeight={0.5}
             gap={16}
             squeeze={0.2}
             radius={16}

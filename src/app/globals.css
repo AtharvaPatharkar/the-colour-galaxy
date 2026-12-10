@@ -1,41 +1,94 @@
 @import "tailwindcss";
 
-:root {
-  /* Eco-Tech Brand Palette (Inspired by Greenovoc) */
-  --color-primary-black: #0F172A;
-  --color-deep-black: #020617;
-  --color-primary-emerald: #10B981;
-  --color-dark-emerald: #059669;
-  --color-vibrant-mint: #34D399;
-  --color-primary-gold: #10B981; /* alias for legacy references */
-  --color-dark-gold: #059669;   /* alias for legacy references */
-  --color-white: #FFFFFF;
-  --color-light-grey: #F8FAFC;
-  --color-medium-grey: #64748B;
-  --color-dark-grey: #334155;
-  --color-border: #E2E8F0;
+@theme inline {
+  --font-display: var(--font-display), "Bricolage Grotesque", sans-serif;
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", monospace;
+}
 
-  /* Theme mappings */
-  --background: #FFFFFF;
-  --foreground: #0F172A;
+:root {
+  /* TCG Logo-Derived Brand Palette */
+  --tcg-violet: #532C8C;
+  --tcg-violet-deep: #36195E;
+  --tcg-violet-bright: #7846C4;
+  --tcg-orange: #F36F21;
+  --tcg-amber: #F7941D;
+  --tcg-crimson: #E1251B;
+  --tcg-blue: #0077C0;
+  --tcg-sky: #1FA2E0;
+  --tcg-navy: #07162B;
+
+  /* Editorial Neutrals */
+  --tcg-ink: #0D0E14;
+  --tcg-charcoal: #171923;
+  --tcg-graphite: #525563;
+  --tcg-paper: #FAF9F7;
+  --tcg-surface: #FFFFFF;
+  --tcg-border: #E6E4DF;
+
+  /* Legacy variable mappings for subpages */
+  --color-primary-black: #0D0E14;
+  --color-deep-black: #07080C;
+  --color-primary-emerald: #F36F21;
+  --color-dark-emerald: #D95B14;
+  --color-vibrant-mint: #1FA2E0;
+  --color-primary-gold: #F7941D;
+  --color-dark-gold: #D97706;
+  --color-white: #FFFFFF;
+  --color-light-grey: #FAF9F7;
+  --color-medium-grey: #525563;
+  --color-dark-grey: #272935;
+  --color-border: #E6E4DF;
+
+  --background: #FAF9F7;
+  --foreground: #0D0E14;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--tcg-paper);
+  color: var(--tcg-ink);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
-/* 
-  Fluid Paint Swirl Background using home.png
-  Applied to Hero & Page Banners across all pages
-*/
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Bespoke Subtle Architectural Grid & Paper Grain (Non-AI) */
+.bg-atelier-grid {
+  background-color: #FAF9F7;
+  background-image:
+    linear-gradient(to right, rgba(13, 14, 20, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 14, 20, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-atelier-dark {
+  background-color: #0D0E14;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 15% 15%, rgba(83, 44, 140, 0.22), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 88% 82%, rgba(0, 119, 192, 0.18), transparent 65%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
+}
+
+/* Fluid Paint Swirl Background using home.png with TCG Logo Tones */
 .bg-fluid-paint-galaxy {
-  background-color: #03122c;
-  background-image: 
-    linear-gradient(to bottom, rgba(5, 15, 35, 0.45), rgba(3, 10, 24, 0.75)),
+  background-color: #07162B;
+  background-image:
+    linear-gradient(to bottom, rgba(7, 22, 43, 0.55), rgba(13, 14, 20, 0.82)),
     url("/assets/background/home.png");
   background-size: cover;
   background-position: center;
@@ -47,15 +100,15 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129,  0.20) 0%, transparent 50%);
+  background: radial-gradient(circle at 80% 20%, rgba(243, 111, 33, 0.18) 0%, transparent 50%),
+              radial-gradient(circle at 18% 80%, rgba(83, 44, 140, 0.22) 0%, transparent 50%);
   pointer-events: none;
 }
 
-/* Subpage banner style using home.png */
 .bg-fluid-banner {
-  background-color: #03122c;
-  background-image: 
-    linear-gradient(to bottom, rgba(3, 12, 28, 0.60), rgba(2, 8, 20, 0.85)),
+  background-color: #07162B;
+  background-image:
+    linear-gradient(to bottom, rgba(7, 22, 43, 0.65), rgba(13, 14, 20, 0.88)),
     url("/assets/background/home.png");
   background-size: cover;
   background-position: center 30%;
@@ -67,27 +120,83 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 75% 25%, rgba(16, 185, 129,  0.15) 0%, transparent 45%);
+  background: radial-gradient(circle at 75% 25%, rgba(0, 119, 192, 0.2) 0%, transparent 45%);
   pointer-events: none;
 }
 
-/* Custom Scrollbar */
+/* Custom Scrollbar with TCG Spectrum */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #EFECE6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #10B981;
-  border-radius: 4px;
+  background: linear-gradient(180deg, #532C8C 0%, #F36F21 52%, #0077C0 100%);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #059669;
+  background: linear-gradient(180deg, #36195E 0%, #E1251B 52%, #005B94 100%);
+}
+
+/* Infinite Kinetic Marquee */
+@keyframes tcg-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-tcg-marquee {
+  display: flex;
+  width: max-content;
+  animation: tcg-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-tcg-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Spectrum Gradient Flow */
+@keyframes tcg-spectrum-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.tcg-spectrum-bar {
+  background: linear-gradient(90deg, #532C8C, #E1251B, #F36F21, #F7941D, #0077C0, #1FA2E0, #532C8C);
+  background-size: 200% 100%;
+  animation: tcg-spectrum-flow 8s ease infinite;
+}
+
+/* Editorial Mask & Slide Up Reveal */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* WhatsApp Gentle Float & Ring Ripple Animations */
@@ -119,195 +228,39 @@ body {
   animation: wa-bounce 3s ease-in-out infinite, wa-ripple 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-/* Brand Transition & Reveal Keyframes */
-@keyframes brand-splash-fade {
-  0% {
-    opacity: 1;
-    visibility: visible;
-  }
-  75% {
-    opacity: 1;
-    visibility: visible;
-  }
-  100% {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-@keyframes brand-logo-reveal {
-  0% {
-    opacity: 0;
-    transform: scale(0.85) translateY(12px);
-  }
-  40% {
-    opacity: 1;
-    transform: scale(1.04) translateY(0);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.96) translateY(-10px);
-  }
-}
-
-@keyframes brand-page-content-reveal {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-.animate-brand-splash {
-  animation: brand-splash-fade 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-brand-logo-pop {
-  animation: brand-logo-reveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-brand-content {
-  animation: brand-page-content-reveal 0.4s ease-out 0.65s both;
-}
-
-/* Contact Page Entry Animation: Bottom to Top (Fade in Up) */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(32px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.delay-100 {
-  animation-delay: 100ms;
-}
-
-.delay-150 {
-  animation-delay: 150ms;
-}
-
-.delay-200 {
-  animation-delay: 200ms;
-}
-
-.delay-300 {
-  animation-delay: 300ms;
-}
-
-/* ==========================================================================
-   Interactive Card Moving & Elevation Animations (Inspired by Greenovoc)
-   ========================================================================== */
-
-/* Card Smooth Lift & Kinetic Motion */
+/* Interactive Card Lift */
 .card-hover-lift {
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.38s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform, box-shadow;
 }
 
 .card-hover-lift:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 30px -10px rgba(16, 185, 129, 0.12),
-              0 10px 15px -3px rgba(0, 0, 0, 0.08);
+  transform: translateY(-6px);
+  box-shadow: 0 22px 36px -12px rgba(83, 44, 140, 0.12),
+              0 10px 18px -6px rgba(0, 119, 192, 0.08);
 }
 
-/* Floating subtle continuous levitation */
-@keyframes subtle-float {
-  0%, 100% {
-    transform: translateY(0px);
+/* Subtle Continuous Orbit Pulse */
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
   }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.animate-card-float {
-  animation: subtle-float 4.5s ease-in-out infinite;
-}
-
-/* Card shimmer overlay effect */
-.card-shimmer {
-  position: relative;
-  overflow: hidden;
-}
-
-.card-shimmer::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  transform: translateX(-100%);
-  background-image: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0,
-    rgba(255, 255, 255, 0.15) 20%,
-    rgba(255, 255, 255, 0.3) 60%,
-    rgba(255, 255, 255, 0)
-  );
-  transition: transform 0.75s ease-out;
-  pointer-events: none;
-}
-
-/* Subtle text gradient shimmer animation */
-@keyframes text-shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
+  to {
+    transform: rotate(360deg);
   }
 }
 
-.animate-text-shimmer {
-  background-size: 200% auto;
-  animation: text-shimmer 6s ease-in-out infinite;
+.animate-orbit-slow {
+  animation: orbit-spin 28s linear infinite;
 }
 
-/* Interactive list row sweep */
-.row-sweep-hover {
-  position: relative;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+@media (prefers-reduced-motion: reduce) {
+  .animate-tcg-marquee,
+  .tcg-spectrum-bar,
+  .animate-orbit-slow,
+  .animate-wa-float {
+    animation: none !important;
+  }
 }
-
-.row-sweep-hover::before {
-  content: "";
-  position: absolute;
-  left: -1rem;
-  right: -1rem;
-  top: 0;
-  bottom: 0;
-  background: linear-gradient(90deg, rgba(16, 185, 129, 0.05) 0%, rgba(248, 250, 252, 0) 100%);
-  border-radius: 0.75rem;
-  opacity: 0;
-  transform: translateX(-8px);
-  transition: all 0.3s ease-out;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.row-sweep-hover:hover::before {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-
-

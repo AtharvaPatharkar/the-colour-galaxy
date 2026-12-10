@@ -29,8 +29,7 @@ import LogoLoop, { LogoItem } from "@/components/reactbits/LogoLoop";
 import FlowingMenu, { FlowingMenuItem } from "@/components/reactbits/FlowingMenu";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import TiltedCard from "@/components/reactbits/TiltedCard";
-import Threads from "@/components/reactbits/Threads";
-import AeroShards from "@/components/reactbits/AeroShards";
+import Iridescence from "@/components/reactbits/Iridescence";
 import SpecularButton from "@/components/reactbits/SpecularButton";
 
 import {
@@ -98,7 +97,6 @@ const PRODUCT_BADGE_STYLES = [
 
 export default function HomePage() {
   const [comparedProducts, setComparedProducts] = useState<ProductItem[]>([]);
-  const [heroGpuFailed, setHeroGpuFailed] = useState(false);
 
   const handleToggleCompare = (product: ProductItem) => {
     setComparedProducts((prev) => {
@@ -117,55 +115,28 @@ export default function HomePage() {
       <TopContactBar />
       <Header />
 
-      {/* 1. WEBGPU AEROSHARDS HERO */}
-      <section className="relative bg-[#0D0E14] text-white overflow-hidden min-h-[520px] lg:h-[calc(80vh-83px)] lg:min-h-[480px] lg:max-h-[600px] flex items-center">
-        {/* React Bits WebGPU AeroShards in TCG Logo Colors (with WebGL Threads fallback) */}
-        <div className="absolute inset-0 z-0">
-          {!heroGpuFailed ? (
-            <AeroShards
-              shardColor="#7846C4"
-              accentColor="#F36F21"
-              placement="full"
-              material="glass"
-              markers="plus"
-              count={1300}
-              depthOfField={0.65}
-              vignette={0.15}
-              mouseInteraction
-              pulseOnClick
-              holdToGather
-              lightMode={false}
-              shardSize={1.25}
-              spread={1}
-              twist={1}
-              billow={1}
-              speed={1}
-              scale={1}
-              glow={0.85}
-              grain={0.05}
-              intro
-              mouseStrength={0.6}
-              parallax={0.5}
-              paused={false}
-              onError={() => setHeroGpuFailed(true)}
-            />
-          ) : (
-            <Threads
-              color="#F36F21"
-              accentColor="#0077C0"
-              amplitude={1.2}
-              distance={0.28}
-              enableMouseInteraction
-            />
-          )}
+      {/* 1. PEARLESCENT IRIDESCENCE HERO (LIGHT THEME) */}
+      <section className="relative bg-[#FAF9F7] text-[#0D0E14] overflow-hidden min-h-[520px] lg:h-[calc(80vh-83px)] lg:min-h-[480px] lg:max-h-[600px] flex items-center border-b border-[#E6E4DF]">
+        {/* React Bits Iridescence: Soft Pearlescent Liquid Paint Sheen */}
+        <div className="absolute inset-0 z-0 opacity-65">
+          <Iridescence
+            color={[0.95, 0.91, 0.99]}
+            mouseReact
+            clickSwirl
+            amplitude={0.12}
+            speed={0.65}
+            saturation={0.75}
+            brightness={1.06}
+            sheen={0.5}
+          />
         </div>
 
-        {/* Light Contrast Scrim so AeroShards Shines Through */}
+        {/* Soft Alabaster Left Mist for Text Readability */}
         <div
           className="absolute inset-0 z-[1] pointer-events-none"
           style={{
             background:
-              "radial-gradient(circle at 25% 50%, rgba(13,14,20,0.48) 0%, rgba(13,14,20,0.12) 55%, rgba(13,14,20,0.22) 100%)",
+              "radial-gradient(circle at 22% 50%, rgba(250,249,247,0.78) 0%, rgba(250,249,247,0.25) 48%, transparent 78%)",
           }}
         />
 
@@ -178,7 +149,7 @@ export default function HomePage() {
                 animateBy="words"
                 direction="bottom"
                 effect="blur"
-                className="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.025em] leading-[1.06] text-white"
+                className="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.025em] leading-[1.06] text-[#0D0E14]"
               />
               <BlurText
                 text="Perfection on Every Surface."
@@ -186,11 +157,11 @@ export default function HomePage() {
                 animateBy="words"
                 direction="bottom"
                 effect="zoom"
-                className="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.025em] leading-[1.06] text-[#F7941D]"
+                className="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.025em] leading-[1.06] text-[#F36F21]"
               />
             </div>
 
-            <p className="text-sm sm:text-base text-white/75 max-w-lg leading-relaxed">
+            <p className="text-sm sm:text-base text-[#525563] max-w-lg leading-relaxed font-medium">
               Authorized automotive &amp; industrial paint systems, abrasives, and computerized colour matching in Pune.
             </p>
 
@@ -200,7 +171,7 @@ export default function HomePage() {
                   size="md"
                   radius={999}
                   tint="#F36F21"
-                  tintOpacity={0.22}
+                  tintOpacity={0.92}
                   textColor="#FFFFFF"
                   lineColor="#F7941D"
                   baseColor="#F36F21"
@@ -223,17 +194,17 @@ export default function HomePage() {
                 <SpecularButton
                   size="md"
                   radius={999}
-                  tint="#ffffff"
+                  tint="#0D0E14"
                   tintOpacity={0.06}
-                  textColor="#F5F5F5"
-                  lineColor="#1FA2E0"
-                  baseColor="#525252"
+                  textColor="#0D0E14"
+                  lineColor="#532C8C"
+                  baseColor="#CBD5E1"
                   intensity={1}
                   idleIntensity={0.35}
                   shineSize={10}
                   shineFade={34}
                   thickness={1.2}
-                  glow={1}
+                  glow={0.9}
                   followMouse
                   proximity={240}
                   className="font-bold text-xs uppercase tracking-wider"

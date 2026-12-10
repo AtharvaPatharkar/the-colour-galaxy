@@ -1,6 +1,5 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
-<<<<<<< HEAD
 @theme inline {
   --font-display: var(--font-display), "Bricolage Grotesque", sans-serif;
   --font-sans: var(--font-sans), "Plus Jakarta Sans", sans-serif;
@@ -47,26 +46,6 @@
 
 html {
   scroll-behavior: smooth;
-=======
-:root {
-  /* Eco-Tech Brand Palette (Inspired by Greenovoc) */
-  --color-primary-black: #01326F;
-  --color-deep-black: #020617;
-  --color-primary-emerald: #17479E;
-  --color-dark-emerald: #01326F;
-  --color-vibrant-mint: #38BDF8;
-  --color-primary-gold: #17479E; /* alias for legacy references */
-  --color-dark-gold: #01326F;   /* alias for legacy references */
-  --color-white: #FFFFFF;
-  --color-light-grey: #F8FAFC;
-  --color-medium-grey: #64748B;
-  --color-dark-grey: #334155;
-  --color-border: #E2E8F0;
-
-  /* Theme mappings */
-  --background: #FFFFFF;
-  --foreground: #01326F;
->>>>>>> a792eaea43977728e011c00d47861980814207fb
 }
 
 body {
@@ -107,15 +86,9 @@ h1, h2, h3, h4, .font-display {
 
 /* Fluid Paint Swirl Background using home.png with TCG Logo Tones */
 .bg-fluid-paint-galaxy {
-<<<<<<< HEAD
   background-color: #07162B;
   background-image:
     linear-gradient(to bottom, rgba(7, 22, 43, 0.55), rgba(13, 14, 20, 0.82)),
-=======
-  background-color: #012452;
-  background-image: 
-    linear-gradient(to right, rgba(8, 18, 33, 0.90) 0%, rgba(11, 19, 43, 0.65) 55%, rgba(8, 18, 33, 0.45) 100%),
->>>>>>> a792eaea43977728e011c00d47861980814207fb
     url("/assets/background/home.png");
   background-size: cover;
   background-position: center;
@@ -127,25 +100,15 @@ h1, h2, h3, h4, .font-display {
   content: "";
   position: absolute;
   inset: 0;
-<<<<<<< HEAD
   background: radial-gradient(circle at 80% 20%, rgba(243, 111, 33, 0.18) 0%, transparent 50%),
               radial-gradient(circle at 18% 80%, rgba(83, 44, 140, 0.22) 0%, transparent 50%);
-=======
-  background: radial-gradient(circle at 80% 25%, rgba(56, 189, 248, 0.18) 0%, transparent 50%);
->>>>>>> a792eaea43977728e011c00d47861980814207fb
   pointer-events: none;
 }
 
 .bg-fluid-banner {
-<<<<<<< HEAD
   background-color: #07162B;
   background-image:
     linear-gradient(to bottom, rgba(7, 22, 43, 0.65), rgba(13, 14, 20, 0.88)),
-=======
-  background-color: #012452;
-  background-image: 
-    linear-gradient(to right, rgba(8, 18, 33, 0.92) 0%, rgba(11, 19, 43, 0.72) 60%, rgba(8, 18, 33, 0.55) 100%),
->>>>>>> a792eaea43977728e011c00d47861980814207fb
     url("/assets/background/home.png");
   background-size: cover;
   background-position: center 30%;
@@ -157,11 +120,7 @@ h1, h2, h3, h4, .font-display {
   content: "";
   position: absolute;
   inset: 0;
-<<<<<<< HEAD
   background: radial-gradient(circle at 75% 25%, rgba(0, 119, 192, 0.2) 0%, transparent 45%);
-=======
-  background: radial-gradient(circle at 75% 25%, rgba(56, 189, 248, 0.16) 0%, transparent 45%);
->>>>>>> a792eaea43977728e011c00d47861980814207fb
   pointer-events: none;
 }
 
@@ -176,7 +135,6 @@ h1, h2, h3, h4, .font-display {
 }
 
 ::-webkit-scrollbar-thumb {
-<<<<<<< HEAD
   background: linear-gradient(180deg, #532C8C 0%, #F36F21 52%, #0077C0 100%);
   border-radius: 999px;
 }
@@ -239,14 +197,6 @@ h1, h2, h3, h4, .font-display {
 
 .animate-fade-in-up {
   animation: fadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
-=======
-  background: #17479E;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #01326F;
->>>>>>> a792eaea43977728e011c00d47861980814207fb
 }
 
 /* WhatsApp Gentle Float & Ring Ripple Animations */
@@ -287,15 +237,9 @@ h1, h2, h3, h4, .font-display {
 }
 
 .card-hover-lift:hover {
-<<<<<<< HEAD
   transform: translateY(-6px);
   box-shadow: 0 22px 36px -12px rgba(83, 44, 140, 0.12),
               0 10px 18px -6px rgba(0, 119, 192, 0.08);
-=======
-  transform: translateY(-8px);
-  box-shadow: 0 20px 30px -10px rgba(23, 71, 158, 0.12),
-              0 10px 15px -3px rgba(0, 0, 0, 0.08);
->>>>>>> a792eaea43977728e011c00d47861980814207fb
 }
 
 /* Subtle Continuous Orbit Pulse */
@@ -320,41 +264,3 @@ h1, h2, h3, h4, .font-display {
     animation: none !important;
   }
 }
-<<<<<<< HEAD
-=======
-
-.animate-text-shimmer {
-  background-size: 200% auto;
-  animation: text-shimmer 6s ease-in-out infinite;
-}
-
-/* Interactive list row sweep */
-.row-sweep-hover {
-  position: relative;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.row-sweep-hover::before {
-  content: "";
-  position: absolute;
-  left: -1rem;
-  right: -1rem;
-  top: 0;
-  bottom: 0;
-  background: linear-gradient(90deg, rgba(23, 71, 158, 0.05) 0%, rgba(248, 250, 252, 0) 100%);
-  border-radius: 0.75rem;
-  opacity: 0;
-  transform: translateX(-8px);
-  transition: all 0.3s ease-out;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.row-sweep-hover:hover::before {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-
-
->>>>>>> a792eaea43977728e011c00d47861980814207fb

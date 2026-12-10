@@ -15,6 +15,7 @@ import {
   Zap,
   TrendingUp,
   Check
+  
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { SubpageHero } from "@/components/shared/SubpageHero";

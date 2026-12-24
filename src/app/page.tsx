@@ -100,6 +100,19 @@ const FEATURED_CAROUSEL_ITEMS: FlexCarouselItem[] = INITIAL_PRODUCTS.slice(0, 6)
   subtitle: `${prod.brand} · ${prod.category}`,
 }));
 
+const SHOWCASE_PRODUCT_IDS = ["p-22", "p-04", "p-05", "p-08", "p-13"];
+
+const SHOWCASE_BRAND_COLORS: Record<string, string> = {
+  Norton: "#17428C",
+  "3M": "#FF0000",
+  "Esdee Paints": "#E11D48",
+  Greenovoc: "#10B981",
+};
+
+const SHOWCASE_PRODUCTS: ProductItem[] = SHOWCASE_PRODUCT_IDS.map((id) =>
+  INITIAL_PRODUCTS.find((p) => p.id === id)
+).filter((p): p is ProductItem => Boolean(p));
+
 const PRODUCT_BADGE_STYLES = [
   { pill: "bg-[#F5F0FC] text-[#532C8C] border-[#532C8C]/20", btn: "bg-[#532C8C] hover:bg-[#36195E]", glare: "#7846C4" },
   { pill: "bg-[#FFF6F0] text-[#F36F21] border-[#F36F21]/25", btn: "bg-[#F36F21] hover:bg-[#D95B14]", glare: "#F7941D" },
@@ -131,7 +144,7 @@ export default function HomePage() {
       <Header />
 
       {/* 1. PEARLESCENT IRIDESCENCE HERO (LIGHT THEME) */}
-      <section className="relative bg-[#FAF9F7] text-[#0D0E14] overflow-hidden min-h-[380px] sm:min-h-[440px] lg:h-[calc(80vh-83px)] lg:min-h-[480px] lg:max-h-[600px] flex items-center border-b border-[#E6E4DF]">
+      <section className="relative bg-[#FAF9F7] text-[#0D0E14] overflow-hidden min-h-[304px] sm:min-h-[352px] lg:h-[calc(64vh-66px)] lg:min-h-[384px] lg:max-h-[480px] flex items-center border-b border-[#E6E4DF]">
         {/* React Bits Iridescence: Soft Pearlescent Liquid Paint Sheen */}
         <div className="absolute inset-0 z-0 opacity-65">
           <Iridescence
@@ -155,8 +168,8 @@ export default function HomePage() {
           }}
         />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 relative z-10 w-full">
-          <div className="max-w-2xl space-y-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10 w-full">
+          <div className="max-w-2xl space-y-4">
             <div className="space-y-0.5">
               <BlurText
                 text="Precision in Every Drop."
@@ -164,7 +177,7 @@ export default function HomePage() {
                 animateBy="words"
                 direction="bottom"
                 effect="blur"
-                className="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.025em] leading-[1.06] text-[#0D0E14]"
+                className="font-display text-2xl sm:text-[38px] lg:text-[43px] font-extrabold tracking-[-0.025em] leading-[1.06] text-[#0D0E14]"
               />
               <BlurText
                 text="Perfection on Every Surface."
@@ -172,15 +185,15 @@ export default function HomePage() {
                 animateBy="words"
                 direction="bottom"
                 effect="zoom"
-                className="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.025em] leading-[1.06] text-[#F36F21]"
+                className="font-display text-2xl sm:text-[38px] lg:text-[43px] font-extrabold tracking-[-0.025em] leading-[1.06] text-[#F36F21]"
               />
             </div>
 
-            <p className="text-sm sm:text-base text-[#525563] max-w-lg leading-relaxed font-medium">
+            <p className="text-xs sm:text-[13px] text-[#525563] max-w-lg leading-relaxed font-medium">
               Authorized automotive &amp; industrial paint systems, abrasives, and computerized colour matching in Pune.
             </p>
 
-            <div className="pt-2 flex flex-row flex-nowrap items-center gap-2.5 sm:gap-4">
+            <div className="pt-1.5 flex flex-row flex-nowrap items-center gap-2 sm:gap-3">
               <Link href="/products" className="shrink-0">
                 <SpecularButton
                   size="md"
@@ -198,10 +211,10 @@ export default function HomePage() {
                   glow={1.1}
                   followMouse
                   proximity={240}
-                  className="font-bold !px-4 !py-2.5 sm:!px-7 sm:!py-3.5 !text-[11px] sm:!text-xs uppercase tracking-wider whitespace-nowrap"
+                  className="font-bold !px-3.5 !py-2 sm:!px-[22px] sm:!py-[11px] !text-[10px] sm:!text-[11px] uppercase tracking-wider whitespace-nowrap"
                 >
                   <span>Explore Catalogue</span>
-                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </SpecularButton>
               </Link>
 
@@ -222,12 +235,49 @@ export default function HomePage() {
                   glow={0.9}
                   followMouse
                   proximity={240}
-                  className="font-bold !px-4 !py-2.5 sm:!px-7 sm:!py-3.5 !text-[11px] sm:!text-xs uppercase tracking-wider whitespace-nowrap"
+                  className="font-bold !px-3.5 !py-2 sm:!px-[22px] sm:!py-[11px] !text-[10px] sm:!text-[11px] uppercase tracking-wider whitespace-nowrap"
                 >
                   <span>Request Quotation</span>
                 </SpecularButton>
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PRODUCT CARDS SHOWCASE */}
+      <section className="py-10 bg-[#FAF9F7] border-b border-[#E6E4DF]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {SHOWCASE_PRODUCTS.map((product) => {
+              const brandColor = SHOWCASE_BRAND_COLORS[product.brand] || "#17479E";
+              return (
+                <Link
+                  key={product.id}
+                  href={`/products/${product.slug}`}
+                  aria-label={product.name}
+                  className="group bg-white border border-[#E6E4DF] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 ease-out overflow-hidden relative flex flex-col"
+                >
+                  <div
+                    className="relative p-5 flex items-center justify-center h-[200px] sm:h-[220px] overflow-hidden"
+                    style={{
+                      background: `radial-gradient(circle at 50% 55%, ${brandColor}14 0%, #F8FAFC 75%)`,
+                    }}
+                  >
+                    <div className="w-full h-full relative flex items-center justify-center p-2">
+                      <Image
+                        src={product.image}
+                        alt={product.name}
+                        width={240}
+                        height={180}
+                        unoptimized
+                        className="object-contain max-h-40 w-auto drop-shadow-sm group-hover:scale-110 group-hover:-translate-y-1 transition-transform duration-300 ease-out"
+                      />
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

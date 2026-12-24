@@ -8,8 +8,7 @@ import {
   ShieldCheck, 
   CheckCircle2, 
   ChevronRight, 
-  ArrowRight, 
-  Sparkles,
+  ArrowRight,
   Zap,
   Check
 } from "lucide-react";
@@ -80,7 +79,7 @@ export default function IndustriesWeServePage() {
       description: "Protective coating supply for PEB (Pre-Engineered Building) manufacturers, steel structures, pipelines, and storage tanks.",
       challenges: ["Long-term weathering", "Moisture barrier longevity", "DFT (Dry Film Thickness) compliance"],
       solutions: "Heavy-build high-solids industrial primers and high-durability external protective coats.",
-      recommendedProducts: ["Jotun Barrier Epoxy", "Zinc Chromate Primers", "Polyurethane Structural Finishes"],
+      recommendedProducts: ["Greenovoc CORRONIL", "Zinc Chromate Primers", "Polyurethane Structural Finishes"],
       link: "/industrial-paints"
     },
     {

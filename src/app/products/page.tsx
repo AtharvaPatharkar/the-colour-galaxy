@@ -9,7 +9,6 @@ import {
   Layers, 
   ChevronRight,
   ArrowRight,
-  Sparkles,
   SlidersHorizontal,
   CheckCircle2,
   Boxes,

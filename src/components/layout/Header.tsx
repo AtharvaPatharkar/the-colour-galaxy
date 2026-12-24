@@ -172,8 +172,8 @@ export function Header() {
                 <Link href="/brands/esdee-paints" className="block px-4 py-2 text-sm hover:bg-[#FAF9F7] hover:text-[#F36F21] transition">
                   Esdee Paints
                 </Link>
-                <Link href="/brands/jotun" className="block px-4 py-2 text-sm hover:bg-[#FAF9F7] hover:text-[#F36F21] transition">
-                  Jotun
+                <Link href="/brands/greenovoc" className="block px-4 py-2 text-sm hover:bg-[#FAF9F7] hover:text-[#F36F21] transition">
+                  Greenovoc
                 </Link>
                 <Link href="/brands/asian-paints" className="block px-4 py-2 text-sm hover:bg-[#FAF9F7] hover:text-[#F36F21] transition">
                   Asian Paints
@@ -313,7 +313,7 @@ export function Header() {
                 <Link href="/brands/3m" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">3M</Link>
                 <Link href="/brands/norton" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">Norton</Link>
                 <Link href="/brands/esdee-paints" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">Esdee Paints</Link>
-                <Link href="/brands/jotun" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">Jotun</Link>
+                <Link href="/brands/greenovoc" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">Greenovoc</Link>
                 <Link href="/brands/asian-paints" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">Asian Paints</Link>
               </div>
             )}

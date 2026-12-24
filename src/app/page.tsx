@@ -10,7 +10,6 @@ import {
   Factory,
   Wrench,
   Download,
-  Sparkles,
   CheckCircle2,
 } from "lucide-react";
 import { RotaryBufferIcon } from "@/components/shared/BrandLogo";
@@ -81,11 +80,13 @@ const FLOWING_CATEGORIES: FlowingMenuItem[] = CATEGORIES_LIST.map((cat, idx) => 
   text: cat.name,
   link: `/${cat.slug}`,
   image: INITIAL_PRODUCTS[idx % INITIAL_PRODUCTS.length]?.image || "/assets/product/p1.png",
-  marquee: `${cat.name.toUpperCase()} Â· ${cat.count.toUpperCase()} Â· ${cat.description.toUpperCase()}`,
-  meta: cat.count,
+  marquee: `${cat.name.toUpperCase()} · ${(cat.count || "").toUpperCase()} · ${cat.description.toUpperCase()}`,
+  meta: cat.count || "",
 }));
 
-const BRAND_LOGOS: LogoItem[] = BRANDS_LIST.map((b) => ({
+const BRAND_LOGOS: LogoItem[] = BRANDS_LIST.filter(
+  (b, idx, arr) => arr.findIndex((x) => x.logo === b.logo) === idx
+).map((b) => ({
   src: b.logo,
   alt: `${b.name} Official Partner`,
   title: b.name,
@@ -237,7 +238,7 @@ export default function HomePage() {
           <div className="flex items-center gap-3">
             <span className="w-2 h-2 rounded-full bg-[#532C8C]" />
             <span className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#525563]">
-              Authorized Brand Principals Â· Genuine Direct Supply
+              Authorized Brand Principals · Genuine Direct Supply
             </span>
           </div>
           <Link
@@ -261,6 +262,69 @@ export default function HomePage() {
           fadeOutColor="#FFFFFF"
           ariaLabel="Authorized Brand Partners"
         />
+
+        {/* B2B 4-Brand Direct Storefront Strip */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {BRANDS_LIST.map((b) => {
+              const count = INITIAL_PRODUCTS.filter(
+                (p) => p.brand.toLowerCase() === b.name.toLowerCase()
+              ).length;
+              const accent =
+                b.slug === "norton"
+                  ? "#17428C"
+                  : b.slug === "3m"
+                  ? "#FF0000"
+                  : b.slug === "esdee-paints"
+                  ? "#E11D48"
+                  : "#10B981";
+              return (
+                <Link
+                  key={b.slug}
+                  href={`/brands/${b.slug}`}
+                  className="group rounded-xl bg-[#FAF9F7] hover:bg-white p-5 transition-all duration-300 hover:shadow-md flex flex-col justify-between gap-4"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="h-10 w-24 relative flex items-center">
+                      <Image
+                        src={b.logo}
+                        alt={`${b.name} Logo`}
+                        width={96}
+                        height={40}
+                        unoptimized
+                        className="object-contain max-h-9 w-auto"
+                      />
+                    </div>
+                    <span
+                      className="text-[11px] font-bold px-2.5 py-0.5 rounded-full text-white"
+                      style={{ backgroundColor: accent }}
+                    >
+                      {count} Products
+                    </span>
+                  </div>
+                  <div>
+                    <h3
+                      className="text-base font-extrabold tracking-tight group-hover:underline"
+                      style={{ color: accent }}
+                    >
+                      {b.name}
+                    </h3>
+                    <p className="text-xs text-neutral-600 mt-1 line-clamp-2 leading-relaxed">
+                      {b.tagline}
+                    </p>
+                  </div>
+                  <div
+                    className="text-xs font-bold flex items-center gap-1.5"
+                    style={{ color: accent }}
+                  >
+                    <span>Shop {b.name}</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
       {/* 3. EXPLORE OUR SOLUTIONS — FULL-WIDTH DOTTED CANVAS + LEFT-TO-RIGHT SLIDER */}

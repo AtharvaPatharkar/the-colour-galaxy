@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronRight, CheckCircle2, Send, MessageCircle, Clock, Sparkles, Phone, MapPin, Palette, ArrowRight, Eye, ShieldCheck, Check } from "lucide-react";
+import { ChevronRight, CheckCircle2, Send, MessageCircle, Clock, Phone, MapPin, Palette, ArrowRight, Eye, ShieldCheck, Check } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
 import { SubpageHero } from "@/components/shared/SubpageHero";

@@ -12,7 +12,6 @@ import {
   ShieldCheck, 
   CheckCircle2, 
   ArrowRight,
-  Sparkles,
   MapPin,
   ExternalLink,
   ZoomIn

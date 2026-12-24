@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 interface ShadePreset {
   id: string;
@@ -118,7 +118,6 @@ export function InteractiveShadeStudio() {
         <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12 flex flex-col justify-between space-y-8 bg-white">
           <div className="space-y-3">
             <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#F36F21] font-bold">
-              <Sparkles className="w-3.5 h-3.5" />
               <span>Computerized Colour Matching</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-[#0D0E14]">

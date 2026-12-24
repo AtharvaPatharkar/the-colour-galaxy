@@ -16,7 +16,6 @@ import {
   Clock,
   ShieldCheck,
   PackageCheck,
-  Sparkles,
   ArrowRight
 } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";

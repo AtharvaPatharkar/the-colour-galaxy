@@ -1,6 +1,7 @@
 "use client";
 
 import { use } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { 
@@ -23,6 +24,13 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+const BRAND_COLORS: Record<string, string> = {
+  Norton: "#17428C",
+  "3M": "#FF0000",
+  "Esdee Paints": "#E11D48",
+  Greenovoc: "#10B981",
+};
+
 export default function ProductDetailPage({ params }: PageProps) {
   const resolvedParams = use(params);
   const product = INITIAL_PRODUCTS.find((p) => p.slug === resolvedParams.slug);
@@ -30,6 +38,8 @@ export default function ProductDetailPage({ params }: PageProps) {
   if (!product) {
     notFound();
   }
+
+  const brandColor = BRAND_COLORS[product.brand] || "#17479E";
 
   return (
     <div className="min-h-screen flex flex-col bg-tcg-dotted text-[#0D0E14]">
@@ -63,13 +73,27 @@ export default function ProductDetailPage({ params }: PageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Left Column: Visual Showcase */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="p-12 rounded-2xl border border-[#E5E5E5] bg-[#F9F9F9] flex flex-col items-center justify-center min-h-[380px] shadow-sm relative">
-              <span className="absolute top-4 left-4 px-3 py-1 rounded bg-[#111111] text-[#532C8C] text-xs font-bold tracking-wider uppercase">
+            <div
+              className="p-10 rounded-2xl flex flex-col items-center justify-center min-h-[380px] relative overflow-hidden"
+              style={{
+                background: `radial-gradient(circle at 50% 55%, ${brandColor}16 0%, #F8FAFC 75%)`,
+              }}
+            >
+              <span
+                className="absolute top-4 left-4 px-3 py-1 rounded-full text-white text-xs font-bold tracking-wider uppercase shadow-sm"
+                style={{ backgroundColor: brandColor }}
+              >
                 {product.brand}
               </span>
-              <div className="w-32 h-32 rounded-3xl bg-[#111111] text-[#532C8C] flex items-center justify-center font-extrabold text-4xl shadow-xl">
-                {product.brand.substring(0, 2).toUpperCase()}
-              </div>
+              <Image
+                src={product.image}
+                alt={product.name}
+                width={360}
+                height={320}
+                unoptimized
+                className="object-contain max-h-72 w-auto drop-shadow-md"
+                priority
+              />
             </div>
 
             <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] text-xs text-gray-600 space-y-2">
@@ -115,7 +139,8 @@ export default function ProductDetailPage({ params }: PageProps) {
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   href={`/request-a-quote?product=${encodeURIComponent(product.name)}`}
-                  className="flex-1 py-3 px-5 rounded bg-[#532C8C] hover:bg-[#F36F21] text-white font-extrabold text-xs uppercase tracking-wider text-center transition shadow-md"
+                  className="flex-1 py-3 px-5 rounded text-white font-extrabold text-xs uppercase tracking-wider text-center transition shadow-md hover:opacity-90"
+                  style={{ backgroundColor: brandColor }}
                 >
                   Request Official Quotation
                 </Link>

@@ -9,7 +9,6 @@ import {
   ArrowRight,
   Headphones,
   Award,
-  Sparkles,
   Zap,
   Check,
   X
@@ -157,7 +156,7 @@ export default function WhyChooseUsPage() {
                   <th className="p-4 sm:p-5 w-1/3 text-xs font-bold uppercase tracking-wider">Feature / Capability</th>
                   <th className="p-4 sm:p-5 text-[#532C8C] w-1/3 text-xs font-bold uppercase tracking-wider bg-slate-900/90">
                     <span className="inline-flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#532C8C]" /> The Colour Galaxy
+                      The Colour Galaxy
                     </span>
                   </th>
                   <th className="p-4 sm:p-5 text-gray-400 w-1/3 text-xs font-bold uppercase tracking-wider">Generic Paint Outlets</th>

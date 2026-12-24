@@ -10,7 +10,6 @@ import {
   Palette,
   Truck,
   PackageCheck,
-  Sparkles,
   Clock,
   Mail,
   Phone,

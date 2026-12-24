@@ -1,14 +1,22 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ChevronRight, ArrowLeft, Layers, ShieldCheck, Check } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { INITIAL_PRODUCTS } from "@/data/catalogue";
+
+const BRAND_COLORS: Record<string, string> = {
+  Norton: "#17428C",
+  "3M": "#FF0000",
+  "Esdee Paints": "#E11D48",
+  Greenovoc: "#10B981",
+};
 
 function CompareContent() {
   const searchParams = useSearchParams();
@@ -30,42 +38,62 @@ function CompareContent() {
       </Link>
 
       <div className="mb-8">
-        <span className="text-xs font-bold text-[#532C8C] uppercase tracking-wider">
+        <span className="text-xs font-bold text-[#17479E] uppercase tracking-wider">
           Side-by-Side Comparison
         </span>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0D0E14] mt-1">
           Comparing {selectedProducts.length} Selected Products
         </h1>
-        <p className="text-xs text-gray-500 mt-1">
+        <p className="text-xs text-neutral-500 mt-1">
           Review specifications, applications, and recommended use cases. All products available on quotation enquiry.
         </p>
       </div>
 
       {selectedProducts.length > 0 ? (
-        <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl bg-white shadow-sm hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-600/10 hover:border-[#532C8C] transition-all duration-350 ease-out">
+        <div className="overflow-x-auto border border-neutral-200 bg-white">
           <table className="w-full text-left text-xs min-w-[700px]">
             {/* Header: Product Overview */}
             <thead>
-              <tr className="bg-tcg-dotted text-[#0D0E14] border-t border-[#E6E4DF]">
-                <th className="p-4 w-48 text-[#532C8C] font-bold uppercase tracking-wider text-[11px]">
+              <tr className="bg-[#FAF9F7] text-[#0D0E14] border-b border-neutral-200">
+                <th className="p-5 w-48 text-neutral-500 font-bold uppercase tracking-wider text-[11px] align-bottom">
                   Feature / Product
                 </th>
-                {selectedProducts.map((p) => (
-                  <th key={p.id} className="p-4 w-64 align-top">
-                    <span className="text-[10px] text-[#532C8C] font-bold uppercase tracking-wider block">
-                      {p.brand}
-                    </span>
-                    <span className="text-sm font-bold text-white block mt-1">
-                      {p.name}
-                    </span>
-                    <Link
-                      href={`/request-a-quote?product=${encodeURIComponent(p.name)}`}
-                      className="inline-block mt-3 px-3 py-1.5 rounded bg-[#532C8C] text-white font-bold text-[10px] uppercase tracking-wide hover:bg-[#F36F21] transition"
-                    >
-                      Get Best Price
-                    </Link>
-                  </th>
-                ))}
+                {selectedProducts.map((p) => {
+                  const brandColor = BRAND_COLORS[p.brand] || "#17479E";
+                  return (
+                    <th key={p.id} className="p-5 w-64 align-top">
+                      <div className="h-28 w-full flex items-center justify-center mb-3">
+                        <Image
+                          src={p.image}
+                          alt={p.name}
+                          width={120}
+                          height={96}
+                          unoptimized
+                          className="object-contain max-h-24 w-auto"
+                        />
+                      </div>
+                      <span
+                        className="inline-block px-2 py-0.5 rounded-full text-[10px] text-white font-bold uppercase tracking-wider"
+                        style={{ backgroundColor: brandColor }}
+                      >
+                        {p.brand}
+                      </span>
+                      <Link
+                        href={`/products/${p.slug}`}
+                        className="text-sm font-bold text-[#0D0E14] hover:underline block mt-1.5"
+                      >
+                        {p.name}
+                      </Link>
+                      <Link
+                        href={`/request-a-quote?product=${encodeURIComponent(p.name)}`}
+                        className="inline-block mt-3 px-3.5 py-1.5 rounded text-white font-bold text-[10px] uppercase tracking-wide hover:opacity-90 transition"
+                        style={{ backgroundColor: brandColor }}
+                      >
+                        Get Best Price
+                      </Link>
+                    </th>
+                  );
+                })}
               </tr>
             </thead>
 

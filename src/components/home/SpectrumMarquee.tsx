@@ -6,7 +6,7 @@ const MARQUEE_ITEMS = [
   { text: "3M AUTHORIZED PARTNER", dot: "#E1251B" },
   { text: "NORTON SAINT-GOBAIN ABRASIVES", dot: "#0077C0" },
   { text: "ESDEE 2K AUTOMOTIVE REFINISH", dot: "#F36F21" },
-  { text: "JOTUN PROTECTIVE COATINGS", dot: "#532C8C" },
+  { text: "GREENOVOC SPECIALTY COATINGS", dot: "#532C8C" },
   { text: "ASIAN PAINTS PPG SYSTEMS", dot: "#F7941D" },
   { text: "SPECTROPHOTOMETER SHADE LAB · PUNE", dot: "#1FA2E0" },
   { text: "PIMPRI-CHINCHWAD SAME-DAY DISPATCH", dot: "#F36F21" },

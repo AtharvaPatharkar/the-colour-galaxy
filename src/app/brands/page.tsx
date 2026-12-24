@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight, ArrowRight, ShieldCheck, CheckCircle2, Award, Sparkles, Star, ExternalLink, Check } from "lucide-react";
+import { ChevronRight, ArrowRight, ShieldCheck, CheckCircle2, Award, Star, ExternalLink, Check } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
 import { SubpageHero } from "@/components/shared/SubpageHero";
@@ -11,7 +11,7 @@ import { BRANDS_LIST, INITIAL_PRODUCTS } from "@/data/catalogue";
 
 export const metadata = {
   title: "Brand Directory | The Colour Galaxy | Pune",
-  description: "Explore genuine paint, abrasive, and detailing products from 3M, Norton, Esdee Paints, Jotun, and Asian Paints.",
+  description: "Explore genuine paint, abrasive, and detailing products from 3M, Norton, Esdee Paints, Greenovoc, and Asian Paints.",
 };
 
 export default function BrandsPage() {
@@ -97,7 +97,7 @@ export default function BrandsPage() {
             Brand Authenticity, Factory Seal &amp; Direct Traceability
           </div>
           <p className="leading-relaxed">
-            The Colour Galaxy guarantees authentic supplies. All brand names, logos, and trademarks (3M, Norton Saint-Gobain, Esdee Paints, Jotun, Asian Paints PPG) are properties of their respective manufacturers. Product availability and batch integrity certificates are verified directly for every commercial dispatch in Pimpri-Chinchwad &amp; Pune.
+            The Colour Galaxy guarantees authentic supplies. All brand names, logos, and trademarks (3M, Norton Saint-Gobain, Esdee Paints, Greenovoc, Asian Paints PPG) are properties of their respective manufacturers. Product availability and batch integrity certificates are verified directly for every commercial dispatch in Pimpri-Chinchwad &amp; Pune.
           </p>
         </div>
       </main>

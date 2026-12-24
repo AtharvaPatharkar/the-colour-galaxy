@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight, Clock, Gauge, Info, Sparkles } from "lucide-react";
+import { ArrowRight, Clock, Gauge, Info } from "lucide-react";
 
 interface StageProcessCardProps {
   stage: {

@@ -1,5 +1,5 @@
 ﻿import Link from "next/link";
-import { ChevronRight, ArrowRight, Layers, ShieldCheck, CheckCircle2, Sparkles, Disc, Zap } from "lucide-react";
+import { ChevronRight, ArrowRight, Layers, ShieldCheck, CheckCircle2, Disc, Zap } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
 import { SubpageHero } from "@/components/shared/SubpageHero";

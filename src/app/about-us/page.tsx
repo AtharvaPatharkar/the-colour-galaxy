@@ -11,7 +11,6 @@ import {
   Phone,
   Compass,
   Award,
-  Sparkles,
   Zap,
   TrendingUp,
   Check
@@ -181,7 +180,7 @@ export default function AboutUsPage() {
                       </div>
                       <div>
                         <span className="font-bold text-white block text-xs drop-shadow-sm">Principal Brand Portfolio</span>
-                        <p className="text-gray-200 mt-0.5 font-normal">3M, Norton Saint-Gobain, Esdee Paints, Jotun, Asian Paints PPG</p>
+                        <p className="text-gray-200 mt-0.5 font-normal">3M, Norton Saint-Gobain, Esdee Paints, Greenovoc, Asian Paints PPG</p>
                       </div>
                     </div>
 

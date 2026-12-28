@@ -280,11 +280,46 @@ h1, h2, h3, h4, .font-display {
   text-shadow: 0 0 18px rgba(247, 148, 29, 0.55);
 }
 
+/* Brand Intro Splash Animation */
+@keyframes brand-splash-fade {
+  0%, 70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes brand-logo-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(12px);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.03) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-brand-splash {
+  animation: brand-splash-fade 0.85s ease-out forwards;
+}
+
+.animate-brand-logo-pop {
+  animation: brand-logo-pop 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-tcg-marquee,
   .tcg-spectrum-bar,
   .animate-orbit-slow,
-  .animate-wa-float {
+  .animate-wa-float,
+  .animate-brand-splash,
+  .animate-brand-logo-pop {
     animation: none !important;
   }
 }

@@ -246,7 +246,7 @@ export default function HomePage() {
       </section>
 
       {/* PRODUCT CARDS SHOWCASE */}
-      <section className="py-10 bg-[#FAF9F7] border-b border-[#E6E4DF]">
+      <section className="pt-0 pb-10 bg-[#FAF9F7] border-b border-[#E6E4DF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {SHOWCASE_PRODUCTS.map((product) => {

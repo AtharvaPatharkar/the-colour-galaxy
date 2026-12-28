@@ -95,10 +95,15 @@ export function Footer() {
               Contact &amp; Enquiries
             </h4>
             <div className="space-y-3 text-sm text-[#525563]">
-              <div className="flex items-start gap-2.5">
+              <a
+                href="https://maps.google.com/?q=Pimpri-Chinchwad+Pune"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-2.5 hover:text-[#0D0E14] hover:underline transition-colors"
+              >
                 <MapPin className="w-4 h-4 text-[#F36F21] shrink-0 mt-1" />
                 <span>Pimpri-Chinchwad, Pune, Maharashtra 411019, India</span>
-              </div>
+              </a>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#0077C0] shrink-0" />
                 <a href="tel:+919876543210" className="hover:text-[#0D0E14] transition-colors">+91 98765 43210</a>

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -159,7 +159,7 @@ export function Header() {
                 <span>Brands</span>
                 <ChevronDown className="w-3.5 h-3.5 text-[#525563] group-hover:rotate-180 group-hover:text-[#F36F21] transition-all duration-200" />
               </Link>
-              <div className="absolute top-full left-0 w-52 bg-white border border-[#E6E4DF] rounded-2xl shadow-[0_20px_40px_-15px_rgba(13,14,20,0.14)] py-2.5 opacity-0 invisible translate-y-1.5 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
+              <div className="absolute top-full left-0 w-56 bg-white border border-[#E6E4DF] rounded-2xl shadow-[0_20px_40px_-15px_rgba(13,14,20,0.14)] py-2.5 opacity-0 invisible translate-y-1.5 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
                 <Link href="/brands" className="block px-4 py-2 text-sm font-bold text-[#532C8C] hover:bg-[#FAF9F7] transition border-b border-[#E6E4DF]">
                   All Brands
                 </Link>
@@ -177,6 +177,15 @@ export function Header() {
                 </Link>
                 <Link href="/brands/asian-paints" className="block px-4 py-2 text-sm hover:bg-[#FAF9F7] hover:text-[#F36F21] transition">
                   Asian Paints
+                </Link>
+                <Link href="/brands/ppg-asian-paints" className="block px-4 py-2 text-sm hover:bg-[#FAF9F7] hover:text-[#F36F21] transition">
+                  PPG Asian Paints
+                </Link>
+                <Link href="/brands/asian-paints-ppg" className="block px-4 py-2 text-sm hover:bg-[#FAF9F7] hover:text-[#F36F21] transition">
+                  Asian Paints PPG
+                </Link>
+                <Link href="/brands/sigma" className="block px-4 py-2 text-sm hover:bg-[#FAF9F7] hover:text-[#F36F21] transition">
+                  Sigma
                 </Link>
               </div>
             </div>
@@ -315,6 +324,9 @@ export function Header() {
                 <Link href="/brands/esdee-paints" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">Esdee Paints</Link>
                 <Link href="/brands/greenovoc" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">Greenovoc</Link>
                 <Link href="/brands/asian-paints" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">Asian Paints</Link>
+                <Link href="/brands/ppg-asian-paints" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">PPG Asian Paints</Link>
+                <Link href="/brands/asian-paints-ppg" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">Asian Paints PPG</Link>
+                <Link href="/brands/sigma" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">Sigma</Link>
               </div>
             )}
           </div>

@@ -331,7 +331,7 @@ export default function ContactUsPage() {
             </a>
           </div>
 
-          <div className="w-full h-80 rounded-2xl overflow-hidden border border-[#E5E5E5] bg-[#F3F3F3] relative shadow-inner">
+          <div className="w-full h-80 rounded-2xl overflow-hidden border border-[#E5E5E5] bg-[#F3F3F3] relative shadow-inner group">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d121059.04711156553!2d73.74312683074092!3d18.625206093551532!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b9e78e2ec035%3A0xc3ce70498363624!2sPimpri-Chinchwad%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
               width="100%"
@@ -341,8 +341,21 @@ export default function ContactUsPage() {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               title="The Colour Galaxy Location Map"
-              className="w-full h-full"
+              className="w-full h-full pointer-events-none"
+              tabIndex={-1}
             />
+            <a
+              href="https://maps.google.com/?q=Pimpri-Chinchwad+Pune"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open The Colour Galaxy location in Google Maps"
+              className="absolute inset-0 z-10 cursor-pointer flex items-end justify-end p-4 bg-black/0 group-hover:bg-black/10 transition-colors"
+            >
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/95 text-[#0D0E14] text-xs font-bold shadow-md border border-[#E5E5E5] group-hover:bg-[#532C8C] group-hover:text-white group-hover:border-[#532C8C] transition-colors">
+                <Navigation className="w-3.5 h-3.5 text-[#532C8C] group-hover:text-white transition-colors" />
+                Open in Google Maps
+              </span>
+            </a>
           </div>
         </div>
       </main>

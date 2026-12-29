@@ -10,7 +10,8 @@ import {
   ChevronRight, 
   ArrowRight,
   Zap,
-  Check
+  Check,
+  Palette
 } from "lucide-react";
 import { RotaryBufferIcon } from "@/components/shared/BrandLogo";
 import { TopContactBar } from "@/components/layout/TopContactBar";
@@ -111,6 +112,65 @@ export default function IndustriesWeServePage() {
 
       {/* Main Grid: Interactive 3D Sector Cards (Fully Clickable) */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full space-y-16">
+        {/* Industrial Services Highlights */}
+        <section className="space-y-6">
+          <div className="space-y-1.5">
+            <span className="font-mono text-[11px] font-bold text-[#532C8C] tracking-[0.18em] uppercase block">
+              Industrial Services
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0D0E14] tracking-tight">
+              Our Industrial Services
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                icon: Car,
+                accent: "#F36F21",
+                bg: "bg-[#FFF6F0]",
+                text: "We specialize in automotive and industrial refinish paints, including polyurethane for denting and painting.",
+              },
+              {
+                icon: Palette,
+                accent: "#532C8C",
+                bg: "bg-[#F5F0FC]",
+                text: "We also provide skilled services and color matching for over 90,000 shades.",
+              },
+              {
+                icon: ShieldCheck,
+                accent: "#0077C0",
+                bg: "bg-[#EFF8FF]",
+                text: "We are authorised dealers and also offer products from leading brands covering RAL and PANTONE colors to quick-drying and floor-coating paints.",
+              },
+            ].map((service, idx) => {
+              const ServiceIcon = service.icon;
+              return (
+                <div
+                  key={idx}
+                  className="rounded-2xl bg-white border border-[#E6E4DF] shadow-[0_4px_20px_-10px_rgba(13,14,20,0.08)] overflow-hidden flex flex-col"
+                >
+                  <div
+                    className="h-1 w-full"
+                    style={{ backgroundColor: service.accent }}
+                  />
+                  <div className="p-6 space-y-4">
+                    <div
+                      className={`w-11 h-11 rounded-xl ${service.bg} flex items-center justify-center`}
+                      style={{ color: service.accent }}
+                    >
+                      <ServiceIcon className="w-5 h-5" />
+                    </div>
+                    <p className="text-sm text-[#272935] leading-relaxed font-medium">
+                      {service.text}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {industries.map((ind, idx) => {
             const Icon = ind.icon;

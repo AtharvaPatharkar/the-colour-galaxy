@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { 
-  MapPin, 
-  Phone, 
-  Mail, 
-  MessageCircle, 
-  Clock, 
-  Send, 
-  CheckCircle2, 
+import {
+  MapPin,
+  Phone,
+  Mail,
+  MessageCircle,
+  Clock,
+  Send,
+  CheckCircle2,
   ChevronRight,
   Building,
   Navigation
@@ -46,9 +46,9 @@ export default function ContactUsPage() {
       <SubpageHero
         eyebrow="The Colour Galaxy"
         title="Contact The Colour Galaxy"
-        
+
         description="Reach our commercial sales desk, technical shade laboratory, and customer support team in Pimpri-Chinchwad, Pune."
-        breadcrumb={[{"label":"Contact Us"}]}
+        breadcrumb={[{ "label": "Contact Us" }]}
       />
 
       {/* Main Content Area */}
@@ -97,7 +97,7 @@ export default function ContactUsPage() {
                     <a href="tel:+919876543210" className="hover:text-[#532C8C] font-semibold text-black text-sm block">
                       +91 98765 43210
                     </a>
-                    <span className="text-gray-500">Available Monday to Saturday, 9:30 AM - 7:30 PM</span>
+                    <span className="text-gray-500">Available Monday to Saturday, 9:30 AM - 6:30 PM</span>
                   </p>
                 </div>
               </div>
@@ -149,7 +149,7 @@ export default function ContactUsPage() {
                   <div className="text-gray-600 mt-1 space-y-0.5">
                     <div className="flex justify-between gap-4">
                       <span>Monday – Saturday:</span>
-                      <strong className="text-black">9:30 AM – 7:30 PM</strong>
+                      <strong className="text-black">9:30 AM – 6:30 PM</strong>
                     </div>
                     <div className="flex justify-between gap-4">
                       <span>Sunday:</span>

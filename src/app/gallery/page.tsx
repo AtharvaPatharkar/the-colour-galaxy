@@ -42,6 +42,13 @@ const BRAND_COLORS: Record<string, string> = {
   Greenovoc: "#10B981",
 };
 
+const IMAGE_FIT_CLASSES: Record<string, string> = {
+  "p-08": "scale-100 lg:scale-[1.22]", // 3M Cartridge Mask (wide transparent top/bottom)
+  "p-04": "scale-100 lg:scale-[1.30]", // Norton Polishing Machine (wide transparent top/bottom)
+  "p-01": "scale-100 lg:scale-[1.22]", // Norton Wool Pad (wide transparent top/bottom)
+  "p-05": "scale-105 lg:scale-[1.10]", // Norton Sanding Discs (extra side padding)
+};
+
 const CATEGORIES = [
   "All",
   ...Array.from(new Set(GALLERY_ITEMS.map((item) => item.category))),
@@ -109,7 +116,7 @@ export default function GalleryPage() {
                   {/* Visual Product Image Box */}
                   <div
                     onClick={() => setActiveModalItem(item)}
-                    className="relative h-56 flex items-center justify-center p-6 rounded-2xl overflow-hidden cursor-pointer select-none border border-slate-100"
+                    className="relative h-64 sm:h-72 flex items-center justify-center px-3 pb-3 pt-10 rounded-2xl overflow-hidden cursor-pointer select-none border border-slate-100"
                     style={{
                       background: `radial-gradient(circle at 50% 55%, ${brandColor}14 0%, #F8FAFC 75%)`,
                     }}
@@ -124,15 +131,19 @@ export default function GalleryPage() {
                       {item.category}
                     </span>
 
-                    <div className="w-full h-40 relative flex items-center justify-center">
-                      <Image
-                        src={item.image}
-                        alt={item.name}
-                        width={260}
-                        height={180}
-                        unoptimized
-                        className="object-contain max-h-36 w-auto drop-shadow-sm group-hover:scale-110 transition-transform duration-300 ease-out"
-                      />
+                    <div className="w-full h-full relative flex items-center justify-center transition-transform duration-300 ease-out group-hover:scale-105">
+                      <div
+                        className={`relative w-full h-full ${IMAGE_FIT_CLASSES[item.id] || ""}`}
+                      >
+                        <Image
+                          src={item.image}
+                          alt={item.name}
+                          fill
+                          sizes="(max-width: 640px) 90vw, (max-width: 1024px) 42vw, 320px"
+                          unoptimized
+                          className="object-contain drop-shadow-md"
+                        />
+                      </div>
                     </div>
 
                     {/* Hover Overlay with Inspect Button */}
@@ -206,25 +217,29 @@ export default function GalleryPage() {
                 </button>
 
                 <div
-                  className="h-72 sm:h-80 flex items-center justify-center p-8 relative overflow-hidden border-b border-slate-100"
+                  className="h-80 sm:h-96 flex items-center justify-center px-6 pb-6 pt-12 relative overflow-hidden border-b border-slate-100"
                   style={{
                     background: `radial-gradient(circle at 50% 55%, ${modalBrandColor}16 0%, #F8FAFC 75%)`,
                   }}
                 >
                   <span
-                    className="absolute top-4 left-4 px-3 py-1 rounded-full text-white text-xs font-mono font-bold uppercase tracking-wider shadow-sm"
+                    className="absolute top-4 left-4 px-3 py-1 rounded-full text-white text-xs font-mono font-bold uppercase tracking-wider shadow-sm z-10"
                     style={{ backgroundColor: modalBrandColor }}
                   >
                     {activeModalItem.brand}
                   </span>
-                  <Image
-                    src={activeModalItem.image}
-                    alt={activeModalItem.name}
-                    width={420}
-                    height={300}
-                    unoptimized
-                    className="object-contain max-h-60 sm:max-h-64 w-auto drop-shadow-md"
-                  />
+                  <div
+                    className={`relative w-full h-full ${IMAGE_FIT_CLASSES[activeModalItem.id] || ""}`}
+                  >
+                    <Image
+                      src={activeModalItem.image}
+                      alt={activeModalItem.name}
+                      fill
+                      sizes="(max-width: 640px) 95vw, 640px"
+                      unoptimized
+                      className="object-contain drop-shadow-md"
+                    />
+                  </div>
                 </div>
 
                 <div className="p-6 sm:p-8 space-y-4">

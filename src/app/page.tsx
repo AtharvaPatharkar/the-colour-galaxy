@@ -18,7 +18,6 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { ComparisonTray } from "@/components/catalogue/ComparisonTray";
-import { InteractiveShadeStudio } from "@/components/home/InteractiveShadeStudio";
 import { MagneticButton } from "@/components/home/MagneticButton";
 import { KineticReveal } from "@/components/home/KineticReveal";
 
@@ -409,12 +408,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. INTERACTIVE SHADE STUDIO (LIVE PIGMENT LAB) */}
-      <section className="py-20 sm:py-24 bg-[#FAF9F7] border-b border-[#E6E4DF]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <KineticReveal>
-            <InteractiveShadeStudio />
-          </KineticReveal>
+      {/* 4. COLOUR MATCHING SOLUTIONS CTA BUTTON */}
+      <section className="py-10 bg-[#FAF9F7] border-b border-[#E6E4DF]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-center">
+          <Link
+            href="/colour-matching-solutions"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#F36F21] hover:bg-[#D95B14] text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-md"
+          >
+            <span>Book Shade Match</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
 

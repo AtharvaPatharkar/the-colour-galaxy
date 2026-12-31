@@ -9,6 +9,7 @@ import { SubpageHero } from "@/components/shared/SubpageHero";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { InteractiveTiltCard } from "@/components/home/InteractiveTiltCard";
+import { InteractiveShadeStudio } from "@/components/home/InteractiveShadeStudio";
 
 export default function ColourMatchingSolutionsPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -92,6 +93,11 @@ export default function ColourMatchingSolutionsPage() {
       />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full space-y-16">
+        {/* Interactive Shade Studio (Live Pigment Lab) */}
+        <section>
+          <InteractiveShadeStudio />
+        </section>
+
         {/* Interactive 3D Architecture Spec Cards */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {steps.map((item, idx) => (

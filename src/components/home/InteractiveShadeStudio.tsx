@@ -1,8 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 interface ShadePreset {
   id: string;
@@ -163,8 +161,8 @@ export function InteractiveShadeStudio() {
             </div>
           </div>
 
-          {/* Technical Spec Strip + CTA */}
-          <div className="pt-6 border-t border-[#E6E4DF] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          {/* Technical Spec Strip */}
+          <div className="pt-6 border-t border-[#E6E4DF]">
             <div className="grid grid-cols-3 gap-5">
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[#525563] block">
@@ -191,14 +189,6 @@ export function InteractiveShadeStudio() {
                 </span>
               </div>
             </div>
-
-            <Link
-              href="/colour-matching-solutions"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#0D0E14] text-white hover:bg-[#F36F21] font-bold text-xs uppercase tracking-wider transition-all duration-300 shrink-0"
-            >
-              <span>Book Shade Match</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
           </div>
         </div>
       </div>

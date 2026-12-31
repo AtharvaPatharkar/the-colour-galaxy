@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -12,6 +12,8 @@ import { InteractiveTiltCard } from "@/components/home/InteractiveTiltCard";
 
 export default function ColourMatchingSolutionsPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     mobile: "",
@@ -21,9 +23,40 @@ export default function ColourMatchingSolutionsPage() {
     notes: ""
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitError("");
+    setSubmitting(true);
+    try {
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "colour-matching",
+          name: formData.name,
+          mobile: formData.mobile,
+          category: "Colour Matching Solutions",
+          subject: "Colour Matching Request",
+          vehicle: formData.vehicle,
+          shadeCode: formData.shadeCode,
+          quantity: formData.quantity,
+          message: formData.notes,
+        }),
+      });
+      const payload = (await response.json()) as {
+        success?: boolean;
+        message?: string;
+      };
+      if (!response.ok || !payload.success) {
+        setSubmitError(payload.message || "Could not submit request. Please try again.");
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setSubmitError("Network error while submitting request. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const steps = [
@@ -189,11 +222,18 @@ export default function ColourMatchingSolutionsPage() {
                   />
                 </div>
 
+                {submitError && (
+                  <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
+                    {submitError}
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-4 rounded-xl bg-[#532C8C] hover:bg-[#F36F21] active:scale-95 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2"
+                  disabled={submitting}
+                  className="w-full py-3.5 px-4 rounded-xl bg-[#532C8C] hover:bg-[#F36F21] disabled:opacity-60 active:scale-95 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <Send className="w-4 h-4" /> Submit Colour Matching Request
+                  <Send className="w-4 h-4" /> {submitting ? "Submitting..." : "Submit Colour Matching Request"}
                 </button>
               </form>
             )}

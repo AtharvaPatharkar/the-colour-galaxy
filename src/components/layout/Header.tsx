@@ -175,9 +175,6 @@ export function Header() {
                 <Link href="/brands/greenovoc" className="block px-4 py-2 text-sm hover:bg-[#FAF9F7] hover:text-[#F36F21] transition">
                   Greenovoc
                 </Link>
-                <Link href="/brands/asian-paints" className="block px-4 py-2 text-sm hover:bg-[#FAF9F7] hover:text-[#F36F21] transition">
-                  Asian Paints
-                </Link>
                 <Link href="/brands/ppg-asian-paints" className="block px-4 py-2 text-sm hover:bg-[#FAF9F7] hover:text-[#F36F21] transition">
                   PPG Asian Paints
                 </Link>
@@ -195,13 +192,6 @@ export function Header() {
               className="relative py-2 hover:text-[#532C8C] transition-colors after:absolute after:bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-[#0077C0] hover:after:w-full after:transition-all after:duration-300"
             >
               Industries
-            </Link>
-
-            <Link
-              href="/applications"
-              className="relative py-2 hover:text-[#532C8C] transition-colors after:absolute after:bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-[#532C8C] hover:after:w-full after:transition-all after:duration-300"
-            >
-              Applications
             </Link>
 
             <Link
@@ -223,9 +213,6 @@ export function Header() {
                 </Link>
                 <Link href="/blog" className="block px-4 py-2 text-sm hover:bg-[#FAF9F7] hover:text-[#0077C0] transition">
                   Blog & Knowledge
-                </Link>
-                <Link href="/faqs" className="block px-4 py-2 text-sm hover:bg-[#FAF9F7] hover:text-[#0077C0] transition">
-                  FAQs
                 </Link>
               </div>
             </div>
@@ -323,7 +310,6 @@ export function Header() {
                 <Link href="/brands/norton" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">Norton</Link>
                 <Link href="/brands/esdee-paints" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">Esdee Paints</Link>
                 <Link href="/brands/greenovoc" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">Greenovoc</Link>
-                <Link href="/brands/asian-paints" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">Asian Paints</Link>
                 <Link href="/brands/ppg-asian-paints" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">PPG Asian Paints</Link>
                 <Link href="/brands/asian-paints-ppg" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">Asian Paints PPG</Link>
                 <Link href="/brands/sigma" onClick={() => setMobileMenuOpen(false)} className="block hover:text-[#0077C0]">Sigma</Link>
@@ -337,9 +323,6 @@ export function Header() {
           <Link href="/industries-we-serve" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-[#0D0E14] hover:text-[#532C8C] font-semibold">
             Industries We Serve
           </Link>
-          <Link href="/applications" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-[#0D0E14] hover:text-[#532C8C] font-semibold">
-            Applications
-          </Link>
           <Link href="/gallery" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-[#0D0E14] hover:text-[#532C8C] font-semibold">
             Gallery & Projects
           </Link>
@@ -348,9 +331,6 @@ export function Header() {
           </Link>
           <Link href="/blog" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-[#0D0E14] hover:text-[#532C8C] font-semibold">
             Blog & Knowledge
-          </Link>
-          <Link href="/faqs" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-[#0D0E14] hover:text-[#532C8C] font-semibold">
-            FAQs
           </Link>
           <Link href="/contact-us" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-[#0D0E14] hover:text-[#532C8C] font-semibold">
             Contact Us

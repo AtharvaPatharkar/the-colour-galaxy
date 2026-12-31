@@ -50,9 +50,6 @@ export function Footer() {
               <li>
                 <Link href="/gallery" className="hover:text-[#F36F21] transition-colors">Projects &amp; Gallery</Link>
               </li>
-              <li>
-                <Link href="/careers" className="hover:text-[#F36F21] transition-colors">Careers</Link>
-              </li>
             </ul>
           </div>
 
@@ -127,14 +124,19 @@ export function Footer() {
         {/* Footer Bottom Bar */}
         <div className="pt-7 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-[#525563]">
           <div>
-            &copy; {new Date().getFullYear()} The Colour Galaxy. All rights reserved.
+            &copy; {new Date().getFullYear()} The Colour Galaxy. Designed and developed by{" "}
+            <a
+              href="https://www.jisnudigital.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#F36F21] underline underline-offset-2 transition-colors"
+            >
+              www.jisnudigital.com
+            </a>
           </div>
           <div className="flex flex-wrap gap-5 text-[#525563]">
             <Link href="/privacy-policy" className="hover:text-[#F36F21] transition-colors">Privacy Policy</Link>
             <Link href="/terms-and-conditions" className="hover:text-[#F36F21] transition-colors">Terms &amp; Conditions</Link>
-            <Link href="/disclaimer" className="hover:text-[#F36F21] transition-colors">Disclaimer</Link>
-            <Link href="/cookie-policy" className="hover:text-[#F36F21] transition-colors">Cookie Policy</Link>
-            <Link href="/contact-us" className="hover:text-[#F36F21] transition-colors">Data Protection</Link>
           </div>
         </div>
       </div>

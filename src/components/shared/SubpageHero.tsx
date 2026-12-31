@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import DotGrid from "@/components/reactbits/DotGrid";
 import BlurText from "@/components/reactbits/BlurText";
 
 export interface SubpageHeroProps {
@@ -25,19 +24,15 @@ export function SubpageHero({
 }: SubpageHeroProps) {
   return (
     <section className="relative bg-[#FAF9F7] text-[#0D0E14] overflow-hidden py-8 sm:py-10 lg:py-12 border-b border-[#E6E4DF]">
-      {/* React Bits DotGrid Background — Interactive & Edge-to-Edge */}
-      <div className="absolute inset-0 z-0">
-        <DotGrid
-          dotSize={5}
-          gap={22}
-          baseColor="#D6D2C9"
-          activeColor="#F36F21"
-          proximity={140}
-          shockRadius={220}
-          shockStrength={4}
-          returnDuration={1.4}
-        />
-      </div>
+      {/* Lightweight CSS Dot Grid Background (zero WebGL/CPU physics overhead) */}
+      <div
+        className="absolute inset-0 z-0 pointer-events-none"
+        style={{
+          backgroundImage: "radial-gradient(#D6D2C9 2.2px, transparent 2.2px)",
+          backgroundSize: "27px 27px",
+          backgroundPosition: "center",
+        }}
+      />
 
       {/* Soft Alabaster Center Halo for Crisp Text Visibility */}
       <div

@@ -1,19 +1,14 @@
-﻿"use client";
+"use client";
 
 import { useState, useMemo } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { 
-  Search, 
-  Filter, 
-  RotateCcw, 
-  Layers, 
-  ChevronRight,
-  ArrowRight,
+import {
+  Search,
+  RotateCcw,
+  Layers,
   SlidersHorizontal,
-  CheckCircle2,
-  Boxes,
-  Zap,
-  Tag
+  Star,
 } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
@@ -22,7 +17,96 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { ProductCard } from "@/components/catalogue/ProductCard";
 import { ComparisonTray } from "@/components/catalogue/ComparisonTray";
-import { INITIAL_PRODUCTS, ProductItem, BRANDS_LIST, CATEGORIES_LIST } from "@/data/catalogue";
+import {
+  INITIAL_PRODUCTS,
+  ProductItem,
+  BRANDS_LIST,
+  CATEGORIES_LIST,
+} from "@/data/catalogue";
+import { STRUCTURED_BRAND_PAGES } from "@/data/brand-pages";
+
+type CatalogueEntry =
+  | {
+      kind: "standard";
+      id: string;
+      name: string;
+      brand: string;
+      category: string;
+      searchText: string;
+      product: ProductItem;
+    }
+  | {
+      kind: "structured";
+      id: string;
+      name: string;
+      brand: string;
+      brandSlug: string;
+      brandLogo: string;
+      accentColor: string;
+      category: string;
+      categoryId: string;
+      subtitle?: string;
+      application?: string;
+      description?: string;
+      priorityBadge?: string;
+      searchText: string;
+    };
+
+const STRUCTURED_BRAND_ORDER = [
+  "ppg-asian-paints",
+  "asian-paints-ppg",
+  "sigma",
+];
+
+const ORDERED_STRUCTURED_BRANDS = STRUCTURED_BRAND_ORDER.map((slug) =>
+  STRUCTURED_BRAND_PAGES.find((b) => b.slug === slug)
+).filter((b): b is (typeof STRUCTURED_BRAND_PAGES)[number] => Boolean(b));
+
+const ALL_FILTER_BRANDS = [
+  ...BRANDS_LIST.map((b) => ({ slug: b.slug, name: b.name })),
+  ...ORDERED_STRUCTURED_BRANDS.map((b) => ({ slug: b.slug, name: b.name })),
+];
+
+const ALL_FILTER_CATEGORIES = Array.from(
+  new Set([
+    ...CATEGORIES_LIST.map((c) => c.name),
+    ...ORDERED_STRUCTURED_BRANDS.flatMap((b) =>
+      b.categories.map((cat) => cat.title)
+    ),
+  ])
+);
+
+const ALL_CATALOGUE_ITEMS: CatalogueEntry[] = [
+  ...INITIAL_PRODUCTS.map((prod): CatalogueEntry => ({
+    kind: "standard",
+    id: prod.id,
+    name: prod.name,
+    brand: prod.brand,
+    category: prod.category,
+    searchText: `${prod.name} ${prod.shortDescription} ${prod.brand} ${prod.category}`.toLowerCase(),
+    product: prod,
+  })),
+  ...ORDERED_STRUCTURED_BRANDS.flatMap((brand) =>
+    brand.categories.flatMap((cat) =>
+      cat.products.map((prod): CatalogueEntry => ({
+        kind: "structured",
+        id: `${brand.slug}-${cat.id}-${prod.name}`,
+        name: prod.name,
+        brand: brand.name,
+        brandSlug: brand.slug,
+        brandLogo: brand.logo,
+        accentColor: brand.accentColor,
+        category: prod.categoryLabel || cat.title,
+        categoryId: cat.id,
+        subtitle: prod.subtitle,
+        application: prod.application,
+        description: prod.description,
+        priorityBadge: prod.priorityBadge,
+        searchText: `${prod.name} ${prod.subtitle || ""} ${prod.application || ""} ${prod.description || ""} ${brand.name} ${cat.title} ${prod.categoryLabel || ""}`.toLowerCase(),
+      }))
+    )
+  ),
+];
 
 export default function ProductsPage() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -33,21 +117,22 @@ export default function ProductsPage() {
 
   // Filter & Search Logic
   const filteredProducts = useMemo(() => {
-    return INITIAL_PRODUCTS.filter((prod) => {
-      const matchesSearch =
-        searchTerm === "" ||
-        prod.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        prod.shortDescription.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        prod.brand.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        prod.category.toLowerCase().includes(searchTerm.toLowerCase());
+    const query = searchTerm.trim().toLowerCase();
+    const brandFilter = selectedBrand.toLowerCase();
+    const categoryFilter = selectedCategory
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+
+    return ALL_CATALOGUE_ITEMS.filter((item) => {
+      const matchesSearch = query === "" || item.searchText.includes(query);
 
       const matchesBrand =
-        selectedBrand === "all" || prod.brand.toLowerCase() === selectedBrand.toLowerCase();
+        selectedBrand === "all" || item.brand.toLowerCase() === brandFilter;
 
       const matchesCategory =
         selectedCategory === "all" ||
-        prod.category.toLowerCase().replace(/[^a-z0-9]/g, "") ===
-          selectedCategory.toLowerCase().replace(/[^a-z0-9]/g, "");
+        item.category.toLowerCase().replace(/[^a-z0-9]/g, "") ===
+          categoryFilter;
 
       return matchesSearch && matchesBrand && matchesCategory;
     }).sort((a, b) => {
@@ -83,13 +168,13 @@ export default function ProductsPage() {
       <TopContactBar />
       <Header />
 
-      {/* Hero Banner with Kinetic Text & Glow */}
+      {/* Hero Banner */}
       <SubpageHero
-        eyebrow="OEM Formulations Â· Commercial Systems Â· Batch Stock"
+        eyebrow="OEM Formulations · Commercial Systems · Batch Stock"
         title="Product Catalogue &"
         highlight="Solutions"
         description="Explore our trade portfolio of automotive refinish paints, high-performance protective coatings, precision abrasives, and computerized shade formulation systems."
-        breadcrumb={[{"label":"Products Catalogue"}]}
+        breadcrumb={[{ label: "Products Catalogue" }]}
       />
 
       {/* Main Catalogue Area */}
@@ -116,7 +201,9 @@ export default function ProductsPage() {
                 <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center justify-between">
                   <span>Search</span>
                   {searchTerm && (
-                    <span className="text-[10px] text-blue-700 font-semibold lowercase">filtering</span>
+                    <span className="text-[10px] text-blue-700 font-semibold lowercase">
+                      filtering
+                    </span>
                   )}
                 </label>
                 <div className="relative">
@@ -133,7 +220,7 @@ export default function ProductsPage() {
 
               {/* Brand filter */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
                   Partner Brand
                 </label>
                 <select
@@ -141,8 +228,10 @@ export default function ProductsPage() {
                   onChange={(e) => setSelectedBrand(e.target.value)}
                   className="w-full p-2.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-[#532C8C] focus:ring-2 focus:ring-blue-600/20 bg-white transition-all shadow-sm font-medium"
                 >
-                  <option value="all">All Brands ({BRANDS_LIST.length})</option>
-                  {BRANDS_LIST.map((b) => (
+                  <option value="all">
+                    All Brands ({ALL_FILTER_BRANDS.length})
+                  </option>
+                  {ALL_FILTER_BRANDS.map((b) => (
                     <option key={b.slug} value={b.name}>
                       {b.name}
                     </option>
@@ -160,10 +249,12 @@ export default function ProductsPage() {
                   onChange={(e) => setSelectedCategory(e.target.value)}
                   className="w-full p-2.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-[#532C8C] focus:ring-2 focus:ring-blue-600/20 bg-white transition-all shadow-sm font-medium"
                 >
-                  <option value="all">All Categories ({CATEGORIES_LIST.length})</option>
-                  {CATEGORIES_LIST.map((c) => (
-                    <option key={c.slug} value={c.name}>
-                      {c.name}
+                  <option value="all">
+                    All Categories ({ALL_FILTER_CATEGORIES.length})
+                  </option>
+                  {ALL_FILTER_CATEGORIES.map((categoryName) => (
+                    <option key={categoryName} value={categoryName}>
+                      {categoryName}
                     </option>
                   ))}
                 </select>
@@ -199,7 +290,11 @@ export default function ProductsPage() {
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#532C8C] animate-pulse" />
                 <span className="text-xs text-slate-600 font-medium">
-                  Showing <strong className="text-black font-extrabold">{filteredProducts.length}</strong> active formulations
+                  Showing{" "}
+                  <strong className="text-black font-extrabold">
+                    {filteredProducts.length}
+                  </strong>{" "}
+                  active formulations
                 </span>
               </div>
 
@@ -219,13 +314,104 @@ export default function ProductsPage() {
             {/* Grid */}
             {filteredProducts.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                {filteredProducts.map((prod) => (
-                  <ProductCard
-                    key={prod.id}
-                    product={prod}
-                    isCompared={comparedProducts.some((p) => p.id === prod.id)}
-                    onToggleCompare={handleToggleCompare}
-                  />
+                {filteredProducts.map((item, idx) => (
+                  <div
+                    key={item.id}
+                    className="[content-visibility:auto] [contain-intrinsic-size:430px]"
+                  >
+                    {item.kind === "standard" ? (
+                      <ProductCard
+                        product={item.product}
+                        priority={idx < 3}
+                        isCompared={comparedProducts.some(
+                          (p) => p.id === item.product.id
+                        )}
+                        onToggleCompare={handleToggleCompare}
+                      />
+                    ) : (
+                      <div className="group h-full rounded-none bg-white hover:shadow-lg hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between overflow-hidden relative">
+                        <div
+                          className="h-1 w-full"
+                          style={{ backgroundColor: item.accentColor }}
+                        />
+
+                        <div
+                          className="relative p-6 flex items-center justify-center min-h-[220px] overflow-hidden"
+                          style={{
+                            background: `radial-gradient(circle at 50% 55%, ${item.accentColor}14 0%, #F8FAFC 75%)`,
+                          }}
+                        >
+                          <span
+                            className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-white text-[11px] font-bold tracking-wider uppercase z-10 shadow-sm"
+                            style={{ backgroundColor: item.accentColor }}
+                          >
+                            {item.brand}
+                          </span>
+
+                          {item.priorityBadge && (
+                            <span className="absolute top-3 right-3 inline-flex items-center gap-1 text-[10px] text-[#F36F21] font-bold z-10 bg-[#FFF6F0] border border-[#F36F21]/30 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                              <Star className="w-3 h-3 fill-[#F36F21]" />
+                              {item.priorityBadge}
+                            </span>
+                          )}
+
+                          <div className="w-full h-40 relative flex items-center justify-center p-4">
+                            <Image
+                              src={item.brandLogo}
+                              alt={`${item.brand} Logo`}
+                              width={200}
+                              height={72}
+                              unoptimized
+                              className="object-contain max-h-20 w-auto drop-shadow-sm group-hover:scale-105 transition-transform duration-300 ease-out"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="p-5 flex-1 flex flex-col justify-between">
+                          <div>
+                            <div className="flex items-center gap-1.5 mb-1.5">
+                              <span
+                                className="w-2 h-2 rounded-full shrink-0"
+                                style={{ backgroundColor: item.accentColor }}
+                              />
+                              <span
+                                className="text-[10px] font-bold uppercase tracking-wider truncate"
+                                style={{ color: item.accentColor }}
+                              >
+                                {item.brand} · {item.category}
+                              </span>
+                            </div>
+                            <h3 className="text-base font-bold text-[#111111] group-hover:underline transition-colors line-clamp-2">
+                              <Link
+                                href={`/brands/${item.brandSlug}#${item.categoryId}`}
+                              >
+                                {item.name}
+                              </Link>
+                            </h3>
+                            {(item.description ||
+                              item.application ||
+                              item.subtitle) && (
+                              <p className="text-xs text-[#555555] mt-2 line-clamp-2 leading-relaxed">
+                                {item.description ||
+                                  item.application ||
+                                  item.subtitle}
+                              </p>
+                            )}
+                          </div>
+
+                          <div className="pt-4 mt-4 border-t border-[#F0F0F0]">
+                            <Link
+                              href={`/request-a-quote?product=${encodeURIComponent(item.name)}&brand=${encodeURIComponent(item.brand)}`}
+                              className="block w-full py-2 px-3 rounded text-white font-bold text-xs tracking-wider uppercase text-center transition shadow-sm hover:opacity-90"
+                              style={{ backgroundColor: item.accentColor }}
+                            >
+                              Get Best Price
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 ))}
               </div>
             ) : (
@@ -233,9 +419,12 @@ export default function ProductsPage() {
                 <div className="w-12 h-12 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center mx-auto">
                   <Search className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-bold text-slate-800">No matching formulations found</h3>
+                <h3 className="text-base font-bold text-slate-800">
+                  No matching formulations found
+                </h3>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                  We could not find products matching &ldquo;{searchTerm}&rdquo;. Try resetting your active category or brand filters.
+                  We could not find products matching &ldquo;{searchTerm}
+                  &rdquo;. Try resetting your active category or brand filters.
                 </p>
                 <button
                   onClick={handleClearFilters}
@@ -253,7 +442,9 @@ export default function ProductsPage() {
       <FloatingWhatsApp />
       <ComparisonTray
         items={comparedProducts}
-        onRemove={(id) => setComparedProducts((prev) => prev.filter((p) => p.id !== id))}
+        onRemove={(id) =>
+          setComparedProducts((prev) => prev.filter((p) => p.id !== id))
+        }
         onClear={() => setComparedProducts([])}
       />
     </div>

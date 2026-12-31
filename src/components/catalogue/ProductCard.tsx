@@ -9,6 +9,7 @@ interface ProductCardProps {
   product: ProductItem;
   isCompared?: boolean;
   onToggleCompare?: (product: ProductItem) => void;
+  priority?: boolean;
 }
 
 const BRAND_COLORS: Record<string, string> = {
@@ -18,10 +19,10 @@ const BRAND_COLORS: Record<string, string> = {
   Greenovoc: "#10B981",
 };
 
-export function ProductCard({ product, isCompared, onToggleCompare }: ProductCardProps) {
+export function ProductCard({ product, isCompared, onToggleCompare, priority = false }: ProductCardProps) {
   const brandColor = BRAND_COLORS[product.brand] || "#17479E";
   return (
-    <div className="group rounded-none bg-white hover:shadow-lg hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between overflow-hidden relative">
+    <div className="group h-full rounded-none bg-white hover:shadow-lg hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between overflow-hidden relative">
       {/* Subtle Brand Identification Top Bar */}
       <div className="h-1 w-full" style={{ backgroundColor: brandColor }} />
 
@@ -52,8 +53,12 @@ export function ProductCard({ product, isCompared, onToggleCompare }: ProductCar
             alt={product.name}
             width={240}
             height={160}
-            unoptimized
-            className="object-contain max-h-36 w-auto drop-shadow-sm group-hover:scale-110 group-hover:-translate-y-1 transition-transform duration-350 ease-out"
+            sizes="240px"
+            priority={priority}
+            loading={priority ? undefined : "lazy"}
+            decoding="async"
+            style={{ width: "auto", height: "auto" }}
+            className="object-contain max-h-36 max-w-full drop-shadow-sm group-hover:scale-110 group-hover:-translate-y-1 transition-transform duration-300 ease-out"
           />
         </div>
       </div>
@@ -97,7 +102,7 @@ export function ProductCard({ product, isCompared, onToggleCompare }: ProductCar
         <div className="pt-4 mt-4 border-t border-[#F0F0F0] space-y-2">
           <div className="flex items-center justify-between gap-2">
             <Link
-              href={`/products/${product.slug}?enquiry=true`}
+              href={`/request-a-quote?product=${encodeURIComponent(product.name)}&brand=${encodeURIComponent(product.brand)}`}
               className="flex-1 py-2 px-3 rounded text-white font-bold text-xs tracking-wider uppercase text-center transition shadow-sm hover:opacity-90"
               style={{ backgroundColor: brandColor }}
             >

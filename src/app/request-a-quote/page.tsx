@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import { 
   ChevronRight, 
@@ -16,31 +16,190 @@ import {
   Clock,
   ShieldCheck,
   PackageCheck,
-  ArrowRight
+  ArrowRight,
+  Search,
+  ChevronDown,
+  X
 } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
 import { SubpageHero } from "@/components/shared/SubpageHero";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
-import { CATEGORIES_LIST } from "@/data/catalogue";
+import { CATEGORIES_LIST, INITIAL_PRODUCTS } from "@/data/catalogue";
+import { STRUCTURED_BRAND_PAGES } from "@/data/brand-pages";
+
+interface QuoteProductOption {
+  id: string;
+  name: string;
+  brand: string;
+  category: string;
+}
+
+const ALL_QUOTE_PRODUCTS: QuoteProductOption[] = [
+  ...INITIAL_PRODUCTS.map((p) => ({
+    id: p.id,
+    name: p.name,
+    brand: p.brand,
+    category: p.category,
+  })),
+  ...STRUCTURED_BRAND_PAGES.flatMap((brand) =>
+    brand.categories.flatMap((cat) =>
+      cat.products.map((prod) => ({
+        id: `${brand.slug}-${cat.id}-${prod.name}`,
+        name: prod.name,
+        brand: brand.name,
+        category: cat.title,
+      }))
+    )
+  ),
+];
+
+const ALL_QUOTE_CATEGORIES: string[] = Array.from(
+  new Set([
+    ...CATEGORIES_LIST.map((c) => c.name),
+    ...STRUCTURED_BRAND_PAGES.flatMap((brand) =>
+      brand.categories.map((cat) => cat.title)
+    ),
+  ])
+);
 
 export default function RequestAQuotePage() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [productSearch, setProductSearch] = useState("");
+  const [productDropdownOpen, setProductDropdownOpen] = useState(false);
+  const productPickerRef = useRef<HTMLDivElement>(null);
+
   const [formData, setFormData] = useState({
     name: "",
     mobile: "",
     email: "",
     company: "",
     city: "Pimpri-Chinchwad",
-    category: "Automotive Paints",
+    category: "All Categories",
+    product: "",
     requirement: "",
     isBulk: false
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const paramProduct = params.get("product");
+    const paramBrand = params.get("brand");
+    const paramRequirement = params.get("requirement");
+
+    if (paramProduct || paramBrand || paramRequirement) {
+      const matched = paramProduct
+        ? ALL_QUOTE_PRODUCTS.find(
+            (p) => p.name.toLowerCase() === paramProduct.toLowerCase()
+          )
+        : undefined;
+
+      if (paramProduct) {
+        setProductSearch(paramProduct);
+      }
+
+      setFormData((prev) => ({
+        ...prev,
+        product: matched ? matched.name : paramProduct || prev.product,
+        category: matched ? matched.category : prev.category,
+        requirement:
+          paramRequirement ||
+          (paramProduct
+            ? `Enquiry for ${paramProduct}${paramBrand ? ` (${paramBrand})` : ""}`
+            : paramBrand
+            ? `Enquiry for ${paramBrand} products`
+            : prev.requirement),
+      }));
+    }
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        productPickerRef.current &&
+        !productPickerRef.current.contains(event.target as Node)
+      ) {
+        setProductDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const filteredProducts = useMemo(() => {
+    const query = productSearch.trim().toLowerCase();
+    return ALL_QUOTE_PRODUCTS.filter((item) => {
+      const matchesCategory =
+        formData.category === "All Categories" ||
+        item.category === formData.category;
+      if (!query) return matchesCategory;
+      const matchesQuery =
+        item.name.toLowerCase().includes(query) ||
+        item.brand.toLowerCase().includes(query) ||
+        item.category.toLowerCase().includes(query);
+      return matchesCategory && matchesQuery;
+    });
+  }, [formData.category, productSearch]);
+
+  const handleSelectProduct = (item: QuoteProductOption) => {
+    setProductSearch(item.name);
+    setFormData((prev) => ({
+      ...prev,
+      product: item.name,
+      category: item.category,
+      requirement: prev.requirement.trim()
+        ? prev.requirement
+        : `Enquiry for ${item.name} (${item.brand})`,
+    }));
+    setProductDropdownOpen(false);
+  };
+
+  const handleClearProduct = () => {
+    setProductSearch("");
+    setFormData((prev) => ({ ...prev, product: "" }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitError("");
+    setSubmitting(true);
+    try {
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "quote",
+          name: formData.name,
+          mobile: formData.mobile,
+          email: formData.email,
+          company: formData.company,
+          city: formData.city,
+          category: formData.category,
+          product: formData.product || productSearch.trim(),
+          subject: formData.isBulk ? "Bulk Quotation Request" : "Product Quotation Request",
+          message: formData.requirement,
+          isBulk: formData.isBulk,
+        }),
+      });
+      const payload = (await response.json()) as {
+        success?: boolean;
+        message?: string;
+      };
+      if (!response.ok || !payload.success) {
+        setSubmitError(
+          payload.message || "Could not submit quotation request. Please try again."
+        );
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setSubmitError("Network error while submitting request. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -65,7 +224,13 @@ export default function RequestAQuotePage() {
             </div>
             <h2 className="text-2xl font-extrabold text-[#0D0E14]">Enquiry Received Successfully!</h2>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Thank you, <strong className="text-black">{formData.name}</strong>. Our team in Pimpri-Chinchwad has received your requirements. An official quotation will be shared with you shortly.
+              Thank you, <strong className="text-black">{formData.name}</strong>. Our team in Pimpri-Chinchwad has received your requirements
+              {formData.product ? (
+                <>
+                  {" "}for <strong className="text-black">{formData.product}</strong>
+                </>
+              ) : null}
+              . An official quotation will be shared with you shortly.
             </p>
             <div className="pt-4 flex justify-center gap-4">
               <button
@@ -273,13 +438,22 @@ export default function RequestAQuotePage() {
                           Primary Category *
                         </label>
                         <select
+                          required
                           value={formData.category}
-                          onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                          onChange={(e) => {
+                            const nextCat = e.target.value;
+                            setFormData((prev) => ({
+                              ...prev,
+                              category: nextCat,
+                            }));
+                            setProductDropdownOpen(true);
+                          }}
                           className="w-full p-3 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#532C8C] bg-white transition"
                         >
-                          {CATEGORIES_LIST.map((c) => (
-                            <option key={c.slug} value={c.name}>
-                              {c.name}
+                          <option value="All Categories">All Categories (Search All Products)</option>
+                          {ALL_QUOTE_CATEGORIES.map((categoryName) => (
+                            <option key={categoryName} value={categoryName}>
+                              {categoryName}
                             </option>
                           ))}
                         </select>
@@ -295,6 +469,122 @@ export default function RequestAQuotePage() {
                           />
                           <span>Bulk / Multi-Product Order</span>
                         </label>
+                      </div>
+
+                      {/* Searchable Product Name Picker */}
+                      <div className="sm:col-span-2 relative" ref={productPickerRef}>
+                        <div className="flex items-center justify-between mb-1.5">
+                          <label className="block text-xs font-semibold text-gray-700">
+                            Search &amp; Select Product Name
+                          </label>
+                          <span className="text-[10px] font-mono text-gray-500">
+                            {filteredProducts.length} of {ALL_QUOTE_PRODUCTS.length} products
+                          </span>
+                        </div>
+                        <div className="relative">
+                          <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <input
+                            type="text"
+                            placeholder="Search by product name, brand (3M, Norton, Esdee, Greenovoc, PPG, Sigma)..."
+                            value={productSearch}
+                            onFocus={() => setProductDropdownOpen(true)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Escape") {
+                                setProductDropdownOpen(false);
+                              }
+                            }}
+                            onChange={(e) => {
+                              const value = e.target.value;
+                              setProductSearch(value);
+                              setFormData((prev) => ({
+                                ...prev,
+                                product: value,
+                              }));
+                              setProductDropdownOpen(true);
+                            }}
+                            className="w-full pl-9 pr-16 p-3 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#532C8C] bg-white transition"
+                          />
+                          <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                            {productSearch && (
+                              <button
+                                type="button"
+                                onClick={handleClearProduct}
+                                aria-label="Clear selected product"
+                                className="p-1 text-gray-400 hover:text-gray-700 cursor-pointer"
+                              >
+                                <X className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => setProductDropdownOpen((prev) => !prev)}
+                              aria-label="Toggle product list"
+                              className="p-1 text-gray-400 hover:text-[#532C8C] cursor-pointer"
+                            >
+                              <ChevronDown
+                                className={`w-4 h-4 transition-transform ${
+                                  productDropdownOpen ? "rotate-180" : ""
+                                }`}
+                              />
+                            </button>
+                          </div>
+                        </div>
+
+                        {productDropdownOpen && (
+                          <div className="absolute z-30 left-0 right-0 mt-1.5 max-h-60 overflow-y-auto rounded-xl border border-[#E6E4DF] bg-white shadow-xl divide-y divide-gray-100">
+                            {filteredProducts.length > 0 ? (
+                              filteredProducts.map((item) => {
+                                const isSelected =
+                                  formData.product.toLowerCase() ===
+                                  item.name.toLowerCase();
+                                return (
+                                  <button
+                                    key={item.id}
+                                    type="button"
+                                    onClick={() => handleSelectProduct(item)}
+                                    className={`w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-3 transition cursor-pointer ${
+                                      isSelected
+                                        ? "bg-[#F5F0FC] text-[#532C8C]"
+                                        : "hover:bg-[#FAF9F7] text-[#0D0E14]"
+                                    }`}
+                                  >
+                                    <div className="min-w-0">
+                                      <div className="text-xs font-bold truncate">
+                                        {item.name}
+                                      </div>
+                                      <div className="text-[11px] text-gray-500 truncate">
+                                        {item.brand} · {item.category}
+                                      </div>
+                                    </div>
+                                    {isSelected && (
+                                      <CheckCircle2 className="w-4 h-4 text-[#532C8C] shrink-0" />
+                                    )}
+                                  </button>
+                                );
+                              })
+                            ) : (
+                              <div className="px-4 py-5 text-center space-y-2">
+                                <p className="text-xs text-gray-500">
+                                  No matching products in <strong>{formData.category}</strong>.
+                                </p>
+                                {formData.category !== "All Categories" && (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setFormData((prev) => ({
+                                        ...prev,
+                                        category: "All Categories",
+                                      }))
+                                    }
+                                    className="text-xs font-bold text-[#532C8C] hover:text-[#F36F21] underline cursor-pointer"
+                                  >
+                                    Search across all categories
+                                  </button>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        )}
                       </div>
 
                       <div className="sm:col-span-2">
@@ -314,14 +604,21 @@ export default function RequestAQuotePage() {
                   </div>
 
                   {/* Submit CTA */}
-                  <div className="pt-2">
+                  <div className="pt-2 space-y-3">
+                    {submitError && (
+                      <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
+                        {submitError}
+                      </div>
+                    )}
                     <button
                       type="submit"
-                      className="w-full py-4 rounded-xl bg-[#532C8C] hover:bg-[#F36F21] text-white font-extrabold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2"
+                      disabled={submitting}
+                      className="w-full py-4 rounded-xl bg-[#532C8C] hover:bg-[#F36F21] disabled:opacity-60 text-white font-extrabold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
                     >
-                      <Send className="w-4 h-4" /> Submit Quotation Request
+                      <Send className="w-4 h-4" />{" "}
+                      {submitting ? "Submitting..." : "Submit Quotation Request"}
                     </button>
-                    <p className="text-[11px] text-gray-500 text-center mt-3">
+                    <p className="text-[11px] text-gray-500 text-center">
                       No public payment or cart. All enquiries are addressed personally with authorized rates.
                     </p>
                   </div>

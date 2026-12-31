@@ -22,6 +22,8 @@ import { FloatingWhatsApp, WhatsAppIcon } from "@/components/shared/FloatingWhat
 
 export default function ContactUsPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     mobile: "",
@@ -32,9 +34,39 @@ export default function ContactUsPage() {
     message: ""
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitError("");
+    setSubmitting(true);
+    try {
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "contact",
+          name: formData.name,
+          mobile: formData.mobile,
+          email: formData.email,
+          company: formData.company,
+          city: formData.city,
+          subject: formData.subject,
+          message: formData.message,
+        }),
+      });
+      const payload = (await response.json()) as {
+        success?: boolean;
+        message?: string;
+      };
+      if (!response.ok || !payload.success) {
+        setSubmitError(payload.message || "Could not send message. Please try again.");
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setSubmitError("Network error while sending message. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -295,11 +327,18 @@ export default function ContactUsPage() {
                     </div>
                   </div>
 
+                  {submitError && (
+                    <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
+                      {submitError}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-[#532C8C] hover:bg-[#F36F21] text-white font-extrabold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 mt-4"
+                    disabled={submitting}
+                    className="w-full py-3.5 rounded-xl bg-[#532C8C] hover:bg-[#F36F21] disabled:opacity-60 text-white font-extrabold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 mt-4 cursor-pointer"
                   >
-                    <Send className="w-4 h-4" /> Send Message
+                    <Send className="w-4 h-4" /> {submitting ? "Sending..." : "Send Message"}
                   </button>
                   <p className="text-[11px] text-gray-500 text-center">
                     All enquiries are stored securely and addressed by our authorized sales team.

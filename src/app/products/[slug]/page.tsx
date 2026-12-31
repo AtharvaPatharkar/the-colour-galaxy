@@ -138,7 +138,7 @@ export default function ProductDetailPage({ params }: PageProps) {
 
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
-                  href={`/request-a-quote?product=${encodeURIComponent(product.name)}`}
+                  href={`/request-a-quote?product=${encodeURIComponent(product.name)}&brand=${encodeURIComponent(product.brand)}`}
                   className="flex-1 py-3 px-5 rounded text-white font-extrabold text-xs uppercase tracking-wider text-center transition shadow-md hover:opacity-90"
                   style={{ backgroundColor: brandColor }}
                 >

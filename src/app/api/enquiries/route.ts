@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { createEnquiry } from "@/lib/admin-store";
+import { sendEnquiryEmail } from "@/lib/mailer";
 import { apiSuccess, apiError } from "@/lib/api-response";
 
 const enquirySchema = z.object({
@@ -34,7 +35,24 @@ export async function POST(request: Request) {
     }
 
     const record = await createEnquiry(parsed.data);
-    return apiSuccess(record, "Enquiry submitted successfully.", undefined, 201);
+
+    let emailSent = false;
+    try {
+      const mailResult = await sendEnquiryEmail(record);
+      emailSent = mailResult.sent;
+      if (!mailResult.sent) {
+        console.warn("Enquiry email skipped:", mailResult.reason);
+      }
+    } catch (mailError) {
+      console.error("Failed to send enquiry email via Brevo SMTP:", mailError);
+    }
+
+    return apiSuccess(
+      { ...record, emailSent },
+      "Enquiry submitted successfully.",
+      undefined,
+      201
+    );
   } catch (err) {
     console.error("Failed to save enquiry:", err);
     return apiError(

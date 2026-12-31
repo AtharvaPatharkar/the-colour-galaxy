@@ -21,6 +21,7 @@ export function isImageKitConfigured(): boolean {
     privateKey.length > 0 &&
     urlEndpoint.length > 0 &&
     !privateKey.includes("your_") &&
+    !privateKey.startsWith("public_") &&
     !urlEndpoint.includes("your_")
   );
 }

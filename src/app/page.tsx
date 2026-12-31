@@ -18,18 +18,15 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { ComparisonTray } from "@/components/catalogue/ComparisonTray";
-import { InteractiveShadeStudio } from "@/components/home/InteractiveShadeStudio";
 import { MagneticButton } from "@/components/home/MagneticButton";
 import { KineticReveal } from "@/components/home/KineticReveal";
 
 import ColorBends from "@/components/reactbits/ColorBends";
 import BlurText from "@/components/reactbits/BlurText";
-import LogoLoop, { LogoItem } from "@/components/reactbits/LogoLoop";
 import FlowingMenu, { FlowingMenuItem } from "@/components/reactbits/FlowingMenu";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import GlareHover from "@/components/reactbits/GlareHover";
 import TiltedCard from "@/components/reactbits/TiltedCard";
-import FlexCarousel, { FlexCarouselItem } from "@/components/reactbits/FlexCarousel";
 import Iridescence from "@/components/reactbits/Iridescence";
 import Threads from "@/components/reactbits/Threads";
 import SpecularButton from "@/components/reactbits/SpecularButton";
@@ -82,22 +79,6 @@ const FLOWING_CATEGORIES: FlowingMenuItem[] = CATEGORIES_LIST.map((cat, idx) => 
   image: INITIAL_PRODUCTS[idx % INITIAL_PRODUCTS.length]?.image || "/assets/product/p1.png",
   marquee: `${cat.name.toUpperCase()} · ${(cat.count || "").toUpperCase()} · ${cat.description.toUpperCase()}`,
   meta: cat.count || "",
-}));
-
-const BRAND_LOGOS: LogoItem[] = BRANDS_LIST.filter(
-  (b, idx, arr) => arr.findIndex((x) => x.logo === b.logo) === idx
-).map((b) => ({
-  src: b.logo,
-  alt: `${b.name} Official Partner`,
-  title: b.name,
-  href: `/brands/${b.slug}`,
-}));
-
-const FEATURED_CAROUSEL_ITEMS: FlexCarouselItem[] = INITIAL_PRODUCTS.slice(0, 6).map((prod) => ({
-  src: prod.image,
-  alt: prod.name,
-  title: prod.name,
-  subtitle: `${prod.brand} · ${prod.category}`,
 }));
 
 const SHOWCASE_PRODUCT_IDS = ["p-22", "p-04", "p-05", "p-08", "p-13"];
@@ -246,40 +227,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* PRODUCT CARDS SHOWCASE */}
-      <section className="pt-0 pb-10 bg-[#FAF9F7] border-b border-[#E6E4DF]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            {SHOWCASE_PRODUCTS.map((product) => {
-              const brandColor = SHOWCASE_BRAND_COLORS[product.brand] || "#17479E";
-              return (
-                <Link
-                  key={product.id}
-                  href={`/products/${product.slug}`}
-                  aria-label={product.name}
-                  className="group bg-white border border-[#E6E4DF] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 ease-out overflow-hidden relative flex flex-col"
-                >
-                  <div
-                    className="relative p-5 flex items-center justify-center h-[200px] sm:h-[220px] overflow-hidden"
-                    style={{
-                      background: `radial-gradient(circle at 50% 55%, ${brandColor}14 0%, #F8FAFC 75%)`,
-                    }}
-                  >
-                    <div className="w-full h-full relative flex items-center justify-center p-2">
-                      <Image
-                        src={product.image}
-                        alt={product.name}
-                        width={240}
-                        height={180}
-                        unoptimized
-                        className="object-contain max-h-40 w-auto drop-shadow-sm group-hover:scale-110 group-hover:-translate-y-1 transition-transform duration-300 ease-out"
-                      />
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+      {/* PRODUCT CARDS SHOWCASE - INFINITE HORIZONTAL QUEUE */}
+      <section className="py-6 sm:py-8 bg-[#FAF9F7] border-b border-[#E6E4DF] overflow-hidden">
+        <div
+          className="animate-tcg-marquee items-center gap-8 sm:gap-12"
+          style={{ animationDuration: "65s" }}
+        >
+          {[...INITIAL_PRODUCTS, ...INITIAL_PRODUCTS].map((product, idx) => (
+            <Link
+              key={`${product.id}-${idx}`}
+              href={`/products/${product.slug}`}
+              aria-label={product.name}
+              title={product.name}
+              className="group shrink-0 flex items-center justify-center h-[140px] sm:h-[170px] w-[140px] sm:w-[170px] transition-transform duration-300 ease-out hover:scale-110 hover:-translate-y-1"
+            >
+              <Image
+                src={product.image}
+                alt={product.name}
+                width={170}
+                height={170}
+                unoptimized
+                className="object-contain max-h-[130px] sm:max-h-[160px] w-auto mix-blend-multiply drop-shadow-sm"
+              />
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -301,21 +272,8 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <LogoLoop
-          logos={BRAND_LOGOS}
-          speed={55}
-          direction="left"
-          logoHeight={46}
-          gap={64}
-          pauseOnHover
-          scaleOnHover
-          fadeOut
-          fadeOutColor="#FFFFFF"
-          ariaLabel="Authorized Brand Partners"
-        />
-
         {/* B2B 4-Brand Direct Storefront Strip */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {BRANDS_LIST.map((b) => {
               const count = INITIAL_PRODUCTS.filter(
@@ -450,55 +408,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. INTERACTIVE SHADE STUDIO (LIVE PIGMENT LAB) */}
-      <section className="py-20 sm:py-24 bg-[#FAF9F7] border-b border-[#E6E4DF]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <KineticReveal>
-            <InteractiveShadeStudio />
-          </KineticReveal>
-        </div>
-      </section>
-
-      {/* 5. FEATURED PAINT & REFINISH SYSTEMS — REACT BITS FLEX CAROUSEL */}
-      <section className="py-20 sm:py-24 bg-white border-b border-[#E6E4DF] overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <KineticReveal>
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-10 pb-8 border-b border-[#E6E4DF]">
-              <div>
-                <span className="font-mono text-[11px] font-bold text-[#0077C0] tracking-[0.18em] uppercase block mb-2">
-                  02 &mdash; Trade Certified Portfolio
-                </span>
-                <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0D0E14] tracking-tight">
-                  Featured Paint &amp; Refinish Systems
-                </h2>
-              </div>
-              <Link
-                href="/products"
-                className="px-6 py-3 rounded-full bg-[#0D0E14] hover:bg-[#532C8C] text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-md shrink-0 inline-flex items-center gap-2"
-              >
-                <span>View All {INITIAL_PRODUCTS.length}+ Systems</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </KineticReveal>
-        </div>
-
-        <div className="w-full relative h-[380px] sm:h-[460px] lg:h-[540px]">
-          <FlexCarousel
-            items={FEATURED_CAROUSEL_ITEMS}
-            preset="liquid"
-            intro="rise"
-            cardHeight={0.5}
-            gap={16}
-            squeeze={0.2}
-            radius={16}
-            fit="natural"
-            autoplay
-            interval={4}
-            captions
-            focusOnClick
-            captureWheel
-          />
+      {/* 4. COLOUR MATCHING SOLUTIONS CTA BUTTON */}
+      <section className="py-10 bg-[#FAF9F7] border-b border-[#E6E4DF]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-center">
+          <Link
+            href="/colour-matching-solutions"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#F36F21] hover:bg-[#D95B14] text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-md"
+          >
+            <span>Book Shade Match</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
 

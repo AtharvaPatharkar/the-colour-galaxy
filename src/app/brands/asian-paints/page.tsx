@@ -117,7 +117,8 @@ export default function AsianPaintsPage() {
                           width={210}
                           height={56}
                           unoptimized
-                          className="object-contain max-h-14 w-auto group-hover:scale-105 transition-transform duration-300"
+                          style={{ width: "auto", height: "auto" }}
+                          className="object-contain max-h-14 max-w-full group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>
 

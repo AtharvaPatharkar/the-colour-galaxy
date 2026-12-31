@@ -10,6 +10,7 @@ export function AdminLoginForm() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [fieldsUnlocked, setFieldsUnlocked] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -76,7 +77,7 @@ export function AdminLoginForm() {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} autoComplete="off" className="space-y-4">
               <div className="space-y-1.5">
                 <label
                   htmlFor="admin-email"
@@ -88,13 +89,16 @@ export function AdminLoginForm() {
                   <User className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     id="admin-email"
-                    name="email"
+                    name="tcg_admin_login_id"
                     type="text"
                     required
-                    autoComplete="username"
+                    autoComplete="off"
+                    readOnly={!fieldsUnlocked}
+                    onFocus={() => setFieldsUnlocked(true)}
+                    onMouseDown={() => setFieldsUnlocked(true)}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="thecolourgalaxy"
+                    placeholder="Enter admin email"
                     className="w-full pl-9 pr-3 py-3 text-xs rounded-xl border border-[#D1D5DB] focus:outline-none focus:border-[#532C8C] focus:ring-2 focus:ring-[#532C8C]/15 bg-white"
                   />
                 </div>
@@ -111,10 +115,13 @@ export function AdminLoginForm() {
                   <Lock className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     id="admin-password"
-                    name="password"
+                    name="tcg_admin_login_secret"
                     type={showPassword ? "text" : "password"}
                     required
-                    autoComplete="current-password"
+                    autoComplete="new-password"
+                    readOnly={!fieldsUnlocked}
+                    onFocus={() => setFieldsUnlocked(true)}
+                    onMouseDown={() => setFieldsUnlocked(true)}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter password"

@@ -9,6 +9,7 @@ import {
   Layers,
   SlidersHorizontal,
   Star,
+  X,
 } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
@@ -114,6 +115,12 @@ export default function ProductsPage() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [sortBy, setSortBy] = useState("name-asc");
   const [comparedProducts, setComparedProducts] = useState<ProductItem[]>([]);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
+  const hasActiveFilters =
+    searchTerm.trim() !== "" ||
+    selectedBrand !== "all" ||
+    selectedCategory !== "all";
 
   // Filter & Search Logic
   const filteredProducts = useMemo(() => {
@@ -181,19 +188,53 @@ export default function ProductsPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 flex-1 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Sidebar Filters */}
-          <aside className="lg:col-span-1 space-y-6">
-            <div className="p-6 rounded-2xl border border-slate-200/90 bg-slate-50/80 backdrop-blur-sm space-y-6 shadow-sm sticky top-28">
+          <aside className="lg:col-span-1 space-y-4">
+            {/* Mobile Filter Icon Toggle */}
+            <div className="lg:hidden flex items-center justify-end">
+              <button
+                type="button"
+                onClick={() => setMobileFiltersOpen((prev) => !prev)}
+                aria-label={mobileFiltersOpen ? "Close filters" : "Open filters"}
+                aria-expanded={mobileFiltersOpen}
+                className="relative inline-flex items-center justify-center p-2.5 rounded-xl bg-white border border-slate-200 shadow-sm text-[#532C8C] hover:border-[#532C8C] hover:bg-[#F5F0FC] transition cursor-pointer"
+              >
+                {mobileFiltersOpen ? (
+                  <X className="w-5 h-5" />
+                ) : (
+                  <SlidersHorizontal className="w-5 h-5" />
+                )}
+                {hasActiveFilters && !mobileFiltersOpen && (
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#F36F21]" />
+                )}
+              </button>
+            </div>
+
+            <div
+              className={`${
+                mobileFiltersOpen ? "block" : "hidden"
+              } lg:block p-6 rounded-2xl border border-slate-200/90 bg-slate-50/80 backdrop-blur-sm space-y-6 shadow-sm lg:sticky lg:top-28`}
+            >
               <div className="flex justify-between items-center pb-4 border-b border-slate-200">
                 <h3 className="font-bold text-sm text-[#F36F21] flex items-center gap-2">
                   <SlidersHorizontal className="w-4 h-4 text-[#532C8C]" />
                   Filters &amp; Refinements
                 </h3>
-                <button
-                  onClick={handleClearFilters}
-                  className="text-xs text-slate-500 hover:text-black flex items-center gap-1 transition-colors"
-                >
-                  <RotateCcw className="w-3 h-3 text-[#532C8C]" /> Reset
-                </button>
+                <div className="flex items-center gap-3">
+                  <button
+                    onClick={handleClearFilters}
+                    className="text-xs text-slate-500 hover:text-black flex items-center gap-1 transition-colors cursor-pointer"
+                  >
+                    <RotateCcw className="w-3 h-3 text-[#532C8C]" /> Reset
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMobileFiltersOpen(false)}
+                    aria-label="Close filters"
+                    className="lg:hidden p-1 rounded-lg text-slate-500 hover:text-black hover:bg-slate-200/70 transition cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
 
               {/* Search filter input */}

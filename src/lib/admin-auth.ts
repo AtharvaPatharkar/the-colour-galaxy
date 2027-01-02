@@ -15,7 +15,10 @@ const globalForSecret = globalThis as unknown as {
 };
 
 function getSessionSecret(): string {
-  const envSecret = process.env.ADMIN_SESSION_SECRET?.trim();
+  const envSecret = (
+    process.env.ADMIN_SESSION_SECRET ||
+    process.env.SESSION_SECRET
+  )?.trim();
   if (envSecret && envSecret.length >= 16) {
     return envSecret;
   }

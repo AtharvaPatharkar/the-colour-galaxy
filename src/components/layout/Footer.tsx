@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
+import { Phone, Mail, MapPin, ArrowRight, Lock } from "lucide-react";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 
 export function Footer() {
@@ -134,9 +134,16 @@ export function Footer() {
               www.jisnudigital.com
             </a>
           </div>
-          <div className="flex flex-wrap gap-5 text-[#525563]">
+          <div className="flex flex-wrap items-center gap-5 text-[#525563]">
             <Link href="/privacy-policy" className="hover:text-[#F36F21] transition-colors">Privacy Policy</Link>
             <Link href="/terms-and-conditions" className="hover:text-[#F36F21] transition-colors">Terms &amp; Conditions</Link>
+            <Link
+              href="/admin/login"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#E6E4DF] bg-white hover:bg-[#532C8C] hover:text-white hover:border-[#532C8C] text-[#0D0E14] font-bold text-xs transition-colors shadow-xs"
+            >
+              <Lock className="w-3.5 h-3.5" />
+              <span>Admin Panel</span>
+            </Link>
           </div>
         </div>
       </div>

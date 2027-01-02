@@ -129,17 +129,17 @@ export default function TermsAndConditionsPage() {
               <p>
                 Email{" "}
                 <a
-                  href="mailto:info@thecolourgalaxy.com"
+                  href="mailto:thecolourgalaxy27@gmail.com"
                   className="text-[#532C8C] font-semibold hover:underline"
                 >
-                  info@thecolourgalaxy.com
+                  thecolourgalaxy27@gmail.com
                 </a>{" "}
                 or call{" "}
                 <a
-                  href="tel:+919876543210"
+                  href="tel:+918956410826"
                   className="text-[#0077C0] font-semibold hover:underline"
                 >
-                  +91 98765 43210
+                  +91 89564 10826
                 </a>
                 .
               </p>

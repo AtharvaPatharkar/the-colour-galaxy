@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { 
   Building2, 
   MapPin, 
@@ -180,7 +180,7 @@ export default function InfrastructurePage() {
                 <Navigation className="w-4 h-4" />
                 <span>Physical Location</span>
               </div>
-              <p className="text-gray-300 font-normal">Pimpri-Chinchwad, Pune, Maharashtra 411019</p>
+              <p className="text-gray-300 font-normal">Shop No. 10, Pride Plaza, Pimpri Chowk, behind Ambedkar Statue, Pimpri, Pune, Maharashtra 411018</p>
             </div>
 
             <div className="space-y-1.5 p-4 rounded-xl bg-white/5 border border-white/10">
@@ -196,7 +196,7 @@ export default function InfrastructurePage() {
                 <Phone className="w-4 h-4" />
                 <span>Trade Desk Contact</span>
               </div>
-              <p className="text-gray-300 font-normal">+91 98765 43210 / info@thecolourgalaxy.com</p>
+              <p className="text-gray-300 font-normal">+91 89564 10826 / thecolourgalaxy27@gmail.com</p>
             </div>
           </div>
 

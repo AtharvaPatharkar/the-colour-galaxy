@@ -93,21 +93,21 @@ export function Footer() {
             </h4>
             <div className="space-y-3 text-sm text-[#525563]">
               <a
-                href="https://maps.google.com/?q=Pimpri-Chinchwad+Pune"
+                href="https://maps.google.com/?q=The+Colour+Galaxy+Pride+Plaza+Pimpri+Pune+411018"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-start gap-2.5 hover:text-[#0D0E14] hover:underline transition-colors"
               >
                 <MapPin className="w-4 h-4 text-[#F36F21] shrink-0 mt-1" />
-                <span>Pimpri-Chinchwad, Pune, Maharashtra 411019, India</span>
+                <span>Shop No. 10, Pride Plaza, Pimpri Chowk, behind Ambedkar Statue, Pimpri, Pune, Maharashtra 411018</span>
               </a>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#0077C0] shrink-0" />
-                <a href="tel:+919876543210" className="hover:text-[#0D0E14] transition-colors">+91 98765 43210</a>
+                <a href="tel:+918956410826" className="hover:text-[#0D0E14] transition-colors">+91 89564 10826</a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#532C8C] shrink-0" />
-                <a href="mailto:info@thecolourgalaxy.com" className="hover:text-[#0D0E14] transition-colors">info@thecolourgalaxy.com</a>
+                <a href="mailto:thecolourgalaxy27@gmail.com" className="hover:text-[#0D0E14] transition-colors">thecolourgalaxy27@gmail.com</a>
               </div>
               <div className="pt-2">
                 <Link

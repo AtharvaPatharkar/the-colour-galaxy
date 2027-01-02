@@ -173,7 +173,7 @@ export default function ColourMatchingSolutionsPage() {
                       required
                       value={formData.mobile}
                       onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
-                      placeholder="e.g. +91 98765 43210"
+                      placeholder="e.g. +91 89564 10826"
                       className="w-full p-3 rounded-xl border border-slate-300 focus:outline-none focus:border-[#532C8C] focus:ring-2 focus:ring-blue-600/20 bg-white"
                     />
                   </div>
@@ -273,7 +273,7 @@ export default function ColourMatchingSolutionsPage() {
 
               <div className="pt-2 border-t border-white/15 relative z-10 flex items-center justify-between text-xs">
                 <span className="text-gray-300">Direct Lab Phone:</span>
-                <span className="text-[#6EE7B7] font-mono font-bold">+91 98765 43210</span>
+                <span className="text-[#6EE7B7] font-mono font-bold">+91 89564 10826</span>
               </div>
             </div>
           </div>

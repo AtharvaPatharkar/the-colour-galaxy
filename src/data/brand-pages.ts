@@ -44,7 +44,7 @@ export const STRUCTURED_BRAND_PAGES: StructuredBrandData[] = [
     slug: "ppg-asian-paints",
     name: "PPG Asian Paints",
     logo: "/assets/brands/ppg-asian-paints.svg",
-    splashLogo: "/assets/brands/asian-paints-ppg.png",
+    splashLogo: "/assets/brands/ppg-asian-paints.svg",
     accentColor: "#0072CE",
     secondaryColor: "#F36F21",
     heroEyebrow: "Authorized Brand Portfolio · Automotive / Industrial",

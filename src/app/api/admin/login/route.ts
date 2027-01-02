@@ -1,10 +1,12 @@
 import { z } from "zod";
+import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
 import {
   verifyAdminCredentials,
   createSessionToken,
   setAdminSessionCookie,
 } from "@/lib/admin-auth";
+import { prisma } from "@/lib/prisma";
 import { apiError } from "@/lib/api-response";
 
 const loginSchema = z.object({
@@ -27,7 +29,26 @@ export async function POST(request: Request) {
     }
 
     const { email, password } = parsed.data;
-    if (!verifyAdminCredentials(email, password)) {
+    let isValid = verifyAdminCredentials(email, password);
+
+    if (!isValid) {
+      const admin = await prisma.admin.findUnique({
+        where: { email: email.trim().toLowerCase() },
+      });
+      if (admin && admin.isActive) {
+        isValid = await bcrypt.compare(password, admin.passwordHash);
+        if (isValid) {
+          await prisma.admin
+            .update({
+              where: { id: admin.id },
+              data: { lastLoginAt: new Date() },
+            })
+            .catch(() => {});
+        }
+      }
+    }
+
+    if (!isValid) {
       return apiError(
         "Invalid Admin ID or password.",
         "UNAUTHORIZED",

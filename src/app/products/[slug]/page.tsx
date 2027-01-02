@@ -1,24 +1,21 @@
-"use client";
-
-import { use } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { 
-  ChevronRight, 
-  ArrowLeft, 
-  Phone, 
-  MessageCircle, 
-  Layers, 
-  ShieldCheck, 
+import {
+  ChevronRight,
+  ArrowLeft,
+  Layers,
+  ShieldCheck,
   FileCheck2,
-  CheckCircle2
+  CheckCircle2,
 } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp, WhatsAppIcon } from "@/components/shared/FloatingWhatsApp";
-import { INITIAL_PRODUCTS } from "@/data/catalogue";
+import { getManagedProductBySlug } from "@/lib/product-store";
+
+export const dynamic = "force-dynamic";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -29,17 +26,21 @@ const BRAND_COLORS: Record<string, string> = {
   "3M": "#FF0000",
   "Esdee Paints": "#E11D48",
   Greenovoc: "#10B981",
+  "PPG Asian Paints": "#0072CE",
+  "Asian Paints PPG": "#E1251B",
+  Sigma: "#0B3B6E",
 };
 
-export default function ProductDetailPage({ params }: PageProps) {
-  const resolvedParams = use(params);
-  const product = INITIAL_PRODUCTS.find((p) => p.slug === resolvedParams.slug);
+export default async function ProductDetailPage({ params }: PageProps) {
+  const { slug } = await params;
+  const product = await getManagedProductBySlug(slug);
 
   if (!product) {
     notFound();
   }
 
   const brandColor = BRAND_COLORS[product.brand] || "#17479E";
+  const specEntries = Object.entries(product.specs || {});
 
   return (
     <div className="min-h-screen flex flex-col bg-tcg-dotted text-[#0D0E14]">
@@ -48,12 +49,16 @@ export default function ProductDetailPage({ params }: PageProps) {
 
       {/* Breadcrumb Bar */}
       <div className="bg-tcg-dotted text-[#0D0E14] border-t border-[#E6E4DF] py-6 px-4 border-b border-[#262626]">
-        <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-gray-400">
-          <Link href="/" className="hover:text-[#532C8C] transition">Home</Link>
+        <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-gray-500">
+          <Link href="/" className="hover:text-[#532C8C] transition">
+            Home
+          </Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <Link href="/products" className="hover:text-[#532C8C] transition">Products</Link>
+          <Link href="/products" className="hover:text-[#532C8C] transition">
+            Products
+          </Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-gray-300">{product.category}</span>
+          <span className="text-gray-700">{product.category}</span>
           <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-[#532C8C] font-semibold truncate max-w-[200px] sm:max-w-none">
             {product.name}
@@ -85,13 +90,19 @@ export default function ProductDetailPage({ params }: PageProps) {
               >
                 {product.brand}
               </span>
+              {product.sku && (
+                <span className="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-white/90 text-gray-700 text-[11px] font-mono font-bold shadow-sm">
+                  {product.sku}
+                </span>
+              )}
               <Image
                 src={product.image}
                 alt={product.name}
                 width={360}
                 height={320}
                 unoptimized
-                className="object-contain max-h-72 w-auto drop-shadow-md"
+                style={{ width: "auto", height: "auto" }}
+                className="object-contain max-h-72 max-w-full drop-shadow-md"
                 priority
               />
             </div>
@@ -101,38 +112,52 @@ export default function ProductDetailPage({ params }: PageProps) {
                 <ShieldCheck className="w-4 h-4 text-[#532C8C]" />
                 Genuine Certified Product
               </div>
-              <p>Direct supply from authorized manufacturer/distributor channels with complete batch traceability.</p>
+              <p>
+                Direct supply from authorized manufacturer/distributor channels with complete batch traceability.
+              </p>
             </div>
           </div>
 
           {/* Right Column: Information & Enquiries */}
           <div className="lg:col-span-7 space-y-8">
             <div className="space-y-3">
-              <span className="text-xs font-bold text-[#532C8C] uppercase tracking-wider">
-                {product.category}
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold text-[#532C8C] uppercase tracking-wider">
+                  {product.category}
+                </span>
+                {product.stockStatus && (
+                  <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#F5F0FC] text-[#532C8C] font-semibold">
+                    {product.stockStatus}
+                  </span>
+                )}
+              </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0D0E14]">
                 {product.name}
               </h1>
+              {product.subtitle && (
+                <p className="text-sm font-semibold text-[#525563]">
+                  {product.subtitle}
+                </p>
+              )}
               <p className="text-sm text-[#555555] leading-relaxed">
-                {product.shortDescription}
+                {product.description || product.shortDescription}
               </p>
             </div>
 
             {/* Strict Business Model Banner: No Public Price */}
-            <div className="p-5 rounded-xl bg-tcg-dotted text-[#0D0E14] border-t border-[#E6E4DF] space-y-4 border-l-4 border-[#532C8C]">
+            <div className="p-5 rounded-xl bg-white border border-[#E6E4DF] space-y-4 border-l-4 border-l-[#532C8C] shadow-sm">
               <div className="flex justify-between items-center">
                 <div>
-                  <span className="text-xs text-gray-400">Pricing Policy</span>
+                  <span className="text-xs text-gray-500">Pricing Policy</span>
                   <div className="text-lg font-bold text-[#532C8C]">
-                    Wholesale & Retail Quotation Only
+                    Wholesale &amp; Retail Quotation Only
                   </div>
                 </div>
-                <span className="text-[11px] px-2.5 py-1 rounded bg-[#222222] text-gray-300 font-medium">
+                <span className="text-[11px] px-2.5 py-1 rounded bg-[#222222] text-gray-100 font-medium">
                   Enquiry Driven
                 </span>
               </div>
-              <p className="text-xs text-gray-300">
+              <p className="text-xs text-gray-600">
                 To obtain competitive volume rates, trade discounts, or workshop bulk supply pricing, please submit a quotation request.
               </p>
 
@@ -156,43 +181,52 @@ export default function ProductDetailPage({ params }: PageProps) {
             </div>
 
             {/* Technical Specifications */}
-            <div className="space-y-4">
-              <h3 className="text-lg font-bold text-[#0D0E14] pb-2 border-b border-gray-200 flex items-center gap-2">
-                <FileCheck2 className="w-5 h-5 text-[#532C8C]" />
-                Technical Specifications
-              </h3>
-              <div className="rounded-xl border border-[#E5E5E5] overflow-hidden">
-                <table className="w-full text-left text-xs">
-                  <tbody className="divide-y divide-gray-100">
-                    {Object.entries(product.specs).map(([label, val], idx) => (
-                      <tr key={label} className={idx % 2 === 0 ? "bg-[#F9F9F9]" : "bg-white"}>
-                        <td className="p-3 font-semibold text-gray-700 w-1/3">{label}</td>
-                        <td className="p-3 text-gray-600">{val}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+            {specEntries.length > 0 && (
+              <div className="space-y-4">
+                <h3 className="text-lg font-bold text-[#0D0E14] pb-2 border-b border-gray-200 flex items-center gap-2">
+                  <FileCheck2 className="w-5 h-5 text-[#532C8C]" />
+                  Technical Specifications
+                </h3>
+                <div className="rounded-xl border border-[#E5E5E5] overflow-hidden">
+                  <table className="w-full text-left text-xs">
+                    <tbody className="divide-y divide-gray-100">
+                      {specEntries.map(([label, val], idx) => (
+                        <tr
+                          key={label}
+                          className={idx % 2 === 0 ? "bg-[#F9F9F9]" : "bg-white"}
+                        >
+                          <td className="p-3 font-semibold text-gray-700 w-1/3">
+                            {label}
+                          </td>
+                          <td className="p-3 text-gray-600">{val}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Applications */}
-            <div className="space-y-3">
-              <h3 className="text-lg font-bold text-[#0D0E14] pb-2 border-b border-gray-200 flex items-center gap-2">
-                <Layers className="w-5 h-5 text-[#532C8C]" />
-                Recommended Applications
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {product.applications.map((app) => (
-                  <span
-                    key={app}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3F3F3] border border-[#E5E5E5] text-xs text-gray-800 font-medium"
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#532C8C]" />
-                    {app}
-                  </span>
-                ))}
+            {product.applications.length > 0 && (
+              <div className="space-y-3">
+                <h3 className="text-lg font-bold text-[#0D0E14] pb-2 border-b border-gray-200 flex items-center gap-2">
+                  <Layers className="w-5 h-5 text-[#532C8C]" />
+                  Recommended Applications
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {product.applications.map((app) => (
+                    <span
+                      key={app}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3F3F3] border border-[#E5E5E5] text-xs text-gray-800 font-medium"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#532C8C]" />
+                      {app}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </main>

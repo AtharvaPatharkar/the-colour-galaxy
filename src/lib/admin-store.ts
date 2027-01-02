@@ -1,6 +1,10 @@
-import fs from "fs/promises";
-import path from "path";
-import crypto from "crypto";
+import {
+  EnquiryStatus as PrismaEnquiryStatus,
+  EnquiryType,
+  Prisma,
+  StorageProvider,
+} from "@prisma/client";
+import { prisma } from "@/lib/prisma";
 import { INITIAL_PRODUCTS } from "@/data/catalogue";
 
 export type EnquirySource = "quote" | "contact" | "colour-matching";
@@ -50,10 +54,6 @@ export interface AdminGalleryItem {
   updatedAt: string;
 }
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const ENQUIRIES_FILE = path.join(DATA_DIR, "enquiries.json");
-const GALLERY_FILE = path.join(DATA_DIR, "gallery.json");
-
 const DEFAULT_GALLERY_PRODUCT_IDS = [
   "p-08",
   "p-12",
@@ -66,136 +66,348 @@ const DEFAULT_GALLERY_PRODUCT_IDS = [
   "p-06",
 ];
 
-function buildDefaultGalleryItems(): AdminGalleryItem[] {
-  const now = new Date().toISOString();
-  return DEFAULT_GALLERY_PRODUCT_IDS.map((id) =>
-    INITIAL_PRODUCTS.find((p) => p.id === id)
-  )
-    .filter((p): p is (typeof INITIAL_PRODUCTS)[number] => Boolean(p))
-    .map((p) => ({
-      id: `seed-${p.id}`,
-      title: p.name,
-      description: p.shortDescription,
-      category: p.category,
-      brand: p.brand,
-      imageUrl: p.image,
-      fileId: null,
-      storageProvider: "local" as const,
-      productSlug: p.slug,
-      createdAt: now,
-      updatedAt: now,
-    }));
+function mapSourceToEnquiryType(source: EnquirySource): EnquiryType {
+  if (source === "contact") return EnquiryType.CONTACT;
+  if (source === "colour-matching") return EnquiryType.COLOUR_MATCHING;
+  return EnquiryType.QUOTE;
 }
 
-async function ensureDataDir(): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-}
-
-async function writeJsonAtomic(filePath: string, data: unknown): Promise<void> {
-  await ensureDataDir();
-  const tempPath = `${filePath}.${crypto.randomBytes(6).toString("hex")}.tmp`;
-  await fs.writeFile(tempPath, JSON.stringify(data, null, 2), "utf8");
-  await fs.rename(tempPath, filePath);
-}
-
-async function readJsonFile<T>(filePath: string, fallback: () => T): Promise<T> {
-  try {
-    const raw = await fs.readFile(filePath, "utf8");
-    return JSON.parse(raw) as T;
-  } catch (err) {
-    const code = (err as NodeJS.ErrnoException).code;
-    if (code === "ENOENT") {
-      const initial = fallback();
-      await writeJsonAtomic(filePath, initial);
-      return initial;
-    }
-    throw err;
+function mapEnquiryTypeToSource(
+  type: EnquiryType,
+  rawSource: string
+): EnquirySource {
+  if (
+    rawSource === "quote" ||
+    rawSource === "contact" ||
+    rawSource === "colour-matching"
+  ) {
+    return rawSource;
   }
+  if (type === EnquiryType.CONTACT) return "contact";
+  if (type === EnquiryType.COLOUR_MATCHING) return "colour-matching";
+  return "quote";
 }
 
-// ---------- ENQUIRIES ----------
+interface EnquiryItemMeta {
+  category?: string;
+  isBulk?: boolean;
+  vehicle?: string;
+  shadeCode?: string;
+  quantity?: string;
+}
+
+function parseItemMeta(raw: string | null | undefined): EnquiryItemMeta {
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") return parsed as EnquiryItemMeta;
+  } catch {
+    // ignore non-JSON notes
+  }
+  return {};
+}
+
+type PrismaEnquiryWithRelations = Prisma.EnquiryGetPayload<{
+  include: { customer: true; items: true };
+}>;
+
+function mapPrismaEnquiry(row: PrismaEnquiryWithRelations): EnquiryRecord {
+  const firstItem = row.items[0];
+  const meta = parseItemMeta(firstItem?.notes);
+
+  return {
+    id: row.id,
+    source: mapEnquiryTypeToSource(row.enquiryType, row.source),
+    name: row.customer.name,
+    mobile: row.customer.mobile,
+    email: row.customer.email || "",
+    company: row.customer.companyName || "",
+    city: row.customer.city || "",
+    category: meta.category || "",
+    product: firstItem?.productNameSnapshot || "",
+    subject: row.subject || "",
+    message: row.message || "",
+    isBulk: Boolean(meta.isBulk),
+    vehicle: meta.vehicle || "",
+    shadeCode: meta.shadeCode || "",
+    quantity: meta.quantity || "",
+    status: row.status as EnquiryStatus,
+    internalNotes: row.internalNotes || "",
+    createdAt: row.createdAt.toISOString(),
+    updatedAt: row.updatedAt.toISOString(),
+  };
+}
+
+// ---------- ENQUIRIES (POSTGRESQL) ----------
 
 export async function listEnquiries(): Promise<EnquiryRecord[]> {
-  const items = await readJsonFile<EnquiryRecord[]>(ENQUIRIES_FILE, () => []);
-  return items.sort(
-    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-  );
+  const rows = await prisma.enquiry.findMany({
+    include: { customer: true, items: true },
+    orderBy: { createdAt: "desc" },
+  });
+  return rows.map(mapPrismaEnquiry);
 }
 
 export async function createEnquiry(
-  input: Omit<EnquiryRecord, "id" | "status" | "internalNotes" | "createdAt" | "updatedAt">
+  input: Omit<
+    EnquiryRecord,
+    "id" | "status" | "internalNotes" | "createdAt" | "updatedAt"
+  >
 ): Promise<EnquiryRecord> {
-  const items = await readJsonFile<EnquiryRecord[]>(ENQUIRIES_FILE, () => []);
-  const now = new Date().toISOString();
-  const record: EnquiryRecord = {
-    ...input,
-    id: crypto.randomUUID(),
-    status: "NEW",
-    internalNotes: "",
-    createdAt: now,
-    updatedAt: now,
+  let customer = await prisma.customer.findFirst({
+    where: { mobile: input.mobile },
+  });
+
+  if (customer) {
+    customer = await prisma.customer.update({
+      where: { id: customer.id },
+      data: {
+        name: input.name,
+        email: input.email || customer.email,
+        companyName: input.company || customer.companyName,
+        city: input.city || customer.city,
+      },
+    });
+  } else {
+    customer = await prisma.customer.create({
+      data: {
+        name: input.name.slice(0, 150),
+        mobile: input.mobile.slice(0, 20),
+        email: input.email ? input.email.slice(0, 255) : null,
+        companyName: input.company ? input.company.slice(0, 180) : null,
+        city: input.city ? input.city.slice(0, 100) : null,
+      },
+    });
+  }
+
+  const meta: EnquiryItemMeta = {
+    category: input.category,
+    isBulk: input.isBulk,
+    vehicle: input.vehicle,
+    shadeCode: input.shadeCode,
+    quantity: input.quantity,
   };
-  items.unshift(record);
-  await writeJsonAtomic(ENQUIRIES_FILE, items);
-  return record;
+
+  const created = await prisma.enquiry.create({
+    data: {
+      customerId: customer.id,
+      enquiryType: mapSourceToEnquiryType(input.source),
+      subject: input.subject ? input.subject.slice(0, 200) : null,
+      message: input.message || null,
+      source: input.source,
+      status: PrismaEnquiryStatus.NEW,
+      internalNotes: "",
+      items: {
+        create: {
+          productNameSnapshot: (input.product || input.category || "General").slice(
+            0,
+            200
+          ),
+          notes: JSON.stringify(meta),
+        },
+      },
+    },
+    include: { customer: true, items: true },
+  });
+
+  return mapPrismaEnquiry(created);
 }
 
 export async function updateEnquiry(
   id: string,
   patch: { status?: EnquiryStatus; internalNotes?: string }
 ): Promise<EnquiryRecord | null> {
-  const items = await readJsonFile<EnquiryRecord[]>(ENQUIRIES_FILE, () => []);
-  const index = items.findIndex((item) => item.id === id);
-  if (index === -1) return null;
+  const existing = await prisma.enquiry.findUnique({ where: { id } });
+  if (!existing) return null;
 
-  const updated: EnquiryRecord = {
-    ...items[index],
-    ...(patch.status !== undefined ? { status: patch.status } : {}),
-    ...(patch.internalNotes !== undefined
-      ? { internalNotes: patch.internalNotes }
-      : {}),
-    updatedAt: new Date().toISOString(),
-  };
-  items[index] = updated;
-  await writeJsonAtomic(ENQUIRIES_FILE, items);
-  return updated;
+  const updated = await prisma.enquiry.update({
+    where: { id },
+    data: {
+      ...(patch.status !== undefined
+        ? { status: patch.status as PrismaEnquiryStatus }
+        : {}),
+      ...(patch.internalNotes !== undefined
+        ? { internalNotes: patch.internalNotes }
+        : {}),
+      ...(patch.status === "CONTACTED" && !existing.contactedAt
+        ? { contactedAt: new Date() }
+        : {}),
+      ...(patch.status === "CONVERTED" && !existing.convertedAt
+        ? { convertedAt: new Date() }
+        : {}),
+    },
+    include: { customer: true, items: true },
+  });
+
+  return mapPrismaEnquiry(updated);
 }
 
 export async function deleteEnquiry(id: string): Promise<boolean> {
-  const items = await readJsonFile<EnquiryRecord[]>(ENQUIRIES_FILE, () => []);
-  const next = items.filter((item) => item.id !== id);
-  if (next.length === items.length) return false;
-  await writeJsonAtomic(ENQUIRIES_FILE, next);
+  const existing = await prisma.enquiry.findUnique({ where: { id } });
+  if (!existing) return false;
+  await prisma.enquiry.delete({ where: { id } });
   return true;
 }
 
-// ---------- GALLERY ITEMS ----------
+// ---------- GALLERY ITEMS (POSTGRESQL) ----------
+
+interface GalleryMeta {
+  brand?: string;
+  productSlug?: string | null;
+}
+
+function parseGalleryMeta(raw: string | null | undefined): GalleryMeta {
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") return parsed as GalleryMeta;
+  } catch {
+    // ignore
+  }
+  return {};
+}
+
+type PrismaGalleryWithMedia = Prisma.GalleryItemGetPayload<{
+  include: { mediaAsset: true };
+}>;
+
+function mapPrismaGalleryItem(row: PrismaGalleryWithMedia): AdminGalleryItem {
+  const meta = parseGalleryMeta(row.altText);
+  const imageUrl = row.mediaAsset.publicUrl || "";
+  let storageProvider: GalleryStorageProvider = "url";
+  if (row.mediaAsset.storageProvider === StorageProvider.IMAGEKIT) {
+    storageProvider = "imagekit";
+  } else if (imageUrl.startsWith("/uploads/") || imageUrl.startsWith("/assets/")) {
+    storageProvider = "local";
+  }
+
+  return {
+    id: row.id,
+    title: row.title || "",
+    description: row.description || "",
+    category: row.category || "Products",
+    brand: meta.brand || "",
+    imageUrl,
+    fileId:
+      row.mediaAsset.storageProvider === StorageProvider.IMAGEKIT
+        ? row.mediaAsset.storageKey
+        : null,
+    storageProvider,
+    productSlug: meta.productSlug ?? null,
+    createdAt: row.createdAt.toISOString(),
+    updatedAt: row.updatedAt.toISOString(),
+  };
+}
+
+const globalForGallerySeed = globalThis as unknown as {
+  tcgGallerySeedPromise?: Promise<void>;
+};
+
+async function seedDefaultGallery(): Promise<void> {
+  const count = await prisma.galleryItem.count();
+  if (count > 0) return;
+
+  const products = DEFAULT_GALLERY_PRODUCT_IDS.map((id) =>
+    INITIAL_PRODUCTS.find((p) => p.id === id)
+  ).filter((p): p is (typeof INITIAL_PRODUCTS)[number] => Boolean(p));
+
+  for (let i = 0; i < products.length; i++) {
+    const p = products[i];
+    await prisma.galleryItem.create({
+      data: {
+        title: p.name,
+        description: p.shortDescription,
+        category: p.category,
+        altText: JSON.stringify({ brand: p.brand, productSlug: p.slug }),
+        sortOrder: i,
+        isActive: true,
+        mediaAsset: {
+          create: {
+            fileName: p.image.split("/").pop() || `${p.slug}.png`,
+            originalFileName: p.image.split("/").pop() || `${p.slug}.png`,
+            fileType: "image/png",
+            fileSize: BigInt(0),
+            storageProvider: StorageProvider.OTHER,
+            storageKey: p.image,
+            publicUrl: p.image,
+            altText: p.name,
+            isPublic: true,
+          },
+        },
+      },
+    });
+  }
+}
+
+async function ensureSeededGallery(): Promise<void> {
+  if (!globalForGallerySeed.tcgGallerySeedPromise) {
+    globalForGallerySeed.tcgGallerySeedPromise = seedDefaultGallery().catch(
+      (err) => {
+        globalForGallerySeed.tcgGallerySeedPromise = undefined;
+        throw err;
+      }
+    );
+  }
+  await globalForGallerySeed.tcgGallerySeedPromise;
+}
 
 export async function listGalleryItems(): Promise<AdminGalleryItem[]> {
-  return readJsonFile<AdminGalleryItem[]>(GALLERY_FILE, buildDefaultGalleryItems);
+  await ensureSeededGallery();
+  const rows = await prisma.galleryItem.findMany({
+    where: { isActive: true },
+    include: { mediaAsset: true },
+    orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
+  });
+  return rows.map(mapPrismaGalleryItem);
 }
 
 export async function getGalleryItemById(
   id: string
 ): Promise<AdminGalleryItem | null> {
-  const items = await listGalleryItems();
-  return items.find((item) => item.id === id) ?? null;
+  await ensureSeededGallery();
+  const row = await prisma.galleryItem.findUnique({
+    where: { id },
+    include: { mediaAsset: true },
+  });
+  return row ? mapPrismaGalleryItem(row) : null;
 }
 
 export async function createGalleryItem(
   input: Omit<AdminGalleryItem, "id" | "createdAt" | "updatedAt">
 ): Promise<AdminGalleryItem> {
-  const items = await listGalleryItems();
-  const now = new Date().toISOString();
-  const record: AdminGalleryItem = {
-    ...input,
-    id: crypto.randomUUID(),
-    createdAt: now,
-    updatedAt: now,
-  };
-  items.unshift(record);
-  await writeJsonAtomic(GALLERY_FILE, items);
-  return record;
+  await ensureSeededGallery();
+  const created = await prisma.galleryItem.create({
+    data: {
+      title: input.title.slice(0, 200),
+      description: input.description,
+      category: input.category.slice(0, 100) || "Products",
+      altText: JSON.stringify({
+        brand: input.brand,
+        productSlug: input.productSlug,
+      }),
+      sortOrder: -1,
+      isActive: true,
+      mediaAsset: {
+        create: {
+          fileName: input.imageUrl.split("/").pop() || "gallery-image.png",
+          originalFileName: input.imageUrl.split("/").pop() || "gallery-image.png",
+          fileType: "image/png",
+          fileSize: BigInt(0),
+          storageProvider:
+            input.storageProvider === "imagekit"
+              ? StorageProvider.IMAGEKIT
+              : StorageProvider.OTHER,
+          storageKey: input.fileId || input.imageUrl,
+          publicUrl: input.imageUrl,
+          altText: input.title.slice(0, 255),
+          isPublic: true,
+        },
+      },
+    },
+    include: { mediaAsset: true },
+  });
+
+  return mapPrismaGalleryItem(created);
 }
 
 export async function updateGalleryItem(
@@ -214,25 +426,75 @@ export async function updateGalleryItem(
     >
   >
 ): Promise<AdminGalleryItem | null> {
-  const items = await listGalleryItems();
-  const index = items.findIndex((item) => item.id === id);
-  if (index === -1) return null;
+  await ensureSeededGallery();
+  const existing = await prisma.galleryItem.findUnique({
+    where: { id },
+    include: { mediaAsset: true },
+  });
+  if (!existing) return null;
 
-  const updated: AdminGalleryItem = {
-    ...items[index],
-    ...patch,
-    updatedAt: new Date().toISOString(),
+  const existingMapped = mapPrismaGalleryItem(existing);
+
+  if (
+    patch.imageUrl !== undefined ||
+    patch.fileId !== undefined ||
+    patch.storageProvider !== undefined
+  ) {
+    const nextUrl = patch.imageUrl ?? existingMapped.imageUrl;
+    const nextProvider = patch.storageProvider ?? existingMapped.storageProvider;
+    const nextFileId =
+      patch.fileId !== undefined ? patch.fileId : existingMapped.fileId;
+
+    await prisma.mediaAsset.update({
+      where: { id: existing.mediaAssetId },
+      data: {
+        publicUrl: nextUrl,
+        storageKey: nextFileId || nextUrl,
+        storageProvider:
+          nextProvider === "imagekit"
+            ? StorageProvider.IMAGEKIT
+            : StorageProvider.OTHER,
+        fileName: nextUrl ? nextUrl.split("/").pop() || "image.png" : "removed",
+      },
+    });
+  }
+
+  const nextMeta: GalleryMeta = {
+    brand: patch.brand !== undefined ? patch.brand : existingMapped.brand,
+    productSlug:
+      patch.productSlug !== undefined
+        ? patch.productSlug
+        : existingMapped.productSlug,
   };
-  items[index] = updated;
-  await writeJsonAtomic(GALLERY_FILE, items);
-  return updated;
+
+  const updated = await prisma.galleryItem.update({
+    where: { id },
+    data: {
+      ...(patch.title !== undefined ? { title: patch.title.slice(0, 200) } : {}),
+      ...(patch.description !== undefined
+        ? { description: patch.description }
+        : {}),
+      ...(patch.category !== undefined
+        ? { category: patch.category.slice(0, 100) }
+        : {}),
+      altText: JSON.stringify(nextMeta),
+    },
+    include: { mediaAsset: true },
+  });
+
+  return mapPrismaGalleryItem(updated);
 }
 
-export async function deleteGalleryItem(id: string): Promise<AdminGalleryItem | null> {
-  const items = await listGalleryItems();
-  const target = items.find((item) => item.id === id);
-  if (!target) return null;
-  const next = items.filter((item) => item.id !== id);
-  await writeJsonAtomic(GALLERY_FILE, next);
-  return target;
+export async function deleteGalleryItem(
+  id: string
+): Promise<AdminGalleryItem | null> {
+  await ensureSeededGallery();
+  const existing = await prisma.galleryItem.findUnique({
+    where: { id },
+    include: { mediaAsset: true },
+  });
+  if (!existing) return null;
+  const mapped = mapPrismaGalleryItem(existing);
+  await prisma.galleryItem.delete({ where: { id } });
+  return mapped;
 }

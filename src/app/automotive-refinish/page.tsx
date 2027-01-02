@@ -7,15 +7,19 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { ProductCard } from "@/components/catalogue/ProductCard";
 import { InteractiveTiltCard } from "@/components/home/InteractiveTiltCard";
-import { INITIAL_PRODUCTS } from "@/data/catalogue";
+import { listManagedProducts } from "@/lib/product-store";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Automotive Refinish Systems | The Colour Galaxy | Pune",
   description: "Body fillers, 2K surfacers, thinners, and crash repair refinishing solutions in Pimpri-Chinchwad, Pune.",
 };
 
-export default function AutomotiveRefinishPage() {
-  const products = INITIAL_PRODUCTS.filter((p) => p.category === "Automotive Refinish" || p.category === "Automotive Paints");
+export default async function AutomotiveRefinishPage() {
+  const products = await listManagedProducts({
+    categories: ["Automotive Refinish", "Automotive Paints"],
+  });
 
   const pillars = [
     {

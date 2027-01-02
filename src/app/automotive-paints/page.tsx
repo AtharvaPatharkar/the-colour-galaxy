@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { ChevronRight, ArrowRight, Layers, ShieldCheck, CheckCircle2, Download, Car, Zap } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
@@ -7,15 +7,19 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { ProductCard } from "@/components/catalogue/ProductCard";
 import { InteractiveTiltCard } from "@/components/home/InteractiveTiltCard";
-import { INITIAL_PRODUCTS } from "@/data/catalogue";
+import { listManagedProducts } from "@/lib/product-store";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Automotive Paints | The Colour Galaxy | Pune",
   description: "High-solid 2K clearcoats, OEM automotive basecoats, primers, and polyurethane paints in Pimpri-Chinchwad, Pune.",
 };
 
-export default function AutomotivePaintsPage() {
-  const products = INITIAL_PRODUCTS.filter((p) => p.category === "Automotive Paints" || p.category === "Automotive Refinish");
+export default async function AutomotivePaintsPage() {
+  const products = await listManagedProducts({
+    categories: ["Automotive Paints", "Automotive Refinish"],
+  });
 
   const pillars = [
     {

@@ -3,25 +3,45 @@
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
-import { INITIAL_PRODUCTS } from "@/data/catalogue";
+import { INITIAL_PRODUCTS, ProductItem } from "@/data/catalogue";
 
 const BRAND_COLORS: Record<string, string> = {
   Norton: "#17428C",
   "3M": "#FF0000",
   "Esdee Paints": "#E11D48",
   Greenovoc: "#10B981",
+  "PPG Asian Paints": "#0072CE",
+  "Asian Paints PPG": "#E1251B",
+  Sigma: "#0B3B6E",
 };
 
 function CompareContent() {
   const searchParams = useSearchParams();
   const ids = searchParams.get("ids")?.split(",") || [];
-  const selectedProducts = INITIAL_PRODUCTS.filter((p) => ids.includes(p.id));
+  const [allProducts, setAllProducts] = useState<ProductItem[]>(INITIAL_PRODUCTS);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/products")
+      .then((res) => res.json())
+      .then((json) => {
+        if (active && json?.success && Array.isArray(json.data) && json.data.length > 0) {
+          setAllProducts(json.data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const selectedProducts = allProducts.filter((p) => ids.includes(p.id));
 
   // Collect all unique specification keys
   const specKeys = Array.from(

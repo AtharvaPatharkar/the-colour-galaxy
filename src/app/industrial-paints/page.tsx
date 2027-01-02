@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { ChevronRight, ArrowRight, Factory, ShieldCheck, CheckCircle2, Zap, Layers } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
@@ -7,15 +7,19 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { ProductCard } from "@/components/catalogue/ProductCard";
 import { InteractiveTiltCard } from "@/components/home/InteractiveTiltCard";
-import { INITIAL_PRODUCTS } from "@/data/catalogue";
+import { listManagedProducts } from "@/lib/product-store";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Industrial Paints & Protective Coatings | The Colour Galaxy | Pune",
   description: "High-build epoxy primers, polyurethane topcoats, pipeline coatings, and anti-corrosive industrial paints in Pune.",
 };
 
-export default function IndustrialPaintsPage() {
-  const products = INITIAL_PRODUCTS.filter((p) => p.category === "Industrial Paints");
+export default async function IndustrialPaintsPage() {
+  const products = await listManagedProducts({
+    category: "Industrial Paints",
+  });
 
   const pillars = [
     {

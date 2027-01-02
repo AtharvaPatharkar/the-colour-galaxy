@@ -1,6 +1,3 @@
-"use client";
-
-import { use, useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,7 +8,11 @@ import { SubpageHero } from "@/components/shared/SubpageHero";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { ProductCard } from "@/components/catalogue/ProductCard";
-import { BRANDS_LIST, INITIAL_PRODUCTS } from "@/data/catalogue";
+import { BrandSplashIntro } from "@/components/brands/BrandSplashIntro";
+import { BRANDS_LIST } from "@/data/catalogue";
+import { listManagedProducts } from "@/lib/product-store";
+
+export const dynamic = "force-dynamic";
 
 interface BrandPageProps {
   params: Promise<{ slug: string }>;
@@ -24,52 +25,20 @@ const BRAND_ACCENTS: Record<string, string> = {
   greenovoc: "#10B981",
 };
 
-export default function BrandDetailPage({ params }: BrandPageProps) {
-  const resolvedParams = use(params);
-  const brand = BRANDS_LIST.find((b) => b.slug === resolvedParams.slug);
-
-  const [showSplash, setShowSplash] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowSplash(false);
-    }, 850);
-    return () => clearTimeout(timer);
-  }, [resolvedParams.slug]);
+export default async function BrandDetailPage({ params }: BrandPageProps) {
+  const { slug } = await params;
+  const brand = BRANDS_LIST.find((b) => b.slug === slug);
 
   if (!brand) {
     notFound();
   }
 
   const brandColor = BRAND_ACCENTS[brand.slug] || "#17479E";
-  const brandProducts = INITIAL_PRODUCTS.filter(
-    (p) => p.brand.toLowerCase() === brand.name.toLowerCase()
-  );
+  const brandProducts = await listManagedProducts({ brandSlug: brand.slug });
 
   return (
     <div className="min-h-screen flex flex-col bg-tcg-dotted text-[#0D0E14]">
-      {/* Brand Intro Splash Animation */}
-      {showSplash && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#050B14] animate-brand-splash pointer-events-none">
-          <div className="flex flex-col items-center justify-center text-center px-6 animate-brand-logo-pop">
-            <div className="w-56 h-36 sm:w-72 sm:h-44 relative flex items-center justify-center bg-white rounded-3xl p-6 shadow-2xl mb-6">
-              <Image
-                src={brand.logo}
-                alt={`${brand.name} Logo`}
-                width={260}
-                height={120}
-                unoptimized
-                className="object-contain max-h-28 sm:max-h-32 w-auto"
-                priority
-              />
-            </div>
-            <h1 className="text-4xl sm:text-6xl font-black text-white tracking-tight">
-              {brand.name}
-            </h1>
-          </div>
-        </div>
-      )}
-
+      <BrandSplashIntro name={brand.name} logo={brand.logo} />
       <TopContactBar />
       <Header />
 
@@ -90,7 +59,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
           <ArrowLeft className="w-4 h-4" /> Back to Brand Directory
         </Link>
 
-        {/* Editorial Brand Header (Borderless) */}
+        {/* Editorial Brand Header */}
         <div className="pb-8 border-b border-neutral-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div className="flex items-center gap-6">
             <div className="w-28 h-20 relative flex items-center justify-center shrink-0">
@@ -100,7 +69,8 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
                 width={130}
                 height={55}
                 unoptimized
-                className="object-contain max-h-14 w-auto"
+                style={{ width: "auto", height: "auto" }}
+                className="object-contain max-h-14 max-w-full"
               />
             </div>
             <div>
@@ -162,7 +132,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
           )}
         </div>
 
-        {/* Brand Specific Quotation Strip (Borderless) */}
+        {/* Brand Specific Quotation Strip */}
         <div className="pt-10 border-t border-neutral-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
           <div>
             <h3 className="text-lg font-bold text-[#0D0E14]">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -102,10 +102,22 @@ const PRODUCT_BADGE_STYLES = [
 
 export default function HomePage() {
   const [comparedProducts, setComparedProducts] = useState<ProductItem[]>([]);
-  const [activeProductIdx, setActiveProductIdx] = useState(0);
-  const featuredProducts = INITIAL_PRODUCTS.slice(0, 6);
-  const activeProduct = featuredProducts[activeProductIdx] ?? featuredProducts[0];
-  const activeStyle = PRODUCT_BADGE_STYLES[activeProductIdx % PRODUCT_BADGE_STYLES.length];
+  const [marqueeProducts, setMarqueeProducts] = useState<ProductItem[]>(INITIAL_PRODUCTS);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/products")
+      .then((res) => res.json())
+      .then((json) => {
+        if (active && json?.success && Array.isArray(json.data) && json.data.length > 0) {
+          setMarqueeProducts(json.data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleToggleCompare = (product: ProductItem) => {
     setComparedProducts((prev) => {
@@ -233,7 +245,7 @@ export default function HomePage() {
           className="animate-tcg-marquee items-center gap-8 sm:gap-12"
           style={{ animationDuration: "65s" }}
         >
-          {[...INITIAL_PRODUCTS, ...INITIAL_PRODUCTS].map((product, idx) => (
+          {[...marqueeProducts, ...marqueeProducts].map((product, idx) => (
             <Link
               key={`${product.id}-${idx}`}
               href={`/products/${product.slug}`}
@@ -276,7 +288,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {BRANDS_LIST.map((b) => {
-              const count = INITIAL_PRODUCTS.filter(
+              const count = marqueeProducts.filter(
                 (p) => p.brand.toLowerCase() === b.name.toLowerCase()
               ).length;
               const accent =
@@ -362,6 +374,13 @@ export default function HomePage() {
           {CATEGORIES_LIST.map((cat, idx) => {
             const accents = ["#532C8C", "#0077C0", "#F36F21", "#E1251B", "#F7941D", "#1FA2E0"];
             const accent = accents[idx % accents.length];
+            const liveCount = marqueeProducts.filter(
+              (p) => p.category.toLowerCase() === cat.name.toLowerCase()
+            ).length;
+            const countLabel =
+              liveCount > 0
+                ? `${liveCount} ${liveCount === 1 ? "Product" : "Products"}`
+                : cat.count;
 
             return (
               <Link
@@ -397,7 +416,7 @@ export default function HomePage() {
 
                   <div className="flex items-center gap-4 shrink-0">
                     <span className="font-mono text-xs text-[#525563] group-hover:text-[#F36F21] font-semibold transition-colors">
-                      {cat.count}
+                      {countLabel}
                     </span>
                     <ArrowUpRight className="w-5 h-5 text-[#525563] group-hover:text-[#0D0E14] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                   </div>

@@ -14,17 +14,108 @@ import { SubpageHero } from "@/components/shared/SubpageHero";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { BrandSplashIntro } from "@/components/brands/BrandSplashIntro";
-import {
-  StructuredBrandData,
-  getStructuredBrandProductCount,
-} from "@/data/brand-pages";
+import { StructuredBrandData } from "@/data/brand-pages";
+import type { ManagedProduct } from "@/lib/product-store";
 
 interface StructuredBrandPageProps {
   brand: StructuredBrandData;
+  dbProducts?: ManagedProduct[];
 }
 
-export function StructuredBrandPage({ brand }: StructuredBrandPageProps) {
-  const totalProducts = getStructuredBrandProductCount(brand);
+interface DynamicCategoryGroup {
+  id: string;
+  title: string;
+  products: Array<{
+    id: string;
+    slug: string;
+    name: string;
+    subtitle?: string;
+    categoryLabel: string;
+    application?: string;
+    description?: string;
+    priorityBadge?: string;
+    image?: string;
+  }>;
+}
+
+function slugifyId(text: string): string {
+  return (
+    text
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "general"
+  );
+}
+
+export function StructuredBrandPage({
+  brand,
+  dbProducts = [],
+}: StructuredBrandPageProps) {
+  // Build category groups from live database products, preserving configured category order
+  const dynamicCategories: DynamicCategoryGroup[] = (() => {
+    if (dbProducts.length === 0) {
+      return brand.categories.map((cat) => ({
+        id: cat.id,
+        title: cat.title,
+        products: cat.products.map((p, idx) => ({
+          id: `${cat.id}-${idx}`,
+          slug: "",
+          name: p.name,
+          subtitle: p.subtitle,
+          categoryLabel: p.categoryLabel || cat.title,
+          application: p.application,
+          description: p.description,
+          priorityBadge: p.priorityBadge,
+        })),
+      }));
+    }
+
+    const groupMap = new Map<string, DynamicCategoryGroup>();
+    for (const templateCat of brand.categories) {
+      groupMap.set(templateCat.title.toLowerCase(), {
+        id: templateCat.id,
+        title: templateCat.title,
+        products: [],
+      });
+    }
+
+    for (const p of dbProducts) {
+      const catTitle = (p.subCategory || p.category || "General").trim();
+      const key = catTitle.toLowerCase();
+      if (!groupMap.has(key)) {
+        groupMap.set(key, {
+          id: slugifyId(catTitle),
+          title: catTitle,
+          products: [],
+        });
+      }
+
+      const group = groupMap.get(key)!;
+      group.products.push({
+        id: p.id,
+        slug: p.slug,
+        name: p.name,
+        subtitle: p.subtitle || p.specs?.Type || undefined,
+        categoryLabel: p.category,
+        application:
+          p.applications.length > 0
+            ? p.applications.join(", ")
+            : p.specs?.Application || undefined,
+        description: p.description || p.shortDescription || undefined,
+        priorityBadge:
+          p.priorityBadge || (p.isFeatured ? "Featured" : undefined),
+        image: p.image && p.image !== brand.logo ? p.image : undefined,
+      });
+    }
+
+    return Array.from(groupMap.values()).filter((g) => g.products.length > 0);
+  })();
+
+  const totalProducts = dynamicCategories.reduce(
+    (sum, cat) => sum + cat.products.length,
+    0
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-tcg-dotted text-[#0D0E14]">
@@ -62,7 +153,6 @@ export function StructuredBrandPage({ brand }: StructuredBrandPageProps) {
             <ArrowLeft className="w-4 h-4" /> Back to Brand Directory
           </Link>
 
-          {/* Website Hierarchy Path */}
           <div className="inline-flex flex-wrap items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[#E6E4DF] text-[11px] font-mono text-[#525563]">
             {brand.hierarchyPath.map((step, idx) => (
               <span key={step} className="inline-flex items-center gap-1.5">
@@ -91,7 +181,8 @@ export function StructuredBrandPage({ brand }: StructuredBrandPageProps) {
                 width={210}
                 height={56}
                 unoptimized
-                className="object-contain max-h-14 w-auto"
+                style={{ width: "auto", height: "auto" }}
+                className="object-contain max-h-14 max-w-full"
               />
             </div>
             <div>
@@ -113,8 +204,8 @@ export function StructuredBrandPage({ brand }: StructuredBrandPageProps) {
                 {brand.tagline}
               </p>
               <p className="text-xs font-mono text-[#525563] mt-2">
-                {brand.categories.length}{" "}
-                {brand.categories.length === 1 ? "Category" : "Categories"} ·{" "}
+                {dynamicCategories.length}{" "}
+                {dynamicCategories.length === 1 ? "Category" : "Categories"} ·{" "}
                 {totalProducts} {totalProducts === 1 ? "Product" : "Products"} ·
                 No public prices (enquiry only)
               </p>
@@ -133,7 +224,7 @@ export function StructuredBrandPage({ brand }: StructuredBrandPageProps) {
 
         {/* Category Jump Navigation */}
         <div className="flex flex-wrap gap-2.5">
-          {brand.categories.map((cat) => (
+          {dynamicCategories.map((cat) => (
             <a
               key={cat.id}
               href={`#${cat.id}`}
@@ -153,7 +244,7 @@ export function StructuredBrandPage({ brand }: StructuredBrandPageProps) {
 
         {/* Category Sections & Product Cards */}
         <div className="space-y-12">
-          {brand.categories.map((cat) => (
+          {dynamicCategories.map((cat) => (
             <section
               key={cat.id}
               id={cat.id}
@@ -182,7 +273,7 @@ export function StructuredBrandPage({ brand }: StructuredBrandPageProps) {
                   const isPriority = Boolean(product.priorityBadge);
                   return (
                     <div
-                      key={product.name}
+                      key={product.id}
                       className={`rounded-2xl bg-white border transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 flex flex-col justify-between overflow-hidden ${
                         isPriority
                           ? "md:col-span-2 lg:col-span-3 border-[#F36F21] shadow-md"
@@ -214,6 +305,20 @@ export function StructuredBrandPage({ brand }: StructuredBrandPageProps) {
                             </span>
                           </div>
 
+                          {product.image && (
+                            <div className="h-32 rounded-xl bg-[#FAF9F7] border border-[#E6E4DF] p-3 flex items-center justify-center">
+                              <Image
+                                src={product.image}
+                                alt={product.name}
+                                width={160}
+                                height={110}
+                                unoptimized
+                                style={{ width: "auto", height: "auto" }}
+                                className="object-contain max-h-24 max-w-full"
+                              />
+                            </div>
+                          )}
+
                           <div>
                             <h4
                               className={`font-display font-extrabold text-[#0D0E14] tracking-tight ${
@@ -222,7 +327,16 @@ export function StructuredBrandPage({ brand }: StructuredBrandPageProps) {
                                   : "text-lg"
                               }`}
                             >
-                              {product.name}
+                              {product.slug ? (
+                                <Link
+                                  href={`/products/${product.slug}`}
+                                  className="hover:underline"
+                                >
+                                  {product.name}
+                                </Link>
+                              ) : (
+                                product.name
+                              )}
                             </h4>
                             {product.subtitle && (
                               <p className="text-xs font-semibold text-[#525563] mt-1">

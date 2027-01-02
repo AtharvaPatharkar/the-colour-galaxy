@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { ChevronRight, ArrowRight, Layers, ShieldCheck, CheckCircle2, Disc, Zap } from "lucide-react";
 import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
@@ -7,15 +7,19 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { ProductCard } from "@/components/catalogue/ProductCard";
 import { InteractiveTiltCard } from "@/components/home/InteractiveTiltCard";
-import { INITIAL_PRODUCTS } from "@/data/catalogue";
+import { listManagedProducts } from "@/lib/product-store";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Abrasives & Sanding Products | The Colour Galaxy | Pune",
   description: "Norton and 3M sanding discs, dry sanding rolls, abrasive sheets, and foam interfaces in Pune.",
 };
 
-export default function AbrasivesSandingPage() {
-  const products = INITIAL_PRODUCTS.filter((p) => p.category === "Abrasives & Sanding");
+export default async function AbrasivesSandingPage() {
+  const products = await listManagedProducts({
+    category: "Abrasives & Sanding",
+  });
 
   const pillars = [
     {

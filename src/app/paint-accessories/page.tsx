@@ -6,13 +6,20 @@ import { SubpageHero } from "@/components/shared/SubpageHero";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { InteractiveTiltCard } from "@/components/home/InteractiveTiltCard";
+import { ProductCard } from "@/components/catalogue/ProductCard";
+import { listManagedProducts } from "@/lib/product-store";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Paint Accessories & Allied Consumables | The Colour Galaxy | Pune",
   description: "Masking tapes, paint strainers, mixing cups, spray gun accessories, and surface cleaners in Pune.",
 };
 
-export default function PaintAccessoriesPage() {
+export default async function PaintAccessoriesPage() {
+  const products = await listManagedProducts({
+    category: "Paint Accessories",
+  });
   const accessories = [
     { title: "High-Temperature Masking Tapes", desc: "Automotive automotive crepe tapes resistant to 120°C booth bake cycles with clean peel and zero adhesive residue." },
     { title: "Graduated Mixing Cups & Sticks", desc: "Solvent-resistant PP cups calibrated with 2:1, 4:1, and 5:1 volume scales for error-free hardener mixing." },
@@ -69,6 +76,34 @@ export default function PaintAccessoriesPage() {
             </Link>
           ))}
         </section>
+
+        {products.length > 0 && (
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-slate-200">
+              <div>
+                <span className="text-xs font-bold text-[#532C8C] tracking-widest uppercase block">
+                  Available Accessories
+                </span>
+                <h2 className="text-2xl font-extrabold text-[#0D0E14]">
+                  Paint Accessories &amp; Thinners
+                </h2>
+              </div>
+              <Link
+                href="/products?category=Paint+Accessories"
+                className="text-xs font-bold text-[#F36F21] hover:text-[#532C8C] flex items-center gap-1.5 transition group"
+              >
+                <span>View Full Catalogue</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {products.map((p) => (
+                <ProductCard key={p.id} product={p} />
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="p-8 rounded-2xl bg-tcg-dotted text-[#0D0E14] border-t border-[#E6E4DF] flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#532C8C]">
           <div>

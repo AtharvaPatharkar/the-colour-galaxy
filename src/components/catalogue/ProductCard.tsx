@@ -17,6 +17,9 @@ const BRAND_COLORS: Record<string, string> = {
   "3M": "#FF0000",
   "Esdee Paints": "#E11D48",
   Greenovoc: "#10B981",
+  "PPG Asian Paints": "#0072CE",
+  "Asian Paints PPG": "#E1251B",
+  Sigma: "#0B3B6E",
 };
 
 export function ProductCard({ product, isCompared, onToggleCompare, priority = false }: ProductCardProps) {
@@ -53,6 +56,7 @@ export function ProductCard({ product, isCompared, onToggleCompare, priority = f
             alt={product.name}
             width={240}
             height={160}
+            unoptimized
             sizes="240px"
             priority={priority}
             loading={priority ? undefined : "lazy"}

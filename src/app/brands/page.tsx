@@ -7,11 +7,14 @@ import { SubpageHero } from "@/components/shared/SubpageHero";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { InteractiveTiltCard } from "@/components/home/InteractiveTiltCard";
-import { BRANDS_LIST, INITIAL_PRODUCTS } from "@/data/catalogue";
+import { BRANDS_LIST } from "@/data/catalogue";
 import {
   STRUCTURED_BRAND_PAGES,
   getStructuredBrandProductCount,
 } from "@/data/brand-pages";
+import { listManagedProducts } from "@/lib/product-store";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Brand Directory | The Colour Galaxy | Pune",
@@ -19,7 +22,9 @@ export const metadata = {
     "Explore genuine paint, abrasive, and detailing products from 3M, Norton, Esdee Paints, Greenovoc, PPG Asian Paints, Asian Paints PPG, and Sigma.",
 };
 
-export default function BrandsPage() {
+export default async function BrandsPage() {
+  const dbProducts = await listManagedProducts();
+
   return (
     <div className="min-h-screen flex flex-col bg-tcg-dotted text-[#0D0E14]">
       <TopContactBar />
@@ -38,7 +43,9 @@ export default function BrandsPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full space-y-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {BRANDS_LIST.map((brand, idx) => {
-            const count = INITIAL_PRODUCTS.filter((p) => p.brand.toLowerCase() === brand.name.toLowerCase()).length;
+            const count = dbProducts.filter(
+              (p) => p.brand.toLowerCase() === brand.name.toLowerCase()
+            ).length;
             return (
               <Link
                 key={brand.slug}
@@ -64,7 +71,9 @@ export default function BrandsPage() {
                         alt={`${brand.name} Official Logo`}
                         width={170}
                         height={65}
-                        className="object-contain max-h-16 w-auto group-hover:scale-110 transition-transform duration-300 drop-shadow-sm"
+                        unoptimized
+                        style={{ width: "auto", height: "auto" }}
+                        className="object-contain max-h-16 max-w-full group-hover:scale-110 transition-transform duration-300 drop-shadow-sm"
                       />
                     </div>
 
@@ -84,7 +93,7 @@ export default function BrandsPage() {
                       </strong>
                     </div>
 
-                    <div className="w-full py-3 px-4 rounded-xl bg-[#F36F21] group-hover:bg-[#532C8C] text-[#532C8C] group-hover:text-white font-bold text-xs uppercase tracking-wider text-center block transition-all shadow-sm flex items-center justify-center gap-2 group-hover:shadow-lg group-hover:shadow-blue-600/20">
+                    <div className="w-full py-3 px-4 rounded-xl bg-[#F36F21] group-hover:bg-[#532C8C] text-white font-bold text-xs uppercase tracking-wider text-center transition-all shadow-sm flex items-center justify-center gap-2 group-hover:shadow-lg group-hover:shadow-blue-600/20">
                       <span>View {brand.name} Detail &amp; Products</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
                     </div>
@@ -95,7 +104,20 @@ export default function BrandsPage() {
           })}
 
           {STRUCTURED_BRAND_PAGES.map((brand, idx) => {
-            const count = getStructuredBrandProductCount(brand);
+            const dbCount = dbProducts.filter(
+              (p) => p.brand.toLowerCase() === brand.name.toLowerCase()
+            ).length;
+            const count = dbCount > 0 ? dbCount : getStructuredBrandProductCount(brand);
+            const categoryCount =
+              dbCount > 0
+                ? new Set(
+                    dbProducts
+                      .filter(
+                        (p) => p.brand.toLowerCase() === brand.name.toLowerCase()
+                      )
+                      .map((p) => p.subCategory || p.category)
+                  ).size
+                : brand.categories.length;
             return (
               <Link
                 key={brand.slug}
@@ -126,7 +148,8 @@ export default function BrandsPage() {
                         width={220}
                         height={60}
                         unoptimized
-                        className="object-contain max-h-16 w-auto group-hover:scale-110 transition-transform duration-300 drop-shadow-sm"
+                        style={{ width: "auto", height: "auto" }}
+                        className="object-contain max-h-16 max-w-full group-hover:scale-110 transition-transform duration-300 drop-shadow-sm"
                       />
                     </div>
 
@@ -145,14 +168,14 @@ export default function BrandsPage() {
                       </span>
                       <strong className="text-black font-extrabold">
                         {count} {count === 1 ? "Product" : "Products"} ·{" "}
-                        {brand.categories.length}{" "}
-                        {brand.categories.length === 1
+                        {categoryCount}{" "}
+                        {categoryCount === 1
                           ? "Category"
                           : "Categories"}
                       </strong>
                     </div>
 
-                    <div className="w-full py-3 px-4 rounded-xl bg-[#F36F21] group-hover:bg-[#532C8C] text-[#532C8C] group-hover:text-white font-bold text-xs uppercase tracking-wider text-center block transition-all shadow-sm flex items-center justify-center gap-2 group-hover:shadow-lg group-hover:shadow-blue-600/20">
+                    <div className="w-full py-3 px-4 rounded-xl bg-[#F36F21] group-hover:bg-[#532C8C] text-white font-bold text-xs uppercase tracking-wider text-center transition-all shadow-sm flex items-center justify-center gap-2 group-hover:shadow-lg group-hover:shadow-blue-600/20">
                       <span>View {brand.name} Detail &amp; Products</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
                     </div>

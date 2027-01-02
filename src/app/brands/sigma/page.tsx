@@ -1,14 +1,18 @@
 import { StructuredBrandPage } from "@/components/brands/StructuredBrandPage";
 import { getStructuredBrand } from "@/data/brand-pages";
+import { listManagedProducts } from "@/lib/product-store";
+
+export const dynamic = "force-dynamic";
 
 const brand = getStructuredBrand("sigma");
 
 export const metadata = {
-  title: "Sigma | Sub-brand under Asian Paints PPG | The Colour Galaxy",
+  title: "Sigma | Premium Protective Coatings | The Colour Galaxy",
   description:
-    "Explore Sigma premium protective coatings, a sub-brand under Asian Paints PPG, including Sigma 550 PU Paint and Sigma Epoxy MIO.",
+    "Explore Sigma PU Coatings (Sigma 550 PU Paint) and Epoxy Coatings (Sigma Epoxy MIO), a sub-brand under Asian Paints PPG.",
 };
 
-export default function SigmaPage() {
-  return <StructuredBrandPage brand={brand} />;
+export default async function SigmaPage() {
+  const dbProducts = await listManagedProducts({ brandSlug: "sigma" });
+  return <StructuredBrandPage brand={brand} dbProducts={dbProducts} />;
 }

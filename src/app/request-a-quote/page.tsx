@@ -68,9 +68,51 @@ export default function RequestAQuotePage() {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [quoteProducts, setQuoteProducts] =
+    useState<QuoteProductOption[]>(ALL_QUOTE_PRODUCTS);
   const [productSearch, setProductSearch] = useState("");
   const [productDropdownOpen, setProductDropdownOpen] = useState(false);
   const productPickerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/products")
+      .then((res) => res.json())
+      .then((json) => {
+        if (active && json?.success && Array.isArray(json.data) && json.data.length > 0) {
+          const mapped: QuoteProductOption[] = json.data.map(
+            (p: {
+              id: string;
+              name: string;
+              brand: string;
+              category: string;
+              subCategory?: string;
+            }) => ({
+              id: p.id,
+              name: p.name,
+              brand: p.brand,
+              category: p.subCategory || p.category,
+            })
+          );
+          setQuoteProducts(mapped);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const quoteCategories = useMemo(
+    () =>
+      Array.from(
+        new Set([
+          ...ALL_QUOTE_CATEGORIES,
+          ...quoteProducts.map((p) => p.category),
+        ])
+      ),
+    [quoteProducts]
+  );
 
   const [formData, setFormData] = useState({
     name: "",
@@ -131,7 +173,7 @@ export default function RequestAQuotePage() {
 
   const filteredProducts = useMemo(() => {
     const query = productSearch.trim().toLowerCase();
-    return ALL_QUOTE_PRODUCTS.filter((item) => {
+    return quoteProducts.filter((item) => {
       const matchesCategory =
         formData.category === "All Categories" ||
         item.category === formData.category;
@@ -142,7 +184,7 @@ export default function RequestAQuotePage() {
         item.category.toLowerCase().includes(query);
       return matchesCategory && matchesQuery;
     });
-  }, [formData.category, productSearch]);
+  }, [formData.category, productSearch, quoteProducts]);
 
   const handleSelectProduct = (item: QuoteProductOption) => {
     setProductSearch(item.name);
@@ -451,7 +493,7 @@ export default function RequestAQuotePage() {
                           className="w-full p-3 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#532C8C] bg-white transition"
                         >
                           <option value="All Categories">All Categories (Search All Products)</option>
-                          {ALL_QUOTE_CATEGORIES.map((categoryName) => (
+                          {quoteCategories.map((categoryName) => (
                             <option key={categoryName} value={categoryName}>
                               {categoryName}
                             </option>

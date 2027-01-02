@@ -23,19 +23,28 @@ import {
   FileText,
   Save,
   ImageOff,
+  Package,
+  BookOpen,
 } from "lucide-react";
 import { BrandLogo } from "@/components/shared/BrandLogo";
+import { ProductManager } from "@/components/admin/ProductManager";
+import { BlogManager } from "@/components/admin/BlogManager";
 import type {
   EnquiryRecord,
   EnquiryStatus,
   AdminGalleryItem,
 } from "@/lib/admin-store";
+import type { ManagedProduct } from "@/lib/product-store";
+import type { ManagedBlog } from "@/lib/blog-store";
 
 interface AdminDashboardProps {
   adminEmail: string;
   initialEnquiries: EnquiryRecord[];
   initialGallery: AdminGalleryItem[];
+  initialProducts: ManagedProduct[];
+  initialBlogs?: ManagedBlog[];
   imageKitConfigured: boolean;
+  defaultTab?: "products" | "blogs" | "enquiries" | "gallery";
 }
 
 const STATUS_OPTIONS: EnquiryStatus[] = [
@@ -74,14 +83,19 @@ export function AdminDashboard({
   adminEmail,
   initialEnquiries,
   initialGallery,
+  initialProducts,
+  initialBlogs = [],
   imageKitConfigured: initialIkConfigured,
+  defaultTab = "products",
 }: AdminDashboardProps) {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<"enquiries" | "gallery">(
-    "enquiries"
-  );
+  const [activeTab, setActiveTab] = useState<
+    "products" | "blogs" | "enquiries" | "gallery"
+  >(defaultTab);
   const [enquiries, setEnquiries] = useState<EnquiryRecord[]>(initialEnquiries);
   const [gallery, setGallery] = useState<AdminGalleryItem[]>(initialGallery);
+  const [products, setProducts] = useState<ManagedProduct[]>(initialProducts);
+  const [blogs, setBlogs] = useState<ManagedBlog[]>(initialBlogs);
   const [imageKitConfigured, setImageKitConfigured] =
     useState(initialIkConfigured);
 
@@ -132,20 +146,35 @@ export function AdminDashboard({
   const refreshAll = async () => {
     setRefreshing(true);
     try {
-      const [enqRes, galRes] = await Promise.all([
+      const [enqRes, galRes, prodRes, blogRes] = await Promise.all([
         fetch("/api/admin/enquiries"),
         fetch("/api/admin/gallery"),
+        fetch("/api/admin/products"),
+        fetch("/api/admin/blogs"),
       ]);
-      if (enqRes.status === 401 || galRes.status === 401) {
+      if (
+        enqRes.status === 401 ||
+        galRes.status === 401 ||
+        prodRes.status === 401 ||
+        blogRes.status === 401
+      ) {
         router.push("/admin/login");
         return;
       }
       const enqJson = await enqRes.json();
       const galJson = await galRes.json();
+      const prodJson = await prodRes.json();
+      const blogJson = await blogRes.json();
       if (enqJson.success) setEnquiries(enqJson.data);
       if (galJson.success) {
         setGallery(galJson.data.items);
         setImageKitConfigured(galJson.data.imageKitConfigured);
+      }
+      if (prodJson.success) {
+        setProducts(prodJson.data.items);
+      }
+      if (blogJson.success) {
+        setBlogs(blogJson.data);
       }
       showToast("success", "Data refreshed.");
     } catch {
@@ -425,25 +454,19 @@ export function AdminDashboard({
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <span
-              className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono font-bold border ${
-                imageKitConfigured
-                  ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                  : "bg-amber-50 text-amber-700 border-amber-200"
+            <button
+              type="button"
+              onClick={() => setActiveTab("blogs")}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                activeTab === "blogs"
+                  ? "bg-[#532C8C] text-white shadow-sm"
+                  : "border border-[#E6E4DF] bg-white hover:bg-[#FAF9F7] text-[#532C8C]"
               }`}
+              title="Manage Blog Articles"
             >
-              {imageKitConfigured ? (
-                <>
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  ImageKit Connected
-                </>
-              ) : (
-                <>
-                  <AlertTriangle className="w-3.5 h-3.5" />
-                  ImageKit Pending
-                </>
-              )}
-            </span>
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>Blog ({blogs.length})</span>
+            </button>
 
             <button
               type="button"
@@ -499,7 +522,27 @@ export function AdminDashboard({
         )}
 
         {/* KPI Cards */}
-        <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <section className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="p-5 rounded-2xl bg-white border border-[#E6E4DF] shadow-sm">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#532C8C]">
+              Total Products
+            </span>
+            <div className="font-display text-3xl font-extrabold text-[#532C8C] mt-1">
+              {products.length}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setActiveTab("blogs")}
+            className="p-5 rounded-2xl bg-white border border-[#E6E4DF] hover:border-[#532C8C] shadow-sm text-left transition cursor-pointer"
+          >
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#532C8C]">
+              Blog Articles
+            </span>
+            <div className="font-display text-3xl font-extrabold text-[#532C8C] mt-1">
+              {blogs.length}
+            </div>
+          </button>
           <div className="p-5 rounded-2xl bg-white border border-[#E6E4DF] shadow-sm">
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#525563]">
               Total Enquiries
@@ -518,17 +561,9 @@ export function AdminDashboard({
           </div>
           <div className="p-5 rounded-2xl bg-white border border-[#E6E4DF] shadow-sm">
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#F36F21]">
-              Product Quotes
-            </span>
-            <div className="font-display text-3xl font-extrabold text-[#F36F21] mt-1">
-              {quoteCount}
-            </div>
-          </div>
-          <div className="p-5 rounded-2xl bg-white border border-[#E6E4DF] shadow-sm">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#532C8C]">
               Gallery Images
             </span>
-            <div className="font-display text-3xl font-extrabold text-[#532C8C] mt-1">
+            <div className="font-display text-3xl font-extrabold text-[#F36F21] mt-1">
               {gallery.length}
             </div>
           </div>
@@ -536,6 +571,32 @@ export function AdminDashboard({
 
         {/* Navigation Tabs */}
         <div className="flex flex-wrap gap-2 border-b border-[#E6E4DF] pb-3">
+          <button
+            type="button"
+            onClick={() => setActiveTab("products")}
+            className={`px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider inline-flex items-center gap-2 transition cursor-pointer ${
+              activeTab === "products"
+                ? "bg-[#0077C0] text-white shadow-md"
+                : "bg-white border border-[#E6E4DF] text-[#525563] hover:text-[#0D0E14]"
+            }`}
+          >
+            <Package className="w-4 h-4" />
+            <span>Products &amp; Details ({products.length})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("blogs")}
+            className={`px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider inline-flex items-center gap-2 transition cursor-pointer ${
+              activeTab === "blogs"
+                ? "bg-[#532C8C] text-white shadow-md"
+                : "bg-white border border-[#E6E4DF] text-[#525563] hover:text-[#0D0E14]"
+            }`}
+          >
+            <BookOpen className="w-4 h-4" />
+            <span>Blog Articles ({blogs.length})</span>
+          </button>
+
           <button
             type="button"
             onClick={() => setActiveTab("enquiries")}
@@ -562,6 +623,24 @@ export function AdminDashboard({
             <span>Images &amp; Descriptions ({gallery.length})</span>
           </button>
         </div>
+
+        {/* TAB 0: PRODUCT DETAIL MANAGEMENT */}
+        {activeTab === "products" && (
+          <ProductManager
+            products={products}
+            onProductsChange={setProducts}
+            onToast={showToast}
+          />
+        )}
+
+        {/* TAB 1: BLOG MANAGEMENT */}
+        {activeTab === "blogs" && (
+          <BlogManager
+            blogs={blogs}
+            onBlogsChange={setBlogs}
+            onToast={showToast}
+          />
+        )}
 
         {/* TAB 1: CUSTOMER ENQUIRIES */}
         {activeTab === "enquiries" && (
@@ -817,23 +896,6 @@ export function AdminDashboard({
         {/* TAB 2: IMAGES & DESCRIPTIONS (IMAGEKIT) */}
         {activeTab === "gallery" && (
           <section className="space-y-8">
-            {!imageKitConfigured && (
-              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-3">
-                <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-                <div className="space-y-1">
-                  <strong className="block text-sm">
-                    ImageKit API keys are not added yet
-                  </strong>
-                  <p className="leading-relaxed">
-                    Once you paste <code className="font-mono bg-amber-100 px-1 rounded">IMAGEKIT_PUBLIC_KEY</code>,{" "}
-                    <code className="font-mono bg-amber-100 px-1 rounded">IMAGEKIT_PRIVATE_KEY</code>, and{" "}
-                    <code className="font-mono bg-amber-100 px-1 rounded">IMAGEKIT_URL_ENDPOINT</code> into{" "}
-                    <code className="font-mono bg-amber-100 px-1 rounded">.env.local</code> and restart the server, uploads and deletes will sync directly with ImageKit. For now, uploaded images save locally under <code className="font-mono bg-amber-100 px-1 rounded">public/uploads/</code>.
-                  </p>
-                </div>
-              </div>
-            )}
-
             {/* Add New Image Card */}
             <form
               onSubmit={handleAddGalleryItem}

@@ -170,7 +170,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   Request Official Quotation
                 </Link>
                 <a
-                  href={`https://wa.me/919876543210?text=Hello%20The%20Colour%20Galaxy,%20I%20am%20interested%20in%20${encodeURIComponent(product.name)}`}
+                  href={`https://wa.me/918956410826?text=Hello%20The%20Colour%20Galaxy,%20I%20am%20interested%20in%20${encodeURIComponent(product.name)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="py-3 px-5 rounded bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-1.5"

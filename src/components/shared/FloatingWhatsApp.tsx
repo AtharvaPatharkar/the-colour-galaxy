@@ -15,7 +15,7 @@ export function WhatsAppIcon({ className = "w-7 h-7" }: { className?: string }) 
 
 export function FloatingWhatsApp() {
   const whatsappUrl =
-    "https://wa.me/919876543210?text=Hello%20The%20Colour%20Galaxy,%20I%20would%20like%20to%20enquire%20about%20your%20products.";
+    "https://wa.me/918956410826?text=Hello%20The%20Colour%20Galaxy,%20I%20would%20like%20to%20enquire%20about%20your%20products.";
 
   return (
     <a

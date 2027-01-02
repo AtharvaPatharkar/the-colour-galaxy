@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
+import { Phone, Mail, MapPin, ArrowRight, Lock } from "lucide-react";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 
 export function Footer() {
@@ -93,21 +93,21 @@ export function Footer() {
             </h4>
             <div className="space-y-3 text-sm text-[#525563]">
               <a
-                href="https://maps.google.com/?q=Pimpri-Chinchwad+Pune"
+                href="https://maps.google.com/?q=The+Colour+Galaxy+Pride+Plaza+Pimpri+Pune+411018"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-start gap-2.5 hover:text-[#0D0E14] hover:underline transition-colors"
               >
                 <MapPin className="w-4 h-4 text-[#F36F21] shrink-0 mt-1" />
-                <span>Pimpri-Chinchwad, Pune, Maharashtra 411019, India</span>
+                <span>Shop No. 10, Pride Plaza, Pimpri Chowk, behind Ambedkar Statue, Pimpri, Pune, Maharashtra 411018</span>
               </a>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#0077C0] shrink-0" />
-                <a href="tel:+919876543210" className="hover:text-[#0D0E14] transition-colors">+91 98765 43210</a>
+                <a href="tel:+918956410826" className="hover:text-[#0D0E14] transition-colors">+91 89564 10826</a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#532C8C] shrink-0" />
-                <a href="mailto:info@thecolourgalaxy.com" className="hover:text-[#0D0E14] transition-colors">info@thecolourgalaxy.com</a>
+                <a href="mailto:thecolourgalaxy27@gmail.com" className="hover:text-[#0D0E14] transition-colors">thecolourgalaxy27@gmail.com</a>
               </div>
               <div className="pt-2">
                 <Link
@@ -134,9 +134,16 @@ export function Footer() {
               www.jisnudigital.com
             </a>
           </div>
-          <div className="flex flex-wrap gap-5 text-[#525563]">
+          <div className="flex flex-wrap items-center gap-5 text-[#525563]">
             <Link href="/privacy-policy" className="hover:text-[#F36F21] transition-colors">Privacy Policy</Link>
             <Link href="/terms-and-conditions" className="hover:text-[#F36F21] transition-colors">Terms &amp; Conditions</Link>
+            <Link
+              href="/admin/login"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#E6E4DF] bg-white hover:bg-[#532C8C] hover:text-white hover:border-[#532C8C] text-[#0D0E14] font-bold text-xs transition-colors shadow-xs"
+            >
+              <Lock className="w-3.5 h-3.5" />
+              <span>Admin Panel</span>
+            </Link>
           </div>
         </div>
       </div>

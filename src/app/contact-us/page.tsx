@@ -110,7 +110,7 @@ export default function ContactUsPage() {
                 <div>
                   <h3 className="font-bold text-sm text-[#0D0E14]">Commercial Premises</h3>
                   <p className="text-gray-600 mt-1 leading-relaxed">
-                    The Colour Galaxy, Pimpri-Chinchwad Industrial Corridor, Pune, Maharashtra 411019, India.
+                    Shop No. 10, Pride Plaza, Pimpri Chowk, behind Ambedkar Statue, Pimpri, Pune, Maharashtra 411018
                   </p>
                   <span className="text-[11px] text-[#F36F21] font-semibold mt-1 inline-block">
                     Serving Pune, Pimpri, Chakan & Pan-Maharashtra
@@ -126,8 +126,8 @@ export default function ContactUsPage() {
                 <div>
                   <h3 className="font-bold text-sm text-[#0D0E14]">Phone & Enquiry Hotline</h3>
                   <p className="text-gray-600 mt-1">
-                    <a href="tel:+919876543210" className="hover:text-[#532C8C] font-semibold text-black text-sm block">
-                      +91 98765 43210
+                    <a href="tel:+918956410826" className="hover:text-[#532C8C] font-semibold text-black text-sm block">
+                      +91 89564 10826
                     </a>
                     <span className="text-gray-500">Available Monday to Saturday, 9:30 AM - 6:30 PM</span>
                   </p>
@@ -142,8 +142,8 @@ export default function ContactUsPage() {
                 <div>
                   <h3 className="font-bold text-sm text-[#0D0E14]">Official Email Address</h3>
                   <p className="text-gray-600 mt-1">
-                    <a href="mailto:info@thecolourgalaxy.com" className="hover:text-[#532C8C] font-medium block">
-                      info@thecolourgalaxy.com
+                    <a href="mailto:thecolourgalaxy27@gmail.com" className="hover:text-[#532C8C] font-medium block">
+                      thecolourgalaxy27@gmail.com
                     </a>
                     <span className="text-gray-500">Quotations & Commercial Enquiries</span>
                   </p>
@@ -161,7 +161,7 @@ export default function ContactUsPage() {
                     Send paint codes, images of panel damage, or part lists directly to our WhatsApp support.
                   </p>
                   <a
-                    href="https://wa.me/919876543210?text=Hello%20The%20Colour%20Galaxy,%20I%20have%20an%20enquiry."
+                    href="https://wa.me/918956410826?text=Hello%20The%20Colour%20Galaxy,%20I%20have%20an%20enquiry."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-block mt-2 text-xs font-bold text-blue-800 hover:underline"
@@ -248,7 +248,7 @@ export default function ContactUsPage() {
                       <input
                         type="tel"
                         required
-                        placeholder="e.g. +91 98765 43210"
+                        placeholder="e.g. +91 89564 10826"
                         value={formData.mobile}
                         onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
                         className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#532C8C]"
@@ -361,7 +361,7 @@ export default function ContactUsPage() {
               </h3>
             </div>
             <a
-              href="https://maps.google.com/?q=Pimpri-Chinchwad+Pune"
+              href="https://maps.google.com/?q=The+Colour+Galaxy+Pride+Plaza+Pimpri+Pune+411018"
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2 rounded-lg bg-tcg-dotted text-[#0D0E14] border-t border-[#E6E4DF] hover:bg-black text-xs font-bold uppercase tracking-wider transition flex items-center gap-1.5"
@@ -372,7 +372,7 @@ export default function ContactUsPage() {
 
           <div className="w-full h-80 rounded-2xl overflow-hidden border border-[#E5E5E5] bg-[#F3F3F3] relative shadow-inner group">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d121059.04711156553!2d73.74312683074092!3d18.625206093551532!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b9e78e2ec035%3A0xc3ce70498363624!2sPimpri-Chinchwad%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3780.838229627073!2d73.80422547523993!3d18.626344582487633!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b857cadcb92d%3A0x86635e81397a2300!2sThe%20Colour%20Galaxy!5e0!3m2!1sen!2sin!4v1798905646233!5m2!1sen!2sin"
               width="100%"
               height="100%"
               style={{ border: 0 }}
@@ -384,7 +384,7 @@ export default function ContactUsPage() {
               tabIndex={-1}
             />
             <a
-              href="https://maps.google.com/?q=Pimpri-Chinchwad+Pune"
+              href="https://maps.google.com/?q=The+Colour+Galaxy+Pride+Plaza+Pimpri+Pune+411018"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open The Colour Galaxy location in Google Maps"

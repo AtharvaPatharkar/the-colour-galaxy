@@ -361,8 +361,8 @@ export default function RequestAQuotePage() {
                 <div className="pt-2 border-t border-gray-800 space-y-2 text-xs">
                   <div className="flex items-center gap-3">
                     <Phone className="w-4 h-4 text-[#532C8C]" />
-                    <a href="tel:+919876543210" className="hover:text-[#532C8C] font-semibold transition">
-                      +91 98765 43210
+                    <a href="tel:+918956410826" className="hover:text-[#532C8C] font-semibold transition">
+                      +91 89564 10826
                     </a>
                   </div>
                   <div className="flex items-center gap-3">
@@ -418,7 +418,7 @@ export default function RequestAQuotePage() {
                         <input
                           type="tel"
                           required
-                          placeholder="e.g. +91 98765 43210"
+                          placeholder="e.g. +91 89564 10826"
                           value={formData.mobile}
                           onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
                           className="w-full p-3 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#532C8C] transition"

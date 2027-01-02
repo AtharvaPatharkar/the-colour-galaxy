@@ -132,7 +132,7 @@ export default function FAQsPage() {
               Contact Us
             </Link>
             <a
-              href="https://wa.me/919876543210"
+              href="https://wa.me/918956410826"
               target="_blank"
               rel="noopener noreferrer"
               className="px-5 py-2.5 rounded bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs uppercase tracking-wider transition flex items-center gap-2 shadow"
